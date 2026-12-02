@@ -1,0 +1,14 @@
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+graphify-out/
+.DS_Store
+# generated data / weights / results (regenerate with scripts)
+datasets/processed/
+datasets/raw/*.csv
+experiments/results/**/*.pt
+experiments/results/**/*.zip

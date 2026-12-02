@@ -1,0 +1,27 @@
+# MIRA dev image: Ubuntu 24.04 (Noble) arm64/amd64 + ROS 2 Jazzy + Gazebo Harmonic + Nav2.
+# ros:jazzy-ros-base is multi-arch, so this builds natively on Apple Silicon (no emulation).
+FROM ros:jazzy-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ros-jazzy-ros-gz \
+      ros-jazzy-gz-ros2-control \
+      ros-jazzy-xacro \
+      ros-jazzy-robot-state-publisher \
+      ros-jazzy-navigation2 \
+      ros-jazzy-nav2-bringup \
+      ros-jazzy-slam-toolbox \
+      ros-jazzy-launch-testing-ament-cmake \
+      python3-pytest python3-numpy python3-colcon-common-extensions \
+      mesa-utils libgl1-mesa-dri \
+    && rm -rf /var/lib/apt/lists/*
+
+# No GPU passthrough on macOS Docker: force Mesa software rendering for camera sensors.
+ENV LIBGL_ALWAYS_SOFTWARE=1 \
+    GZ_SIM_RESOURCE_PATH=/mira/ros2_ws/install/share \
+    ROS_DOMAIN_ID=42
+
+WORKDIR /mira
+RUN echo 'source /opt/ros/jazzy/setup.bash' >> /root/.bashrc && \
+    echo '[ -f /mira/ros2_ws/install/setup.bash ] && source /mira/ros2_ws/install/setup.bash' >> /root/.bashrc
+CMD ["bash"]

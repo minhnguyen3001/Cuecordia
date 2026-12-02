@@ -1,0 +1,15 @@
+# Semantic destinations in worlds/mira_home.sdf (map frame == world frame, metres / radians).
+# `pose` is a collision-free approach pose for a 0.2 m radius robot; `object` is the thing itself.
+# Shared by the task manager and the intent-fusion dataset generator.
+frame_id: map
+spawn: {x: -4.5, y: -2.5, yaw: 0.0}
+locations:
+  home:          {room: lobby,        category: dock,  pose: [-4.5, -2.5, 0.0]}
+  corridor:      {room: corridor,     category: room,  pose: [0.0, 0.0, 0.0]}
+  living_room:   {room: living_room,  category: room,  pose: [-3.0, 2.6, 1.57]}
+  kitchen:       {room: kitchen,      category: room,  pose: [1.5, 2.5, 0.0]}
+  meeting_room:  {room: meeting_room, category: room,  pose: [2.0, -1.8, -1.57]}
+  table_left:    {room: living_room,  category: table, pose: [-3.7, 2.0, 3.14], object: [-4.5, 2.0]}
+  table_right:   {room: living_room,  category: table, pose: [-2.3, 2.0, 0.0],  object: [-1.5, 2.0]}
+  kitchen_table: {room: kitchen,      category: table, pose: [2.6, 2.2, 0.0],   object: [3.5, 2.2]}
+  meeting_table: {room: meeting_room, category: table, pose: [2.3, -2.8, 0.0],  object: [3.5, -2.8]}
