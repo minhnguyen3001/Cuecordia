@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAIRN: a robot that asks when it isn't sure</title>
+  <meta name="description" content="Give a simulated robot an instruction by speaking, pointing and looking. It combines all three, estimates how sure it is, and asks when the signals disagree.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%232E3236'%3E%3Cellipse cx='16' cy='26' rx='12' ry='4.5'/%3E%3Cellipse cx='15' cy='17.5' rx='8.5' ry='3.8'/%3E%3Cellipse cx='16.5' cy='10' rx='5.5' ry='3.2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="modulepreload" href="js/cairn.js">
+  <link rel="modulepreload" href="js/planner.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#say">Skip to the controls</a>
+  <header class="masthead">
+    <a class="wordmark" href="#top" aria-label="CAIRN, back to the top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <ellipse cx="16" cy="26" rx="12" ry="4.5"/><ellipse cx="15" cy="17.5" rx="8.5" ry="3.8"/><ellipse cx="16.5" cy="10" rx="5.5" ry="3.2"/>
+      </svg>
+      <span>CAIRN</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#cases">Research cases</a>
+      <a href="#how">How it decides</a>
+      <a href="#results">Results</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <h1>Tell a robot where to go, and watch it decide whether it understood you.</h1>
+      <p class="lede">CAIRN listens to what you say, follows where you point and notices where you look.
+        When those signals disagree, or none of them is clear, it asks instead of guessing.</p>
+    </section>
+
+    <section class="stage" aria-label="Interactive robot">
+      <figure class="plan">
+        <svg id="map" role="group" aria-label="Floor plan of the house with the robot, you, and two people walking around" aria-describedby="map-help"></svg>
+        <div class="bubble" id="bubble" role="status" hidden></div>
+        <figcaption>
+          <p id="status" class="status" aria-live="polite">Loading the house…</p>
+          <p id="map-help" class="help">Drag yourself or the robot to move. When pointing or looking away, drag the handle to aim. Press Esc to stop the robot.</p>
+        </figcaption>
+      </figure>
+
+      <div class="console">
+        <form id="say-form" class="block" autocomplete="off">
+          <label for="say" class="block-title">Say something</label>
+          <div class="say-row">
+            <input id="say" name="say" type="text" placeholder="Go to the nearest table" spellcheck="false">
+            <button type="button" id="mic" class="icon-btn" aria-label="Speak instead of typing" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+            </button>
+          </div>
+          <div class="examples" aria-label="Example phrases">
+            <button type="button" data-say="Go to the kitchen">Go to the kitchen</button>
+            <button type="button" data-say="Go to the nearest table">Go to the nearest table</button>
+            <button type="button" data-say="Go over there">Go over there</button>
+            <button type="button" data-say="Come here">Come here</button>
+          </div>
+        </form>
+
+        <fieldset class="block seg" id="hand">
+          <legend class="block-title">Your hand</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="hand" value="none" checked><span>Down</span></label>
+            <label><input type="radio" name="hand" value="point"><span>Point</span></label>
+            <label><input type="radio" name="hand" value="stop"><span>Palm up</span></label>
+            <label><input type="radio" name="hand" value="come_here"><span>Beckon</span></label>
+            <label><input type="radio" name="hand" value="move_forward"><span>Finger up</span></label>
+            <label><input type="radio" name="hand" value="move_backward"><span>Finger down</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="block seg" id="gaze">
+          <legend class="block-title">Your gaze</legend>
+          <div class="seg-row">
+            <label><input type="radio" name="gaze" value="robot" checked><span>At the robot</span></label>
+            <label><input type="radio" name="gaze" value="away"><span>Looking away</span></label>
+            <label><input type="radio" name="gaze" value="hidden"><span>Face not visible</span></label>
+          </div>
+        </fieldset>
+
+        <details class="block sensors">
+          <summary>How reliable are the sensors?</summary>
+          <p class="fine">Lower a value to see how the robot's certainty, and its willingness to act, follows.</p>
+          <label class="slider"><span>Speech recognition</span><input type="range" id="conf-speech" min="0" max="1" step="0.01" value="0.95"><output for="conf-speech">95%</output></label>
+          <label class="slider"><span>Hand tracking</span><input type="range" id="conf-hand" min="0" max="1" step="0.01" value="0.9"><output for="conf-hand">90%</output></label>
+          <label class="slider"><span>Face tracking</span><input type="range" id="conf-face" min="0" max="1" step="0.01" value="0.95"><output for="conf-face">95%</output></label>
+        </details>
+
+        <div class="block camera">
+          <button type="button" id="camera" class="quiet-btn" aria-pressed="false">Use my camera for hand and gaze</button>
+          <p id="camera-msg" class="fine" aria-live="polite"></p>
+          <video id="video" playsinline muted hidden></video>
+        </div>
+
+        <section class="reading" aria-labelledby="reading-title">
+          <h2 id="reading-title" class="block-title">What the robot makes of it</h2>
+          <p class="verdict" id="verdict" aria-live="polite"></p>
+          <ol class="bars" id="bars"></ol>
+          <p class="legend" aria-hidden="true"><span class="k k-speech"></span>Words <span class="k k-hand"></span>Pointing <span class="k k-gaze"></span>Gaze <span class="k k-all"></span>Combined</p>
+          <p class="why" id="why"></p>
+        </section>
+
+        <button type="submit" form="say-form" class="send" id="send">Send to the robot</button>
+      </div>
+    </section>
+
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <h2 id="cases-title">The research cases</h2>
+      <p class="section-lede">Each one sets up a situation from the project's test suite. The robot's answer here
+        has to match the answer from the robot's own Python code, and a check mark shows when it does.</p>
+      <div class="case-list" id="case-list"></div>
+    </section>
+
+    <section class="prose" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it decides</h2>
+      <p>Each signal gives a probability for every place in the house. Words name a place or a kind of place;
+        pointing and gaze favour places in the direction of the arm or face, more strongly the closer they line up.
+        The robot multiplies these together, letting each signal count in proportion to how reliably it was sensed.
+        Gaze counts half as much as speech or pointing, because people glance around while they talk.</p>
+      <p>It then applies these rules, in order:</p>
+      <ol class="rules">
+        <li><strong>Stop always wins.</strong> A spoken "stop" or a raised palm halts the robot, even if it is not very sure it heard right.</li>
+        <li><strong>Simple moves need no destination.</strong> "Come here", "come back", forward and backward run straight away, unless a gesture says the opposite.</li>
+        <li><strong>Disagreement means asking.</strong> If your words and your pointing lead to different places, the robot asks which one you meant.</li>
+        <li><strong>Going needs a clear winner.</strong> The robot acts only if one place is at least 70% likely and 30 points ahead of the next. Otherwise it offers the likely options.</li>
+        <li><strong>Pointing alone gets confirmed.</strong> Without a spoken instruction the robot checks before moving.</li>
+        <li><strong>Nothing usable means no action.</strong> It says it did not understand and suggests what to say.</li>
+      </ol>
+      <p class="fine">This page runs the same decision logic as the robot software, translated to JavaScript and checked
+        against 682 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
+        Gazebo Harmonic and the Nav2 navigation stack.</p>
+    </section>
+
+    <section class="prose" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Measured so far</h2>
+      <p>Navigation in the full simulation, visiting all nine places in a fixed order. Success and distance
+        are judged against the simulator's true robot position, not the robot's own report.</p>
+      <div class="table-wrap">
+        <table id="nav-results">
+          <caption>Nav2 destination tour (one run per condition)</caption>
+          <thead><tr><th scope="col">Condition</th><th scope="col">Places reached</th><th scope="col">Collisions</th><th scope="col">Recovery manoeuvres</th><th scope="col">Path vs. straight line</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="slam-result"></p>
+      <p>Not measured yet: whether combining speech, pointing and gaze recognises intent better than any one alone,
+        and whether asking first prevents wrong moves. Those comparisons, and a reinforcement-learning experiment
+        for crowded corridors, are the next phases. The navigation runs are few, so treat them as early numbers.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CAIRN, Confidence-Aware Intent Recognition for Navigation, is a simulation-only student research project.
+      Everything on this page runs in your browser; nothing you type is sent anywhere unless you use your browser's
+      own speech recognition.</p>
+  </footer>
+</body>
+</html>

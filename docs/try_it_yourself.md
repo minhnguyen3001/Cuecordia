@@ -3,6 +3,22 @@
 Everything runs inside Docker; your Mac only needs Docker Desktop running (`open -a Docker`).
 First time only: `scripts/cairn.sh image && scripts/cairn.sh build` (~5 GB image, a few minutes).
 
+## 0. The interactive website (no Docker, 10 seconds)
+
+```bash
+python3 -m http.server 8000 --directory web
+```
+Open **http://localhost:8000**. Type an instruction (or click an example), pick what your hand and gaze do,
+and watch the decision update as you change anything. **Send to the robot** makes it act: it drives, asks
+which place you meant, or says it did not understand. Things to try:
+- "Go to the nearest table" with your hand down, then drag yourself or the robot: the guess changes.
+- Choose **Point**, drag the teal handle at the other table: the robot asks instead of guessing.
+- Open **How reliable are the sensors?** and lower speech recognition: watch it stop acting.
+- Click any **research case**; the check mark confirms the page agrees with the Python code.
+
+Microphone and camera buttons appear in Chrome/Edge when the page is served from localhost or https.
+Logic tests: `node --test web/tests/` (needs Node 18+).
+
 ## 1. Run the automated tests (2 minutes, no window)
 
 ```bash

@@ -1,0 +1,50 @@
+{
+ "_comment": "Single source of truth for the intent pipeline. Copied to web/data/config.json by scripts/build_web_data.py.",
+ "decision": {
+  "conflict_min_confidence": 0.5,
+  "conflict_ratio": 0.25,
+  "execute_min_margin": 0.3,
+  "execute_min_posterior": 0.7,
+  "gesture_action_min_confidence": 0.6,
+  "max_options": 3,
+  "option_min_prob": 0.15,
+  "stop_min_confidence": 0.3
+ },
+ "gesture": {
+  "curled_ratio": 1.0,
+  "extended_ratio": 1.2,
+  "margin_width": 0.45
+ },
+ "head": {
+  "looking_at_robot_deg": 12.0,
+  "max_reliable_yaw_deg": 60.0
+ },
+ "likelihood": {
+  "floor": 0.01,
+  "gesture_sigma_deg": 15.0,
+  "head_sigma_deg": 30.0,
+  "named_target": 0.9,
+  "nearest_temperature_m": 1.0,
+  "side_match": 0.85
+ },
+ "motion": {
+  "come_here_stop_distance_m": 0.7,
+  "step_distance_m": 1.0
+ },
+ "speech": {
+  "fuzzy_penalty": 0.85,
+  "fuzzy_ratio": 0.8,
+  "min_confidence": 0.5,
+  "quality": {
+   "qualified": 0.9,
+   "specific": 1.0,
+   "unknown": 0.2,
+   "vague": 0.8
+  }
+ },
+ "weights": {
+  "gesture": 1.0,
+  "head": 0.5,
+  "speech": 1.0
+ }
+}

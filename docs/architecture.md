@@ -53,7 +53,8 @@ rendering (Mesa llvmpipe), so no display or GPU passthrough is needed. See `docs
 | `cairn_intent_fusion` | ament_python | planned | ROS wrapper around `cairn_ai.fusion` |
 | `cairn_task_manager` | ament_python | planned | task state machine, Nav2 action client, clarification |
 | `cairn_bringup` | ament_python | planned | full-system launch |
-| `cairn_ai/` (repo root) | pip package | planned | ROS-free perception post-processing, fusion, dataset, metrics |
+| `cairn_ai/` (repo root) | pip package | **done (Phase 3)** | ROS-free speech parser, gesture classifier, head-pose estimator, rule-based fusion, scenarios; config in `cairn_ai/config.json` |
+| `web/` | static site | done | browser demo: JS port of `cairn_ai` (parity-tested), floor-plan simulator, A* preview planner |
 | `reinforcement_learning/` | pip package | planned | Gymnasium env, PPO training, baseline, evaluation |
 
 ## 5. Robot [done]
@@ -138,7 +139,7 @@ Services/actions [planned]: task manager uses Nav2 `nav2_msgs/action/NavigateToP
 it exposes `/cairn/cancel` (std_srvs/Trigger) and publishes `/cairn/task_status` (string state) and
 `/cairn/robot_say` (std_msgs/String, clarification questions and confirmations).
 
-## 8. Fusion design [planned]
+## 8. Fusion design [rule-based done; ML planned]
 
 Candidates = destinations in `locations.yaml`. Each modality yields a likelihood over candidates:
 speech by name/category match (+ "nearest" via path distance), gesture by angular distance between
@@ -147,6 +148,19 @@ Rule-based: confidence-weighted log-linear combination over available modalities
 top candidates of two confident modalities disagree; `EXECUTE` iff max posterior ≥ τ_exec and no
 conflict, else `CLARIFY` (or `REJECT` when nothing is recognisable). ML models (logistic regression,
 small MLP) learn from the same per-candidate features + availability masks on a synthetic dataset.
+
+Implemented (`cairn_ai/fusion.py`, thresholds in `cairn_ai/config.json`):
+- Speech likelihood: named target 0.9 (rest share 0.1); a category plus "nearest" uses softmax(−distance / 1 m)
+  from the robot; "left"/"right" qualifiers 0.85 to the matching side. Fuzzy alias matches are penalised ×0.85.
+- Gesture / head likelihood: Gaussian in angle between pointing (or face) bearing and bearing to the candidate,
+  σ = 15° / 30°, floor 0.01. Head yaw beyond 60° is treated as unreliable.
+- Combination: Σ wᵢ·cᵢ·log Lᵢ, softmax; weights speech 1, gesture 1, head 0.5; cᵢ = observation confidence.
+- Decision order: stop (speech or palm, c ≥ 0.3) → motion commands (come here/back, forward/backward) →
+  CLARIFY on speech/gesture conflict (both c ≥ 0.5, different argmax, each gives the other's pick < 0.25 of its own)
+  → EXECUTE iff p ≥ 0.7 and margin ≥ 0.3 (pointing-only always confirms) → CLARIFY with up to 3 options ≥ 0.15
+  → REJECT.
+- Head pose is closed-form from five face landmarks (eye corners, nose tip, mouth corners), not solvePnP:
+  no camera calibration needed and it is exact on the synthetic face model; it ignores roll and lens distortion.
 
 ## 9. Decisions log
 
@@ -163,3 +177,6 @@ small MLP) learn from the same per-candidate features + availability masks on a 
 | D9 | Jazzy default Nav2 stack (MPPI controller, NavFn) with only footprint/inflation/initial-pose changes | Defaults reached 9/9 goals; tune only against measured failures. |
 | D10 | SLAM map frame = robot start pose; tour converts goals, `compare_maps --offset` converts the map | slam_toolbox ignores `map_start_pose` when mapping from scratch (observed). |
 | D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cairn.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |
+| D12 | `cairn_ai` is ROS-free and all thresholds live in one JSON file shared with the website | Testable on the host in < 1 s; the website and ROS nodes cannot drift from the reference. |
+| D13 | Website runs fusion client-side from a JS port, checked against 682 Python-generated fixtures (`node --test web/tests/`) | Zero-latency, static hosting, no server to run; parity tests make the port trustworthy. |
+| D14 | Website driving uses a 0.1 m grid A* with 0.32 m inflation, not Nav2 | Nav2 cannot run in a browser; the page says so. Nav2 numbers come only from the Gazebo runs. |

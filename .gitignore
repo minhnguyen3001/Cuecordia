@@ -12,3 +12,4 @@ datasets/processed/
 datasets/raw/*.csv
 experiments/results/**/*.pt
 experiments/results/**/*.zip
+*.egg-info/

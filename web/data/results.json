@@ -1,0 +1,39 @@
+{
+ "navigation": [
+  {
+   "collisions": 0,
+   "goals": 9,
+   "id": "amcl_tour",
+   "label": "Known map, pedestrians give way",
+   "mean_path_ratio": 1.6332539562971533,
+   "mean_time_s": 34.65822222222223,
+   "reached": 9,
+   "recoveries": 8
+  },
+  {
+   "collisions": 0,
+   "goals": 9,
+   "id": "slam_tour",
+   "label": "Mapping as it goes (SLAM), pedestrians give way",
+   "mean_path_ratio": 1.7689230050400364,
+   "mean_time_s": 35.89333333333334,
+   "reached": 9,
+   "recoveries": 15
+  },
+  {
+   "collisions": 8,
+   "goals": 9,
+   "id": "stress_tour",
+   "label": "Known map, pedestrians don't give way",
+   "mean_path_ratio": 1.017328152215295,
+   "mean_time_s": 14.708,
+   "reached": 1,
+   "recoveries": 103
+  }
+ ],
+ "slam_map": {
+  "boundary_recall": 0.785,
+  "free_coverage": 0.878,
+  "precision": 0.989
+ }
+}

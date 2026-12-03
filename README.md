@@ -8,10 +8,11 @@ A separate **reinforcement-learning** experiment studies local navigation around
 Research direction: confidence-aware multimodal human-intent recognition for autonomous mobile robot
 navigation in dynamic indoor environments. Simulation only, $0 hardware.
 
-> **Status: Phases 1–2 done (simulation + autonomous navigation).** The robot drives itself between
-> rooms with Nav2, on a known map or while building one with SLAM, and is evaluated against
-> simulator ground truth. Perception, intent fusion and RL are designed
-> (see [docs/architecture.md](docs/architecture.md)) but not implemented yet.
+> **Status: Phases 1–2 done, Phase 3 core done.** The robot drives itself between rooms with Nav2
+> (known map or SLAM), evaluated against simulator ground truth. Speech parsing, gesture and head-pose
+> recognition and rule-based confidence-aware fusion are implemented and tested in `cairn_ai/`, and you can
+> try them in an **interactive website** (`web/`). Not done yet: the ROS nodes that wrap `cairn_ai`, ML
+> fusion, the task manager and RL (see [todo.md](todo.md)).
 
 ## Research questions
 
@@ -39,6 +40,11 @@ scripts/cairn.sh image   # build the Docker image (once)
 scripts/cairn.sh test    # build workspace, run unit + headless simulation tests
 scripts/cairn.sh view    # watch + drive it in your browser: http://localhost:6080/vnc.html
 ```
+**Interactive website** (no Docker needed): `python3 -m http.server 8000 --directory web`, then open
+http://localhost:8000. Type or speak an instruction, set where you point and look, and watch the robot decide
+to go, ask, or refuse; drag yourself or the robot around the house. Camera and microphone input are optional
+(Chrome/Edge; camera needs an internet connection to fetch the MediaPipe model).
+
 **Try it yourself (click goals in RViz, drive with the keyboard, run a measured tour):
 [docs/try_it_yourself.md](docs/try_it_yourself.md).** Setup details: [docs/installation.md](docs/installation.md).
 
@@ -52,6 +58,12 @@ scripts/cairn.sh view    # watch + drive it in your browser: http://localhost:60
 - Browser viewer (noVNC): RViz + Gazebo GUI + keyboard teleop, no host installs beyond Docker.
 - Tests (19): URDF, world/map consistency, metrics, a sim launch test (sensors + driving) and a Nav2
   launch test (lobby → kitchen judged on ground truth).
+- `cairn_ai`: typed-speech command parser (aliases, "nearest table", left/right, fuzzy matching, deictic
+  "go there"), MediaPipe-landmark gesture classifier (point, stop, come here, forward, backward), head yaw/pitch
+  from five face landmarks, confidence-weighted fusion with conflict detection and clarification, 12 research
+  scenarios. 73 host tests: `.venv/bin/python -m pytest cairn_ai/tests`.
+- Website: same decisions as the Python code (682 shared fixtures + 12 scenarios match; `node --test web/tests/`),
+  live recomputation on every input, simplified path planner with pedestrians.
 
 ## Repository layout
 
@@ -62,6 +74,9 @@ ros2_ws/src/
   cairn_description/   robot URDF/Xacro
   cairn_simulation/    world, bridge, pedestrians, launch
   cairn_navigation/    Nav2/SLAM config, map, nav_tour evaluator, map metrics, RViz layout
+cairn_ai/          ROS-free perception + fusion (Python), config.json, scenarios.yaml, tests
+web/               interactive website (static, no build step) + JS parity tests
+scripts/build_web_data.py  regenerates web/data and web/tests/fixtures.json from cairn_ai
 experiments/results/ raw measured results (JSON, SLAM map)
 docs/              architecture, installation, try_it_yourself, experiments
 todo.md, handoff.md   progress tracking and session handoff
@@ -79,13 +94,16 @@ Navigation (Phase 2, details and caveats in [docs/experiments.md](docs/experimen
 
 SLAM map vs. ground truth: precision 0.99, obstacle-surface recall 0.78, free-space coverage 0.88.
 Small n (1–2 tours per condition); repeated randomised trials come in Phase 7.
-Intent-fusion (RQ1/RQ2) and RL (RQ3) results: not yet run.
+Intent-fusion (RQ1/RQ2) and RL (RQ3) results: not yet run. (The website's per-scenario decisions are
+functional tests, not an accuracy measurement.)
 
 ## Limitations
 
 - Simulation only; software rendering (no GPU in Docker on macOS) limits camera resolution and rate.
 - Pedestrians are boxes on fixed lines that stop for the robot by default (non-yielding pedestrians defeat Nav2).
 - Multimodal data will be synthetic; results will not represent real human performance.
+- Speech is typed text (or the browser's own speech recogniser); there is no offline ASR yet.
+- Website driving is a simplified grid planner, not Nav2.
 
 ## Demo video
 

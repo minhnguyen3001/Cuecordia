@@ -1,0 +1,367 @@
+{
+ "bounds": {
+  "xmax": 6.0,
+  "xmin": -6.0,
+  "ymax": 4.0,
+  "ymin": -4.0
+ },
+ "furniture": [
+  {
+   "h": 0.7,
+   "name": "sofa",
+   "w": 1.8,
+   "x": -4.5,
+   "y": 3.4
+  },
+  {
+   "h": 0.8,
+   "name": "table_left",
+   "w": 0.8,
+   "x": -4.5,
+   "y": 2.0
+  },
+  {
+   "h": 0.8,
+   "name": "table_right",
+   "w": 0.8,
+   "x": -1.5,
+   "y": 2.0
+  },
+  {
+   "h": 0.6,
+   "name": "kitchen_counter",
+   "w": 3.0,
+   "x": 3.0,
+   "y": 3.6
+  },
+  {
+   "h": 0.8,
+   "name": "kitchen_table",
+   "w": 1.0,
+   "x": 3.5,
+   "y": 2.2
+  },
+  {
+   "h": 0.9,
+   "name": "meeting_table",
+   "w": 1.8,
+   "x": 3.5,
+   "y": -2.8
+  },
+  {
+   "h": 1.5,
+   "name": "shelf",
+   "w": 0.5,
+   "x": -5.6,
+   "y": -2.5
+  },
+  {
+   "h": 0.4,
+   "name": "plant",
+   "w": 0.4,
+   "x": -1.0,
+   "y": -0.7
+  }
+ ],
+ "locations": [
+  {
+   "aliases": [
+    "home",
+    "dock",
+    "base",
+    "charging station",
+    "lobby"
+   ],
+   "category": "dock",
+   "key": "home",
+   "label": "home",
+   "point": [
+    -4.5,
+    -2.5
+   ],
+   "pose": [
+    -4.5,
+    -2.5,
+    0.0
+   ],
+   "room": "lobby"
+  },
+  {
+   "aliases": [
+    "corridor",
+    "hallway",
+    "hall"
+   ],
+   "category": "room",
+   "key": "corridor",
+   "label": "corridor",
+   "point": [
+    0.0,
+    0.0
+   ],
+   "pose": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "room": "corridor"
+  },
+  {
+   "aliases": [
+    "living room",
+    "lounge",
+    "sitting room"
+   ],
+   "category": "room",
+   "key": "living_room",
+   "label": "living room",
+   "point": [
+    -3.0,
+    2.6
+   ],
+   "pose": [
+    -3.0,
+    2.6,
+    1.57
+   ],
+   "room": "living_room"
+  },
+  {
+   "aliases": [
+    "kitchen"
+   ],
+   "category": "room",
+   "key": "kitchen",
+   "label": "kitchen",
+   "point": [
+    1.5,
+    2.5
+   ],
+   "pose": [
+    1.5,
+    2.5,
+    0.0
+   ],
+   "room": "kitchen"
+  },
+  {
+   "aliases": [
+    "meeting room",
+    "conference room",
+    "office"
+   ],
+   "category": "room",
+   "key": "meeting_room",
+   "label": "meeting room",
+   "point": [
+    2.0,
+    -1.8
+   ],
+   "pose": [
+    2.0,
+    -1.8,
+    -1.57
+   ],
+   "room": "meeting_room"
+  },
+  {
+   "aliases": [
+    "west table",
+    "sofa table"
+   ],
+   "category": "table",
+   "key": "table_left",
+   "label": "west table",
+   "point": [
+    -4.5,
+    2.0
+   ],
+   "pose": [
+    -3.7,
+    2.0,
+    3.14
+   ],
+   "room": "living_room"
+  },
+  {
+   "aliases": [
+    "east table",
+    "coffee table"
+   ],
+   "category": "table",
+   "key": "table_right",
+   "label": "east table",
+   "point": [
+    -1.5,
+    2.0
+   ],
+   "pose": [
+    -2.3,
+    2.0,
+    0.0
+   ],
+   "room": "living_room"
+  },
+  {
+   "aliases": [
+    "kitchen table",
+    "dining table"
+   ],
+   "category": "table",
+   "key": "kitchen_table",
+   "label": "kitchen table",
+   "point": [
+    3.5,
+    2.2
+   ],
+   "pose": [
+    2.6,
+    2.2,
+    0.0
+   ],
+   "room": "kitchen"
+  },
+  {
+   "aliases": [
+    "meeting table",
+    "conference table"
+   ],
+   "category": "table",
+   "key": "meeting_table",
+   "label": "meeting table",
+   "point": [
+    3.5,
+    -2.8
+   ],
+   "pose": [
+    2.3,
+    -2.8,
+    0.0
+   ],
+   "room": "meeting_room"
+  }
+ ],
+ "pedestrians": [
+  {
+   "axis": "x",
+   "high": 4.0,
+   "low": -4.0,
+   "name": "pedestrian_1",
+   "speed": 0.5,
+   "x": -3.0,
+   "y": 0.3
+  },
+  {
+   "axis": "y",
+   "high": 3.0,
+   "low": 1.6,
+   "name": "pedestrian_2",
+   "speed": 0.3,
+   "x": 4.5,
+   "y": 2.6
+  }
+ ],
+ "robot_radius": 0.2,
+ "rooms": [
+  {
+   "name": "Living room",
+   "x": -2.3,
+   "y": 3.65
+  },
+  {
+   "name": "Kitchen",
+   "x": 1.4,
+   "y": 1.5
+  },
+  {
+   "name": "Corridor",
+   "x": 2.6,
+   "y": -0.55
+  },
+  {
+   "name": "Meeting room",
+   "x": 3.5,
+   "y": -1.45
+  },
+  {
+   "name": "Lobby",
+   "x": -2.6,
+   "y": -3.55
+  }
+ ],
+ "spawn": {
+  "x": -4.5,
+  "y": -2.5,
+  "yaw": 0.0
+ },
+ "wall_thickness": 0.1,
+ "walls": [
+  {
+   "x1": -6,
+   "x2": 6,
+   "y1": 4,
+   "y2": 4
+  },
+  {
+   "x1": -6,
+   "x2": 6,
+   "y1": -4,
+   "y2": -4
+  },
+  {
+   "x1": -6,
+   "x2": -6,
+   "y1": -4,
+   "y2": 4
+  },
+  {
+   "x1": 6,
+   "x2": 6,
+   "y1": -4,
+   "y2": 4
+  },
+  {
+   "x1": -6,
+   "x2": -3.5,
+   "y1": 1,
+   "y2": 1
+  },
+  {
+   "x1": -2.5,
+   "x2": 2.5,
+   "y1": 1,
+   "y2": 1
+  },
+  {
+   "x1": 3.5,
+   "x2": 6,
+   "y1": 1,
+   "y2": 1
+  },
+  {
+   "x1": 0,
+   "x2": 0,
+   "y1": 1,
+   "y2": 4
+  },
+  {
+   "x1": 1,
+   "x2": 3,
+   "y1": -1,
+   "y2": -1
+  },
+  {
+   "x1": 4,
+   "x2": 6,
+   "y1": -1,
+   "y2": -1
+  },
+  {
+   "x1": 1,
+   "x2": 1,
+   "y1": -4,
+   "y2": -1
+  }
+ ],
+ "yield_distance": 0.9
+}

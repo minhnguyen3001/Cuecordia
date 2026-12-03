@@ -1,0 +1,108 @@
+# Replayable interaction scenarios: the research cases from the project brief.
+# Used by tests, the dataset generator (Phase 4), the ROS scenario player and the web demo.
+#
+# human: [x, y]            the person (they face the robot while talking to it)
+# robot: [x, y, yaw_deg]
+# speech: {text, confidence}          omit -> microphone heard nothing (missing modality)
+# gesture: {type, toward | angle_deg, noise_deg, score}   type: point | stop | come_here | move_forward | move_backward
+# head: {toward | yaw_deg, score}     omit -> face not detected
+# expect: the decision the pipeline must make (checked by tests/test_scenarios.py)
+
+living_room_setup: &living_room {human: [-3.0, 3.2], robot: [-3.0, 0.3, 90]}
+
+scenarios:
+  - id: clear_command
+    title: Clear spoken command
+    story: Someone in the lobby asks for the kitchen. One modality, no doubt.
+    human: [-4.0, -1.4]
+    robot: [-4.5, -2.5, 0]
+    speech: {text: "Go to the kitchen", confidence: 0.95}
+    expect: {decision: EXECUTE, action: go_to, target: kitchen}
+
+  - id: nearest_table_pointing
+    title: '"The nearest table", resolved by pointing'
+    story: Both living-room tables are equally near. The pointing gesture settles which one.
+    <<: *living_room
+    speech: {text: "Go to the nearest table", confidence: 0.92}
+    gesture: {type: point, toward: table_right}
+    expect: {decision: EXECUTE, action: go_to, target: table_right}
+
+  - id: nearest_table_no_gesture
+    title: Ambiguous destination, no gesture
+    story: Same words, hands down. Two tables fit equally well, so the robot asks.
+    <<: *living_room
+    speech: {text: "Go to the nearest table", confidence: 0.92}
+    expect: {decision: CLARIFY, action: go_to, options: [west table, east table]}
+
+  - id: speech_gesture_conflict
+    title: Voice and gesture disagree
+    story: The person names the east table while pointing at the west one.
+    <<: *living_room
+    speech: {text: "Go to the east table", confidence: 0.93}
+    gesture: {type: point, toward: table_left}
+    expect: {decision: CLARIFY, action: go_to, conflicts: [speech_vs_gesture]}
+
+  - id: pointing_only
+    title: Pointing without speaking
+    story: No words, just a point. The robot checks before it moves.
+    <<: *living_room
+    gesture: {type: point, toward: table_left}
+    expect: {decision: CLARIFY, action: go_to, target: table_left}
+
+  - id: go_there_pointing
+    title: '"Go over there" with a point'
+    story: The words carry the action, the hand carries the place.
+    human: [2.5, 0.0]
+    robot: [0.0, 0.0, 0]
+    speech: {text: "Go over there", confidence: 0.9}
+    gesture: {type: point, toward: kitchen}
+    expect: {decision: EXECUTE, action: go_to, target: kitchen}
+
+  - id: low_confidence_speech
+    title: Speech heard poorly
+    story: The recogniser is unsure of what it heard, so the robot repeats it back.
+    human: [-4.0, -1.4]
+    robot: [-4.5, -2.5, 0]
+    speech: {text: "Go to the kitchen", confidence: 0.4}
+    expect: {decision: CLARIFY, action: go_to, target: kitchen}
+
+  - id: misleading_gaze
+    title: Gaze points elsewhere
+    story: Voice and hand agree on the west table while the person glances at the other one. Gaze is weak evidence.
+    <<: *living_room
+    speech: {text: "Go to the west table", confidence: 0.92}
+    gesture: {type: point, toward: table_left}
+    head: {toward: table_right}
+    expect: {decision: EXECUTE, action: go_to, target: table_left}
+
+  - id: noisy_pointing
+    title: Imprecise pointing
+    story: Aimed 15 degrees off, the point lands where three tables line up from here (east, kitchen, and meeting table behind the walls), so the robot asks.
+    <<: *living_room
+    speech: {text: "Go to that table", confidence: 0.9}
+    gesture: {type: point, toward: table_right, noise_deg: 15}
+    expect: {decision: CLARIFY, action: go_to, options: [east table, kitchen table, meeting table]}
+
+  - id: stop_overrides
+    title: Stop overrides everything
+    story: A raised palm while saying a destination. Stop wins without debate.
+    <<: *living_room
+    speech: {text: "Go to the kitchen", confidence: 0.9}
+    gesture: {type: stop}
+    expect: {decision: EXECUTE, action: stop}
+
+  - id: come_here_gesture
+    title: Gesture-only command
+    story: A beckoning V sign with no words. Simple motion commands do not need speech.
+    human: [-1.0, 0.4]
+    robot: [-4.5, -2.5, 0]
+    gesture: {type: come_here}
+    expect: {decision: EXECUTE, action: come_here}
+
+  - id: unknown_command
+    title: Out-of-vocabulary request
+    story: Something the robot cannot do. It says so instead of guessing.
+    human: [-4.0, -1.4]
+    robot: [-4.5, -2.5, 0]
+    speech: {text: "Make me a sandwich", confidence: 0.95}
+    expect: {decision: REJECT, action: unknown}

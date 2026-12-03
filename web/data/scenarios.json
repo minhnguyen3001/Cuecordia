@@ -1,0 +1,1032 @@
+[
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.8998,
+   "conflicts": [],
+   "decision": "EXECUTE",
+   "explanation": "Speech favours the kitchen (92%, confidence 0.95). Combined: the kitchen at 90%.",
+   "goal": [
+    1.5,
+    2.5
+   ],
+   "modality_probs": {
+    "speech": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102
+    ]
+   },
+   "options": [],
+   "probs": [
+    0.0125,
+    0.0125,
+    0.0125,
+    0.8998,
+    0.0125,
+    0.0125,
+    0.0125,
+    0.0125,
+    0.0125
+   ],
+   "question": "",
+   "target": "kitchen"
+  },
+  "human": [
+   -4.0,
+   -1.4
+  ],
+  "id": "clear_command",
+  "observed": {
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.95,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "Go to the kitchen"
+   }
+  },
+  "robot": [
+   -4.5,
+   -2.5,
+   0
+  ],
+  "speech": {
+   "confidence": 0.95,
+   "text": "Go to the kitchen"
+  },
+  "story": "Someone in the lobby asks for the kitchen. One modality, no doubt.",
+  "title": "Clear spoken command"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.904,
+   "conflicts": [],
+   "decision": "EXECUTE",
+   "explanation": "Speech favours the west table (48%, confidence 0.83). Gesture favours the east table (25%, confidence 0.78). Combined: the east table at 90%.",
+   "goal": [
+    -2.3,
+    2.0
+   ],
+   "modality_probs": {
+    "gesture": [
+     0.0024,
+     0.2121,
+     0.0031,
+     0.0362,
+     0.225,
+     0.0024,
+     0.2458,
+     0.0358,
+     0.2371
+    ],
+    "speech": [
+     0.0048,
+     0.0048,
+     0.0048,
+     0.0048,
+     0.0048,
+     0.4807,
+     0.4807,
+     0.0093,
+     0.0053
+    ]
+   },
+   "options": [],
+   "probs": [
+    0.0006,
+    0.0178,
+    0.0007,
+    0.0045,
+    0.0186,
+    0.0251,
+    0.904,
+    0.0077,
+    0.021
+   ],
+   "question": "",
+   "target": "table_right"
+  },
+  "gesture": {
+   "toward": "table_right",
+   "type": "point"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "nearest_table_pointing",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "point_left",
+    "pointing_angle": 0.896055
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.828,
+    "qualifier": "nearest",
+    "target": "table",
+    "transcript": "Go to the nearest table"
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "speech": {
+   "confidence": 0.92,
+   "text": "Go to the nearest table"
+  },
+  "story": "Both living-room tables are equally near. The pointing gesture settles which one.",
+  "title": "\"The nearest table\", resolved by pointing"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.4603,
+   "conflicts": [],
+   "decision": "CLARIFY",
+   "explanation": "Speech favours the west table (48%, confidence 0.83). Combined: the west table at 46%.",
+   "goal": [
+    -3.7,
+    2.0
+   ],
+   "modality_probs": {
+    "speech": [
+     0.0048,
+     0.0048,
+     0.0048,
+     0.0048,
+     0.0048,
+     0.4807,
+     0.4807,
+     0.0093,
+     0.0053
+    ]
+   },
+   "options": [
+    "west table",
+    "east table"
+   ],
+   "probs": [
+    0.0102,
+    0.0102,
+    0.0102,
+    0.0102,
+    0.0102,
+    0.4603,
+    0.4603,
+    0.0176,
+    0.011
+   ],
+   "question": "Which do you mean: the west table or the east table?",
+   "target": "table_left"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "nearest_table_no_gesture",
+  "observed": {
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.828,
+    "qualifier": "nearest",
+    "target": "table",
+    "transcript": "Go to the nearest table"
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "speech": {
+   "confidence": 0.92,
+   "text": "Go to the nearest table"
+  },
+  "story": "Same words, hands down. Two tables fit equally well, so the robot asks.",
+  "title": "Ambiguous destination, no gesture"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.5867,
+   "conflicts": [
+    "speech_vs_gesture"
+   ],
+   "decision": "CLARIFY",
+   "explanation": "Speech favours the east table (92%, confidence 0.93). Gesture favours the west table (88%, confidence 0.78). Combined: the east table at 59%.",
+   "goal": [
+    -2.3,
+    2.0
+   ],
+   "modality_probs": {
+    "gesture": [
+     0.0533,
+     0.0087,
+     0.0112,
+     0.0087,
+     0.0087,
+     0.883,
+     0.0087,
+     0.0087,
+     0.0087
+    ],
+    "speech": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102,
+     0.0102
+    ]
+   },
+   "options": [
+    "east table",
+    "west table"
+   ],
+   "probs": [
+    0.0364,
+    0.0089,
+    0.0109,
+    0.0089,
+    0.0089,
+    0.3214,
+    0.5867,
+    0.0089,
+    0.0089
+   ],
+   "question": "You said \"Go to the east table\" but pointed toward the west table. Which one?",
+   "target": "table_right"
+  },
+  "gesture": {
+   "toward": "table_left",
+   "type": "point"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "speech_gesture_conflict",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "point_right",
+    "pointing_angle": -0.896055
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.93,
+    "qualifier": "",
+    "target": "table_right",
+    "transcript": "Go to the east table"
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "speech": {
+   "confidence": 0.93,
+   "text": "Go to the east table"
+  },
+  "story": "The person names the east table while pointing at the west one.",
+  "title": "Voice and gesture disagree"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.7613,
+   "conflicts": [],
+   "decision": "CLARIFY",
+   "explanation": "Gesture favours the west table (88%, confidence 0.78). Combined: the west table at 76%.",
+   "goal": [
+    -3.7,
+    2.0
+   ],
+   "modality_probs": {
+    "gesture": [
+     0.0533,
+     0.0087,
+     0.0112,
+     0.0087,
+     0.0087,
+     0.883,
+     0.0087,
+     0.0087,
+     0.0087
+    ]
+   },
+   "options": [
+    "west table",
+    "no"
+   ],
+   "probs": [
+    0.0861,
+    0.0212,
+    0.0257,
+    0.0212,
+    0.0212,
+    0.7613,
+    0.0212,
+    0.0212,
+    0.0212
+   ],
+   "question": "Do you want me to go to the west table?",
+   "target": "table_left"
+  },
+  "gesture": {
+   "toward": "table_left",
+   "type": "point"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "pointing_only",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "point_right",
+    "pointing_angle": -0.896055
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "unknown",
+    "available": false,
+    "confidence": 0.0,
+    "qualifier": "",
+    "target": "",
+    "transcript": ""
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "story": "No words, just a point. The robot checks before it moves.",
+  "title": "Pointing without speaking"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.76,
+   "conflicts": [],
+   "decision": "EXECUTE",
+   "explanation": "Gesture favours the kitchen (89%, confidence 0.78). Combined: the kitchen at 76%.",
+   "goal": [
+    1.5,
+    2.5
+   ],
+   "modality_probs": {
+    "gesture": [
+     0.0088,
+     0.0088,
+     0.0235,
+     0.8868,
+     0.0088,
+     0.0108,
+     0.0274,
+     0.0164,
+     0.0088
+    ]
+   },
+   "options": [],
+   "probs": [
+    0.0211,
+    0.0212,
+    0.0453,
+    0.76,
+    0.0211,
+    0.0248,
+    0.0511,
+    0.0342,
+    0.0211
+   ],
+   "question": "",
+   "target": "kitchen"
+  },
+  "gesture": {
+   "toward": "kitchen",
+   "type": "point"
+  },
+  "human": [
+   2.5,
+   0.0
+  ],
+  "id": "go_there_pointing",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "point_right",
+    "pointing_angle": -1.19029
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.72,
+    "qualifier": "deictic",
+    "target": "",
+    "transcript": "Go over there"
+   }
+  },
+  "robot": [
+   0.0,
+   0.0,
+   0
+  ],
+  "speech": {
+   "confidence": 0.9,
+   "text": "Go over there"
+  },
+  "story": "The words carry the action, the hand carries the place.",
+  "title": "\"Go over there\" with a point"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [],
+   "confidence": 0.4,
+   "conflicts": [],
+   "decision": "CLARIFY",
+   "explanation": "Heard \"Go to the kitchen\" with low confidence (0.40).",
+   "goal": null,
+   "modality_probs": {},
+   "options": [
+    "kitchen",
+    "something else"
+   ],
+   "probs": [],
+   "question": "Did you say the kitchen?",
+   "target": "kitchen"
+  },
+  "human": [
+   -4.0,
+   -1.4
+  ],
+  "id": "low_confidence_speech",
+  "observed": {
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.4,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "Go to the kitchen"
+   }
+  },
+  "robot": [
+   -4.5,
+   -2.5,
+   0
+  ],
+  "speech": {
+   "confidence": 0.4,
+   "text": "Go to the kitchen"
+  },
+  "story": "The recogniser is unsure of what it heard, so the robot repeats it back.",
+  "title": "Speech heard poorly"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.9924,
+   "conflicts": [],
+   "decision": "EXECUTE",
+   "explanation": "Speech favours the west table (92%, confidence 0.92). Gesture favours the west table (88%, confidence 0.78). Head favours the east table (18%, confidence 0.25). Combined: the west table at 99%.",
+   "goal": [
+    -3.7,
+    2.0
+   ],
+   "modality_probs": {
+    "gesture": [
+     0.0533,
+     0.0087,
+     0.0112,
+     0.0087,
+     0.0087,
+     0.883,
+     0.0087,
+     0.0087,
+     0.0087
+    ],
+    "head": [
+     0.0177,
+     0.175,
+     0.0434,
+     0.1115,
+     0.1776,
+     0.0023,
+     0.1815,
+     0.1111,
+     0.1799
+    ],
+    "speech": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102,
+     0.0102,
+     0.0102
+    ]
+   },
+   "options": [],
+   "probs": [
+    0.0023,
+    0.0008,
+    0.0008,
+    0.0007,
+    0.0008,
+    0.9924,
+    0.0008,
+    0.0007,
+    0.0008
+   ],
+   "question": "",
+   "target": "table_left"
+  },
+  "gesture": {
+   "toward": "table_left",
+   "type": "point"
+  },
+  "head": {
+   "toward": "table_right"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "misleading_gaze",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "point_right",
+    "pointing_angle": -0.896055
+   },
+   "head": {
+    "available": true,
+    "confidence": 0.2544,
+    "pitch": -0.0,
+    "yaw": 0.896055
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.92,
+    "qualifier": "",
+    "target": "table_left",
+    "transcript": "Go to the west table"
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "speech": {
+   "confidence": 0.92,
+   "text": "Go to the west table"
+  },
+  "story": "Voice and hand agree on the west table while the person glances at the other one. Gaze is weak evidence.",
+  "title": "Gaze points elsewhere"
+ },
+ {
+  "expected": {
+   "action": "go_to",
+   "candidates": [
+    "home",
+    "corridor",
+    "living_room",
+    "kitchen",
+    "meeting_room",
+    "table_left",
+    "table_right",
+    "kitchen_table",
+    "meeting_table"
+   ],
+   "confidence": 0.3437,
+   "conflicts": [],
+   "decision": "CLARIFY",
+   "explanation": "Speech favours the west table (25%, confidence 0.72). Gesture favours the kitchen (21%, confidence 0.78). Combined: the kitchen table at 34%.",
+   "goal": [
+    2.6,
+    2.2
+   ],
+   "modality_probs": {
+    "gesture": [
+     0.0033,
+     0.1031,
+     0.0033,
+     0.2057,
+     0.1231,
+     0.0033,
+     0.2033,
+     0.2044,
+     0.1505
+    ],
+    "speech": [
+     0.0025,
+     0.0025,
+     0.0025,
+     0.0025,
+     0.0025,
+     0.2469,
+     0.2469,
+     0.2469,
+     0.2469
+    ]
+   },
+   "options": [
+    "kitchen table",
+    "east table",
+    "meeting table"
+   ],
+   "probs": [
+    0.0005,
+    0.0073,
+    0.0005,
+    0.0125,
+    0.0084,
+    0.0139,
+    0.3422,
+    0.3437,
+    0.2709
+   ],
+   "question": "Which do you mean: the kitchen table, the east table or the meeting table?",
+   "target": "kitchen_table"
+  },
+  "gesture": {
+   "noise_deg": 15,
+   "toward": "table_right",
+   "type": "point"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "noisy_pointing",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "point_left",
+    "pointing_angle": 1.157855
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.72,
+    "qualifier": "deictic",
+    "target": "table",
+    "transcript": "Go to that table"
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "speech": {
+   "confidence": 0.9,
+   "text": "Go to that table"
+  },
+  "story": "Aimed 15 degrees off, the point lands where three tables line up from here (east, kitchen, and meeting table behind the walls), so the robot asks.",
+  "title": "Imprecise pointing"
+ },
+ {
+  "expected": {
+   "action": "stop",
+   "candidates": [],
+   "confidence": 0.7764,
+   "conflicts": [],
+   "decision": "EXECUTE",
+   "explanation": "Stop from gesture: stopping is always obeyed.",
+   "goal": null,
+   "modality_probs": {},
+   "options": [],
+   "probs": [],
+   "question": "",
+   "target": ""
+  },
+  "gesture": {
+   "type": "stop"
+  },
+  "human": [
+   -3.0,
+   3.2
+  ],
+  "id": "stop_overrides",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "stop",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "Go to the kitchen"
+   }
+  },
+  "robot": [
+   -3.0,
+   0.3,
+   90
+  ],
+  "speech": {
+   "confidence": 0.9,
+   "text": "Go to the kitchen"
+  },
+  "story": "A raised palm while saying a destination. Stop wins without debate.",
+  "title": "Stop overrides everything"
+ },
+ {
+  "expected": {
+   "action": "come_here",
+   "candidates": [],
+   "confidence": 0.7764,
+   "conflicts": [],
+   "decision": "EXECUTE",
+   "explanation": "Come to you, from gesture (confidence 0.78).",
+   "goal": [
+    -1.539,
+    -0.0466
+   ],
+   "modality_probs": {},
+   "options": [],
+   "probs": [],
+   "question": "",
+   "target": ""
+  },
+  "gesture": {
+   "type": "come_here"
+  },
+  "human": [
+   -1.0,
+   0.4
+  ],
+  "id": "come_here_gesture",
+  "observed": {
+   "gesture": {
+    "available": true,
+    "confidence": 0.7764,
+    "gesture": "come_here",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "unknown",
+    "available": false,
+    "confidence": 0.0,
+    "qualifier": "",
+    "target": "",
+    "transcript": ""
+   }
+  },
+  "robot": [
+   -4.5,
+   -2.5,
+   0
+  ],
+  "story": "A beckoning V sign with no words. Simple motion commands do not need speech.",
+  "title": "Gesture-only command"
+ },
+ {
+  "expected": {
+   "action": "unknown",
+   "candidates": [],
+   "confidence": 0.0,
+   "conflicts": [],
+   "decision": "REJECT",
+   "explanation": "Could not understand \"Make me a sandwich\".",
+   "goal": null,
+   "modality_probs": {},
+   "options": [],
+   "probs": [],
+   "question": "Try \"go to the kitchen\", or point while saying \"go to that table\".",
+   "target": ""
+  },
+  "human": [
+   -4.0,
+   -1.4
+  ],
+  "id": "unknown_command",
+  "observed": {
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "speech": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.19,
+    "qualifier": "",
+    "target": "",
+    "transcript": "Make me a sandwich"
+   }
+  },
+  "robot": [
+   -4.5,
+   -2.5,
+   0
+  ],
+  "speech": {
+   "confidence": 0.95,
+   "text": "Make me a sandwich"
+  },
+  "story": "Something the robot cannot do. It says so instead of guessing.",
+  "title": "Out-of-vocabulary request"
+ }
+]
