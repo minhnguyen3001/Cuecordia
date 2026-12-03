@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { classifyGesture, estimateHead, fuse, indexLocations, parseSpeech, seqRatio } from '../js/cairn.js';
+import { classifyGesture, estimateHead, fuse, indexLocations, parseSpeech, seqRatio } from '../js/cuecordia.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const fx = read('./fixtures.json');

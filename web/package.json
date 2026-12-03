@@ -1,5 +1,5 @@
 {
-  "name": "cairn-web",
+  "name": "cuecordia-web",
   "private": true,
   "type": "module",
   "scripts": {"test": "node --test tests/"}

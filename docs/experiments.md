@@ -5,9 +5,9 @@ All numbers below come from real runs in this repository's simulation. Raw per-g
 
 ## N1: Nav2 destination tour (Phase 2)
 
-**Setup.** `cairn_home` world, robot spawned in the lobby (−4.5, −2.5). `nav_tour` visits the
+**Setup.** `cuecordia_home` world, robot spawned in the lobby (−4.5, −2.5). `nav_tour` visits the
 8 other destinations in `locations.yaml` and then returns home (9 goals, run sequentially, so each
-start is the previous goal). Nav2 Jazzy defaults (MPPI controller, NavFn planner) with CAIRN's
+start is the previous goal). Nav2 Jazzy defaults (MPPI controller, NavFn planner) with Cuecordia's
 footprint/inflation (docs/architecture.md D9). Timeout 120 s (sim time) per goal.
 
 **Measurement.** All metrics use Gazebo's ground-truth pose, not Nav2's own result (D7):
@@ -18,9 +18,9 @@ footprint/inflation (docs/architecture.md D9). Timeout 120 s (sim time) per goal
 
 **Reproduce.**
 ```bash
-scripts/cairn.sh shell
-ros2 launch cairn_navigation nav.launch.py [slam:=true] [yield_to_robot:=false] &
-ros2 run cairn_navigation nav_tour --out experiments/results/navigation/<name>.json [--slam --save-map <path>]
+scripts/cuecordia.sh shell
+ros2 launch cuecordia_navigation nav.launch.py [slam:=true] [yield_to_robot:=false] &
+ros2 run cuecordia_navigation nav_tour --out experiments/results/navigation/<name>.json [--slam --save-map <path>]
 ```
 
 ### Results

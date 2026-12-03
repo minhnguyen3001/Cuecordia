@@ -1,4 +1,4 @@
-# Try CAIRN yourself
+# Try Cuecordia yourself
 
 Pick the path that fits how much time you have:
 
@@ -10,7 +10,7 @@ Pick the path that fits how much time you have:
 | 5 minutes | [5. Replay perception scenarios in ROS](#5-replay-perception-scenarios-in-ros) | Docker |
 
 Docker paths: start Docker Desktop (`open -a Docker` on macOS). First time only:
-`scripts/cairn.sh image && scripts/cairn.sh build` (about 5 GB, a few minutes).
+`scripts/cuecordia.sh image && scripts/cuecordia.sh build` (about 5 GB, a few minutes).
 
 ## 0. The interactive website
 
@@ -33,7 +33,7 @@ Logic tests: `node --test web/tests/*.test.mjs` (needs Node 18+).
 ## 1. Run the automated tests (2 minutes, no window)
 
 ```bash
-scripts/cairn.sh test
+scripts/cuecordia.sh test
 ```
 Expect `Summary: N tests, 0 errors, 0 failures`. This boots Gazebo headless, checks every sensor,
 drives the robot, and sends Nav2 from the lobby to the kitchen, judged on Gazebo's true robot pose.
@@ -42,7 +42,7 @@ drives the robot, and sends Nav2 from the lobby to the kitchen, judged on Gazebo
 
 Terminal 1:
 ```bash
-scripts/cairn.sh view
+scripts/cuecordia.sh view
 ```
 Wait for `Viewer ready`, then open **http://localhost:6080/vnc.html** and click **Connect**.
 You get a desktop with three windows (give it ~30–60 s to load):
@@ -56,27 +56,27 @@ You get a desktop with three windows (give it ~30–60 s to load):
 The robot starts in the lobby (bottom-left). Rooms: living room with two tables (top-left),
 kitchen (top-right), corridor (middle), meeting room (bottom-right).
 
-Lighter options: `scripts/cairn.sh view gui:=false` (no Gazebo window, RViz only, much less CPU),
-`scripts/cairn.sh view slam:=true` (build the map live in RViz while you drive),
-`scripts/cairn.sh view yield_to_robot:=false` (pedestrians no longer stop for the robot).
+Lighter options: `scripts/cuecordia.sh view gui:=false` (no Gazebo window, RViz only, much less CPU),
+`scripts/cuecordia.sh view slam:=true` (build the map live in RViz while you drive),
+`scripts/cuecordia.sh view yield_to_robot:=false` (pedestrians no longer stop for the robot).
 
 ## 3. Send the robot on a measured tour
 
 While `view` runs, in terminal 2:
 ```bash
-scripts/cairn.sh tour kitchen table_left home     # or no names = all 9 destinations
+scripts/cuecordia.sh tour kitchen table_left home     # or no names = all 9 destinations
 ```
 Each goal prints success, time, path length, final error against the true pose, recoveries and
 minimum LiDAR clearance, followed by a summary. Destination names are in
-`ros2_ws/src/cairn_simulation/config/locations.yaml`.
+`ros2_ws/src/cuecordia_simulation/config/locations.yaml`.
 
 ## 4. Poke around
 
 ```bash
-scripts/cairn.sh attach            # shell inside the running container
+scripts/cuecordia.sh attach            # shell inside the running container
 ros2 topic list
 ros2 topic hz /scan
-ros2 topic echo /cairn/ground_truth_pose --once
+ros2 topic echo /cuecordia/ground_truth_pose --once
 ```
 
 ## 5. Replay perception scenarios in ROS
@@ -84,16 +84,16 @@ ros2 topic echo /cairn/ground_truth_pose --once
 The 12 research scenarios (the same ones as on the website) can be published as ROS messages, which is how the
 fusion and task-manager nodes will be tested:
 ```bash
-scripts/cairn.sh shell
-ros2 run cairn_perception scenario_player --ros-args -p scenario:=speech_gesture_conflict &
-ros2 topic echo /cairn/gesture --once      # gesture: point_right, pointing_angle: -0.90, confidence: 0.78
+scripts/cuecordia.sh shell
+ros2 run cuecordia_perception scenario_player --ros-args -p scenario:=speech_gesture_conflict &
+ros2 topic echo /cuecordia/gesture --once      # gesture: point_right, pointing_angle: -0.90, confidence: 0.78
 ```
-Leave out `-p scenario:=...` to cycle through all 12 (one per second). Topics: `/cairn/speech`, `/cairn/gesture`,
-`/cairn/head_pose`, `/cairn/human_pose`, `/cairn/scenario`. Scenario definitions: `cairn_ai/cairn_ai/scenarios.yaml`.
+Leave out `-p scenario:=...` to cycle through all 12 (one per second). Topics: `/cuecordia/speech`, `/cuecordia/gesture`,
+`/cuecordia/head_pose`, `/cuecordia/human_pose`, `/cuecordia/scenario`. Scenario definitions: `cuecordia_ai/cuecordia_ai/scenarios.yaml`.
 
 ## Troubleshooting
 
 - **Page doesn't load:** wait until terminal 1 prints `Viewer ready`; make sure nothing else uses port 6080.
-- **"container name cairn_view already in use":** a previous viewer is still running: `docker rm -f cairn_view`.
+- **"container name cuecordia_view already in use":** a previous viewer is still running: `docker rm -f cuecordia_view`.
 - **Slow or choppy:** software rendering on CPU. Use `gui:=false`, or close the Gazebo window.
 - **Stop everything:** Ctrl-C in terminal 1 (the container is removed automatically).

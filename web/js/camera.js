@@ -1,6 +1,6 @@
 // Optional webcam input: MediaPipe hand and face landmarks, loaded on demand from a CDN.
 // The robot's logic gets landmarks in UNMIRRORED image coordinates with x and z scaled by the
-// aspect ratio so all three axes share one unit, matching cairn_ai.gesture / cairn_ai.head_pose.
+// aspect ratio so all three axes share one unit, matching cuecordia_ai.gesture / cuecordia_ai.head_pose.
 const VERSION = '0.10.14';
 const BASE = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VERSION}`;
 const HAND_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';

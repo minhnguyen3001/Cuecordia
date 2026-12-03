@@ -3,26 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CAIRN: a robot that asks when it isn't sure</title>
+  <title>Cuecordia: a robot that asks when it isn't sure</title>
   <meta name="description" content="Give a simulated robot an instruction by speaking, pointing and looking. It combines all three, estimates how sure it is, and asks when the signals disagree.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 6 64 58'%3E%3Cellipse cx='32' cy='50.5' rx='25' ry='8.5' fill='%234656A8'/%3E%3Cellipse cx='30' cy='34.5' rx='17.5' ry='6.5' fill='%232F8C8C'/%3E%3Cellipse cx='33.5' cy='21' rx='11' ry='5.5' fill='%238A4E8C'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 4 64 56'%3E%3Cg fill='none' stroke-width='8' stroke-linecap='round'%3E%3Cpath d='M8 13 C 27 13, 31 32, 50 32' stroke='%238A4E8C'/%3E%3Cpath d='M8 32 H 50' stroke='%232F8C8C'/%3E%3Cpath d='M8 51 C 27 51, 31 32, 50 32' stroke='%234656A8'/%3E%3C/g%3E%3Ccircle cx='51' cy='32' r='9' fill='%232E3236'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script>try { const t = localStorage.getItem('cairn-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-  <link rel="modulepreload" href="js/cairn.js">
+  <script>try { const t = localStorage.getItem('cuecordia-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+  <link rel="modulepreload" href="js/cuecordia.js">
   <link rel="modulepreload" href="js/planner.js">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
   <a class="skip" href="#say">Skip to the controls</a>
   <header class="masthead">
-    <a class="wordmark" href="#top" aria-label="CAIRN, back to the top">
-      <svg class="mark" viewBox="0 6 64 58" aria-hidden="true">
-        <ellipse cx="32" cy="50.5" rx="25" ry="8.5" fill="var(--speech)"/><ellipse cx="30" cy="34.5" rx="17.5" ry="6.5" fill="var(--hand)"/><ellipse cx="33.5" cy="21" rx="11" ry="5.5" fill="var(--gaze)"/>
+    <a class="wordmark" href="#top" aria-label="Cuecordia, back to the top">
+      <svg class="mark" viewBox="0 4 64 56" aria-hidden="true">
+        <g fill="none" stroke-width="7" stroke-linecap="round"><path d="M8 13 C 27 13, 31 32, 50 32" stroke="var(--gaze)"/><path d="M8 32 H 50" stroke="var(--hand)"/><path d="M8 51 C 27 51, 31 32, 50 32" stroke="var(--speech)"/></g><circle cx="51" cy="32" r="8" fill="var(--ink)"/>
       </svg>
-      <span>CAIRN</span>
+      <span>Cuecordia</span>
     </a>
     <nav aria-label="Sections">
       <a href="#cases">Research cases</a>
@@ -35,7 +35,7 @@
   <main id="top">
     <section class="intro">
       <h1>Tell a robot where to go, and watch it decide whether it understood you.</h1>
-      <p class="lede">CAIRN listens to what you say, follows where you point and notices where you look.
+      <p class="lede">Cuecordia listens to what you say, follows where you point and notices where you look.
         When those signals disagree, or none of them is clear, it asks instead of guessing.</p>
     </section>
 
@@ -161,7 +161,7 @@
   </main>
 
   <footer class="footer">
-    <p>CAIRN, Confidence-Aware Intent Recognition for Navigation, is a simulation-only student research project.
+    <p>Cuecordia (cue + concordia, agreement) is a simulation-only student research project on confidence-aware intent recognition for robot navigation.
       Everything on this page runs in your browser; nothing you type is sent anywhere unless you use your browser's
       own speech recognition.</p>
     <p><a href="https://github.com/minhnguyen3001/MIRA">Source code, tests and full robot simulation on GitHub</a></p>

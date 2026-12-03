@@ -1,6 +1,6 @@
-# CAIRN system design
+# Cuecordia system design
 
-This page explains how CAIRN is built, from the big picture down to message fields.
+This page explains how Cuecordia is built, from the big picture down to message fields.
 Read the first two diagrams for the overview; the rest is for people working on the code.
 
 **Legend used in every diagram:** solid green boxes are built and tested; dashed grey boxes are planned.
@@ -16,7 +16,7 @@ flowchart TB
         rep["📼 Scenario replay"]
     end
 
-    subgraph AI["cairn_ai: plain Python, no ROS"]
+    subgraph AI["cuecordia_ai: plain Python, no ROS"]
         direction LR
         sp["🗣️ Speech parser"]
         ge["👉 Gesture classifier"]
@@ -29,9 +29,9 @@ flowchart TB
 
     subgraph ROS["ROS 2 Jazzy"]
         direction LR
-        per["cairn_perception<br/>scenario player"]
-        fn["cairn_intent_fusion"]
-        tm["cairn_task_manager<br/>clarify or execute"]
+        per["cuecordia_perception<br/>scenario player"]
+        fn["cuecordia_intent_fusion"]
+        tm["cuecordia_task_manager<br/>clarify or execute"]
         nav["Nav2 + AMCL / SLAM"]
         per --> fn --> tm --> nav
     end
@@ -53,7 +53,7 @@ flowchart TB
     class cam,fn,tm planned
 ```
 
-The design rule behind it: **all the thinking lives in `cairn_ai`, a plain Python package**. ROS nodes only
+The design rule behind it: **all the thinking lives in `cuecordia_ai`, a plain Python package**. ROS nodes only
 convert messages and call into it, and the website runs a line-by-line JavaScript copy of it. That keeps the
 logic testable in under a second on any laptop, and guarantees that the website, the tests and the robot agree.
 
@@ -88,7 +88,7 @@ flowchart TD
     class STOP,REJ no
 ```
 
-All thresholds live in one file, [`cairn_ai/cairn_ai/config.json`](../cairn_ai/cairn_ai/config.json).
+All thresholds live in one file, [`cuecordia_ai/cuecordia_ai/config.json`](../cuecordia_ai/cuecordia_ai/config.json).
 
 | Signal | How it becomes a probability per place |
 |---|---|
@@ -129,7 +129,7 @@ sequenceDiagram
 
 ## 4. Code structure (UML)
 
-Classes and main functions in `cairn_ai`. Every observation carries `available` and `confidence`,
+Classes and main functions in `cuecordia_ai`. Every observation carries `available` and `confidence`,
 so the fusion always knows what is missing and how much to trust what is there.
 
 ```mermaid
@@ -215,10 +215,10 @@ How the website stays identical to the Python code:
 
 ```mermaid
 flowchart LR
-    py["cairn_ai<br/>(Python)"] --> b["scripts/build_web_data.py"]
+    py["cuecordia_ai<br/>(Python)"] --> b["scripts/build_web_data.py"]
     b --> d["web/data/*.json<br/>world, config, scenarios, results"]
     b --> fx["web/tests/fixtures.json<br/>682 input → expected output cases"]
-    js["web/js/cairn.js<br/>(JavaScript port)"] --> t{"node --test<br/>parity tests"}
+    js["web/js/cuecordia.js<br/>(JavaScript port)"] --> t{"node --test<br/>parity tests"}
     fx --> t
     t -->|pass| pages["GitHub Pages<br/>deploy"]
     d --> pages
@@ -228,16 +228,16 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    sp["scenario_player"] -->|/cairn/speech| fz["intent fusion"]
-    sp -->|/cairn/gesture| fz
-    sp -->|/cairn/head_pose| fz
-    sp -->|/cairn/human_pose| fz
-    fz -->|/cairn/intent| tm["task manager"]
-    tm -->|/cairn/robot_say| you(["you"])
+    sp["scenario_player"] -->|/cuecordia/speech| fz["intent fusion"]
+    sp -->|/cuecordia/gesture| fz
+    sp -->|/cuecordia/head_pose| fz
+    sp -->|/cuecordia/human_pose| fz
+    fz -->|/cuecordia/intent| tm["task manager"]
+    tm -->|/cuecordia/robot_say| you(["you"])
     tm -->|navigate_to_pose| nav2["Nav2"]
     nav2 -->|/cmd_vel| gz["Gazebo + ros_gz_bridge"]
     gz -->|/scan /odom /tf /imu /camera| nav2
-    gz -->|/cairn/ground_truth_pose| ev["nav_tour evaluator"]
+    gz -->|/cuecordia/ground_truth_pose| ev["nav_tour evaluator"]
     ev -->|navigate_to_pose| nav2
 
     classDef done fill:#e3efdf,stroke:#4f7a4a
@@ -250,27 +250,27 @@ flowchart LR
 
 | Package | Status | What it does |
 |---|---|---|
-| `cairn_ai/` (repo root, pip) | ✅ | speech parser, gesture classifier, head pose, fusion, 12 research scenarios |
-| `web/` | ✅ | interactive website: JS port of `cairn_ai`, floor-plan simulator, research cases |
-| `cairn_description` | ✅ | robot model: differential drive, LiDAR, RGB-D camera, IMU |
-| `cairn_simulation` | ✅ | home world (generated), named places, ROS–Gazebo bridge, pedestrians |
-| `cairn_navigation` | ✅ | Nav2 + SLAM settings, map, `nav_tour` evaluator, `compare_maps` |
-| `cairn_interfaces` | ✅ | message definitions (below) |
-| `cairn_perception` | ✅ | `scenario_player`: replays scenarios as observation messages |
-| `cairn_intent_fusion` | ⬜ | ROS wrapper around `cairn_ai.fusion` |
-| `cairn_task_manager` | ⬜ | clarification dialogue and Nav2 goals |
-| `cairn_bringup` | ⬜ | one launch file for the whole system |
+| `cuecordia_ai/` (repo root, pip) | ✅ | speech parser, gesture classifier, head pose, fusion, 12 research scenarios |
+| `web/` | ✅ | interactive website: JS port of `cuecordia_ai`, floor-plan simulator, research cases |
+| `cuecordia_description` | ✅ | robot model: differential drive, LiDAR, RGB-D camera, IMU |
+| `cuecordia_simulation` | ✅ | home world (generated), named places, ROS–Gazebo bridge, pedestrians |
+| `cuecordia_navigation` | ✅ | Nav2 + SLAM settings, map, `nav_tour` evaluator, `compare_maps` |
+| `cuecordia_interfaces` | ✅ | message definitions (below) |
+| `cuecordia_perception` | ✅ | `scenario_player`: replays scenarios as observation messages |
+| `cuecordia_intent_fusion` | ⬜ | ROS wrapper around `cuecordia_ai.fusion` |
+| `cuecordia_task_manager` | ⬜ | clarification dialogue and Nav2 goals |
+| `cuecordia_bringup` | ⬜ | one launch file for the whole system |
 | `reinforcement_learning/` | ⬜ | Gymnasium environment, PPO training and evaluation |
 
 ### Topics
 
 | Topic | Type | Direction | Rate |
 |---|---|---|---|
-| `/cairn/speech` | cairn_interfaces/SpeechObservation | perception → fusion | per instruction |
-| `/cairn/gesture` | cairn_interfaces/GestureObservation | perception → fusion | per instruction |
-| `/cairn/head_pose` | cairn_interfaces/HeadPoseObservation | perception → fusion | per instruction |
-| `/cairn/human_pose` | geometry_msgs/PoseStamped (map) | perception → fusion | per instruction |
-| `/cairn/scenario` | std_msgs/String | replay only | per instruction |
+| `/cuecordia/speech` | cuecordia_interfaces/SpeechObservation | perception → fusion | per instruction |
+| `/cuecordia/gesture` | cuecordia_interfaces/GestureObservation | perception → fusion | per instruction |
+| `/cuecordia/head_pose` | cuecordia_interfaces/HeadPoseObservation | perception → fusion | per instruction |
+| `/cuecordia/human_pose` | geometry_msgs/PoseStamped (map) | perception → fusion | per instruction |
+| `/cuecordia/scenario` | std_msgs/String | replay only | per instruction |
 | `/clock` | rosgraph_msgs/Clock | gz→ROS | sim |
 | `/cmd_vel` | geometry_msgs/Twist | ROS→gz | – |
 | `/odom` | nav_msgs/Odometry | gz→ROS | 30 Hz |
@@ -280,13 +280,13 @@ flowchart LR
 | `/imu` | sensor_msgs/Imu | gz→ROS | 50 Hz |
 | `/camera/image_raw`, `/camera/depth/image_raw`, `/camera/camera_info` | sensor_msgs (320×240) | gz→ROS | 10 Hz |
 | `/model/pedestrian_N/cmd_vel`, `/model/pedestrian_N/pose` | Twist / PoseStamped | both | 20 Hz |
-| `/cairn/ground_truth_pose` | geometry_msgs/PoseStamped (world) | gz→ROS | 20 Hz, **evaluation only** |
+| `/cuecordia/ground_truth_pose` | geometry_msgs/PoseStamped (world) | gz→ROS | 20 Hz, **evaluation only** |
 | `/map`, `/amcl_pose`, `navigate_to_pose` action | Nav2 standard | – | – |
 
 ### Messages
 
-Defined in [`ros2_ws/src/cairn_interfaces/msg/`](../ros2_ws/src/cairn_interfaces/msg); field names match the
-`cairn_ai` classes above one to one, plus a `std_msgs/Header`.
+Defined in [`ros2_ws/src/cuecordia_interfaces/msg/`](../ros2_ws/src/cuecordia_interfaces/msg); field names match the
+`cuecordia_ai` classes above one to one, plus a `std_msgs/Header`.
 Angles are radians, relative to the person: pointing is relative to where they face (+ = their left),
 head yaw is relative to facing the robot.
 
@@ -297,8 +297,8 @@ head yaw is relative to facing the robot.
 | `HeadPoseObservation` | available, yaw, pitch, confidence |
 | `IntentEstimate` | action, target, confidence, decision, candidates[], probs[], conflicts[], explanation, question, options[], has_goal, goal |
 
-Planned: the task manager exposes `/cairn/cancel` (std_srvs/Trigger) and publishes `/cairn/task_status`
-and `/cairn/robot_say` (std_msgs/String).
+Planned: the task manager exposes `/cuecordia/cancel` (std_srvs/Trigger) and publishes `/cuecordia/task_status`
+and `/cuecordia/robot_say` (std_msgs/String).
 
 ## 6. Robot and world
 
@@ -306,7 +306,7 @@ and `/cairn/robot_say` (std_msgs/String).
 TF tree: `map → odom → base_footprint → base_link → {wheels, lidar_link, camera_link → camera_optical_frame, imu_link}`.
 `odom → base_footprint` comes from Gazebo's DiffDrive; `map → odom` from AMCL or SLAM Toolbox.
 
-**World** `cairn_home`, 12 × 8 m:
+**World** `cuecordia_home`, 12 × 8 m:
 
 ```
 ┌──────────────────────┬──────────────────────┐
@@ -321,15 +321,15 @@ TF tree: `map → odom → base_footprint → base_link → {wheels, lidar_link,
 └─────────────────────┴───────────────────────┘
 ```
 
-Generated by `cairn_simulation/scripts/generate_world.py` (a test fails if the world file is stale).
-The 9 named places, with their labels and aliases, are in `cairn_simulation/config/locations.yaml`,
+Generated by `cuecordia_simulation/scripts/generate_world.py` (a test fails if the world file is stale).
+The 9 named places, with their labels and aliases, are in `cuecordia_simulation/config/locations.yaml`,
 the single list used by the simulation, the fusion and the website.
 
 ## 7. Runtime environment
 
 ROS 2 Jazzy + Gazebo Harmonic (gz-sim 8) in an Ubuntu 24.04 Docker container (`docker/Dockerfile`,
-`scripts/cairn.sh`). Gazebo runs without a window, rendering sensors in software, so no GPU or display is needed;
-a browser desktop (noVNC) shows RViz and Gazebo on demand. `cairn_ai` is on the container's `PYTHONPATH`.
+`scripts/cuecordia.sh`). Gazebo runs without a window, rendering sensors in software, so no GPU or display is needed;
+a browser desktop (noVNC) shows RViz and Gazebo on demand. `cuecordia_ai` is on the container's `PYTHONPATH`.
 See [installation.md](installation.md).
 
 ## 8. Design principles
@@ -352,14 +352,14 @@ See [installation.md](installation.md).
 | D4 | Sensors: 320×240 RGB-D at 10 Hz, 360-beam LiDAR at 10 Hz | Software rendering budget; configurable via `camera_rate` launch arg. |
 | D5 | World generated from a Python layout table | One source of truth; a test guards against stale SDF. |
 | D6 | Primary navigation = AMCL on a ground-truth map generated from the layout; SLAM Toolbox is a second mode | Known map isolates navigation from mapping errors; the SLAM map is scored against it (`compare_maps`). |
-| D7 | Navigation is evaluated on Gazebo ground truth (`/cairn/ground_truth_pose`), never on Nav2's own result | Observed Nav2 reporting SUCCEEDED while the robot was 8 m away after AMCL diverged. |
+| D7 | Navigation is evaluated on Gazebo ground truth (`/cuecordia/ground_truth_pose`), never on Nav2's own result | Observed Nav2 reporting SUCCEEDED while the robot was 8 m away after AMCL diverged. |
 | D8 | Pedestrians are closed-loop waypoint walkers that stop when the robot is <0.9 m ahead (`yield_to_robot`) | Non-yielding 70 kg kinematic boxes shove the robot, which breaks odometry and AMCL; real people yield. `yield_to_robot:=false` keeps the stress case. This makes the benchmark easier and is reported as such. |
 | D9 | Jazzy default Nav2 stack (MPPI controller, NavFn) with only footprint/inflation/initial-pose changes | Defaults reached 9/9 goals; tune only against measured failures. |
 | D10 | SLAM map frame = robot start pose; tour converts goals, `compare_maps --offset` converts the map | slam_toolbox ignores `map_start_pose` when mapping from scratch (observed). |
-| D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cairn.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |
-| D12 | `cairn_ai` is ROS-free and all thresholds live in one JSON file shared with the website | Testable on the host in < 1 s; the website and ROS nodes cannot drift from the reference. |
+| D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cuecordia.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |
+| D12 | `cuecordia_ai` is ROS-free and all thresholds live in one JSON file shared with the website | Testable on the host in < 1 s; the website and ROS nodes cannot drift from the reference. |
 | D13 | Website runs fusion client-side from a JS port, checked against 682 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
 | D14 | Website driving uses a 0.1 m grid A* with 0.32 m inflation, not Nav2 | Nav2 cannot run in a browser; the page says so. Nav2 numbers come only from the Gazebo runs. |
 | D15 | Head pose is closed-form from five face landmarks, not solvePnP | No camera calibration needed and exact on the synthetic face model; ignores roll and lens distortion. |
-| D16 | ROS nodes import `cairn_ai` via `PYTHONPATH=/cairn/cairn_ai` in the image instead of a colcon package | Keeps one copy of the code, usable both on the host (venv) and in the container. |
+| D16 | ROS nodes import `cuecordia_ai` via `PYTHONPATH=/cuecordia/cuecordia_ai` in the image instead of a colcon package | Keeps one copy of the code, usable both on the host (venv) and in the container. |
 | D17 | Website deployed by GitHub Actions to Pages, gated on the parity tests | Free static hosting; a logic mismatch can never reach the public site. |

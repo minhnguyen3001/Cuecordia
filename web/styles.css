@@ -1,4 +1,4 @@
-/* CAIRN web demo. Palette: trail stones and survey paper; one hue per signal. */
+/* Cuecordia web demo. Palette: survey paper and granite ink; one hue per signal. */
 :root {
   /* light-dark(light value, dark value); the theme follows the system unless the header toggle sets data-theme */
   color-scheme: light dark;
@@ -55,7 +55,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .wordmark { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; }
 .wordmark span { font-weight: 800; font-stretch: 125%; font-size: 1.3rem; letter-spacing: 0.04em; }
-.mark { width: 34px; height: 31px; }
+.mark { width: 36px; height: 32px; }
 .masthead nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.95rem; }
 .theme-btn { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border: 1px solid var(--rule); border-radius: 999px; background: transparent; color: var(--slate); }
 .theme-btn:hover { color: var(--ink); border-color: var(--slate); }

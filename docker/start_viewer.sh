@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start a virtual desktop (:1) and serve it to the browser at http://localhost:6080/vnc.html.
-# Local development only: no VNC password, and the port is published on 127.0.0.1 by scripts/cairn.sh.
+# Local development only: no VNC password, and the port is published on 127.0.0.1 by scripts/cuecordia.sh.
 set -e
 Xvnc :1 -geometry 1600x900 -depth 24 -SecurityTypes None -localhost yes >/tmp/xvnc.log 2>&1 &
 export DISPLAY=:1

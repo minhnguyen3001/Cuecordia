@@ -1,12 +1,13 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-    <img src="docs/images/logo-light.svg" alt="CAIRN" height="64">
+    <img src="docs/images/logo-light.svg" alt="Cuecordia" height="64">
   </picture>
 </p>
 
 <p align="center">
-  <b>Confidence-Aware Intent Recognition for Navigation</b><br>
+  <b>Confidence-aware intent recognition for robot navigation</b><br>
+  <i>cue + concordia: the robot acts when your cues agree</i><br><br>
   A simulated home robot that understands what you say, where you point and where you look,<br>
   and asks when it isn't sure.
 </p>
@@ -58,7 +59,7 @@ flowchart LR
     N --> W["🏠 Gazebo robot"]
 ```
 
-The decision logic is plain Python (`cairn_ai/`); ROS 2 nodes wrap it, and the website runs a JavaScript port
+The decision logic is plain Python (`cuecordia_ai/`); ROS 2 nodes wrap it, and the website runs a JavaScript port
 checked against the Python on 682 shared test cases. Diagrams, UML and design decisions: [docs/architecture.md](docs/architecture.md).
 
 ## Quick start
@@ -67,8 +68,8 @@ checked against the Python on 682 shared test cases. Diagrams, UML and design de
 |---|---|
 | Try it, nothing to install | open the [live demo](https://minhnguyen3001.github.io/MIRA/) |
 | Website locally | `python3 -m http.server 8000 --directory web` |
-| Full simulation in your browser | `scripts/cairn.sh image` (once), then `scripts/cairn.sh view` → http://localhost:6080/vnc.html |
-| All tests | `scripts/cairn.sh test` · `.venv/bin/python -m pytest cairn_ai/tests` · `node --test web/tests/*.test.mjs` |
+| Full simulation in your browser | `scripts/cuecordia.sh image` (once), then `scripts/cuecordia.sh view` → http://localhost:6080/vnc.html |
+| All tests | `scripts/cuecordia.sh test` · `.venv/bin/python -m pytest cuecordia_ai/tests` · `node --test web/tests/*.test.mjs` |
 
 The simulation needs only Docker. Setup: [docs/installation.md](docs/installation.md).
 
@@ -88,7 +89,7 @@ not measured yet. Runs are few, so treat these as early numbers.
 ## Repository
 
 ```
-cairn_ai/        perception + fusion library (Python, no ROS)
+cuecordia_ai/        perception + fusion library (Python, no ROS)
 web/             interactive website and its tests
 ros2_ws/src/     robot, world, navigation, messages, perception nodes (ROS 2 packages)
 docker/          container image          scripts/   build, test, run helpers

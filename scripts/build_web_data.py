@@ -15,17 +15,17 @@ import random
 
 import yaml
 
-from cairn_ai import fusion, gesture, head_pose, speech
-from cairn_ai.scenario import load_scenarios, run
-from cairn_ai.types import GestureObservation, HeadPoseObservation, Pose2D, SpeechObservation
-from cairn_ai.world import DEFAULT_LOCATIONS, facing, load_config, load_locations
+from cuecordia_ai import fusion, gesture, head_pose, speech
+from cuecordia_ai.scenario import load_scenarios, run
+from cuecordia_ai.types import GestureObservation, HeadPoseObservation, Pose2D, SpeechObservation
+from cuecordia_ai.world import DEFAULT_LOCATIONS, facing, load_config, load_locations
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WEB = ROOT / 'web'
 
 
 def _world_layout():
-    path = ROOT / 'ros2_ws' / 'src' / 'cairn_simulation' / 'scripts' / 'generate_world.py'
+    path = ROOT / 'ros2_ws' / 'src' / 'cuecordia_simulation' / 'scripts' / 'generate_world.py'
     spec = importlib.util.spec_from_file_location('generate_world', path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -38,7 +38,7 @@ def world_json() -> dict:
     locs = load_locations()
     walls = [{'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2} for x1, y1, x2, y2 in gw.WALLS]
     furniture = [{'name': n, 'x': x, 'y': y, 'w': sx, 'h': sy} for n, (x, y, sx, sy, _, _) in gw.FURNITURE.items()]
-    peds_cfg = yaml.safe_load((ROOT / 'ros2_ws/src/cairn_simulation/config/pedestrians.yaml').read_text())
+    peds_cfg = yaml.safe_load((ROOT / 'ros2_ws/src/cuecordia_simulation/config/pedestrians.yaml').read_text())
     p = peds_cfg['pedestrian_driver']['ros__parameters']
     pedestrians = [{'name': n, 'x': gw.PEDESTRIANS[n][0], 'y': gw.PEDESTRIANS[n][1], 'axis': a, 'low': lo, 'high': hi,
                     'speed': s} for n, a, lo, hi, s in zip(p['names'], p['axes'], p['lows'], p['highs'], p['speeds'])]
@@ -74,10 +74,10 @@ def results_json() -> dict:
                      'collisions': round(s['collision_rate'] * s['goals']), 'recoveries': s['recoveries'],
                      'mean_time_s': s['mean_time_s'], 'mean_path_ratio': s['mean_path_ratio']})
     spec = importlib.util.spec_from_file_location(
-        'map_metrics', ROOT / 'ros2_ws/src/cairn_navigation/cairn_navigation/map_metrics.py')
+        'map_metrics', ROOT / 'ros2_ws/src/cuecordia_navigation/cuecordia_navigation/map_metrics.py')
     mm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mm)
-    truth, res, origin = mm.load_map(str(ROOT / 'ros2_ws/src/cairn_navigation/maps/cairn_home.yaml'))
+    truth, res, origin = mm.load_map(str(ROOT / 'ros2_ws/src/cuecordia_navigation/maps/cuecordia_home.yaml'))
     test, tres, torigin = mm.load_map(str(nav / 'slam_map.yaml'))
     spawn = yaml.safe_load(DEFAULT_LOCATIONS.read_text())['spawn']
     torigin = (torigin[0] + spawn['x'], torigin[1] + spawn['y'])

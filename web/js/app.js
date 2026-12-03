@@ -1,8 +1,8 @@
-// CAIRN web demo: floor plan, controls, live intent preview, and a simple driving robot.
+// Cuecordia web demo: floor plan, controls, live intent preview, and a simple driving robot.
 import {
   ACTION_TEXT, CLARIFY, EXECUTE, REJECT, classifyGesture, estimateHead, facing, fuse, headFromYaw,
   indexLocations, noGesture, noHead, noSpeech, parseSpeech, pyFixed, relativeBearing, wrap,
-} from './cairn.js';
+} from './cuecordia.js';
 import { buildGrid, nearestFree, pathLength, plan } from './planner.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -755,7 +755,7 @@ function setupTheme() {
   };
   btn.addEventListener('click', () => {
     root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
-    try { localStorage.setItem('cairn-theme', root.dataset.theme); } catch { /* storage unavailable: theme lasts this visit */ }
+    try { localStorage.setItem('cuecordia-theme', root.dataset.theme); } catch { /* storage unavailable: theme lasts this visit */ }
     paint();
   });
   system.addEventListener('change', paint);

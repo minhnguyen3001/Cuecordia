@@ -5,7 +5,7 @@ What you need depends on what you want to run:
 | Part | Needs | Install |
 |---|---|---|
 | Website | nothing (or Python 3 to serve it locally) | – |
-| `cairn_ai` library + tests | Python ≥ 3.10, [uv](https://docs.astral.sh/uv/) or pip | `uv venv && uv pip install -e 'cairn_ai[dev]'` |
+| `cuecordia_ai` library + tests | Python ≥ 3.10, [uv](https://docs.astral.sh/uv/) or pip | `uv venv && uv pip install -e 'cuecordia_ai[dev]'` |
 | Website logic tests | Node.js ≥ 18 | – |
 | ROS 2 simulation | Docker Desktop | steps below |
 
@@ -33,26 +33,26 @@ are fully functional.
 1. Install and start Docker Desktop (the only host-level dependency).
 2. Build the image (one time, about 5 GB on disk):
    ```bash
-   scripts/cairn.sh image
+   scripts/cuecordia.sh image
    ```
 3. Build and test the ROS workspace:
    ```bash
-   scripts/cairn.sh build
-   scripts/cairn.sh test      # 33 tests incl. headless simulation + Nav2 (~1–2 min)
+   scripts/cuecordia.sh build
+   scripts/cuecordia.sh test      # 33 tests incl. headless simulation + Nav2 (~1–2 min)
    ```
 4. Run the simulation:
    ```bash
-   scripts/cairn.sh sim                     # headless
-   scripts/cairn.sh sim camera_rate:=5      # lighter
-   scripts/cairn.sh shell                   # second terminal: docker exec / inspect topics
+   scripts/cuecordia.sh sim                     # headless
+   scripts/cuecordia.sh sim camera_rate:=5      # lighter
+   scripts/cuecordia.sh shell                   # second terminal: docker exec / inspect topics
    ```
-5. After changing `cairn_ai` (logic or `config.json`), regenerate the website data and check the JS port still agrees:
+5. After changing `cuecordia_ai` (logic or `config.json`), regenerate the website data and check the JS port still agrees:
    ```bash
-   .venv/bin/python -m pytest cairn_ai/tests
+   .venv/bin/python -m pytest cuecordia_ai/tests
    .venv/bin/python scripts/build_web_data.py
    node --test web/tests/*.test.mjs
    ```
-   Any logic change must also be made in `web/js/cairn.js`; the parity tests fail until it is.
+   Any logic change must also be made in `web/js/cuecordia.js`; the parity tests fail until it is.
 
 Next: [try_it_yourself.md](try_it_yourself.md) (browser viewer, clicking Nav2 goals, measured tours).
 
