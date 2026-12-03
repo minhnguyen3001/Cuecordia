@@ -1,11 +1,11 @@
-# MIRA Architecture
+# CAIRN Architecture
 
 Status legend: **[done]** implemented and tested · **[planned]** designed, not yet built.
 
 ## 1. Design principles
 
 1. **ROS-free core, thin ROS wrappers.** Perception post-processing, intent fusion, dataset
-   generation and the RL environment live in a plain Python package (`mira_ai/`, planned) that runs
+   generation and the RL environment live in a plain Python package (`cairn_ai/`, planned) that runs
    and tests on macOS without ROS. ROS 2 nodes only translate messages and call into it. This keeps
    ML experiments fast and reproducible and keeps the ROS graph simple.
 2. **Nav2 is the navigation system.** RL is a separate experiment (Gymnasium) and is never on
@@ -18,7 +18,7 @@ Status legend: **[done]** implemented and tested · **[planned]** designed, not 
 ## 2. Runtime environment [done]
 
 ROS 2 Jazzy + Gazebo Harmonic (gz-sim 8) in an Ubuntu 24.04 arm64 Docker container
-(`docker/Dockerfile`, `scripts/mira.sh`). Gazebo runs server-only with headless EGL software
+(`docker/Dockerfile`, `scripts/cairn.sh`). Gazebo runs server-only with headless EGL software
 rendering (Mesa llvmpipe), so no display or GPU passthrough is needed. See `docs/installation.md`.
 
 ## 3. Module map
@@ -26,18 +26,18 @@ rendering (Mesa llvmpipe), so no display or GPU passthrough is needed. See `docs
 ```
  human input (replay | mic | webcam)
         │
- ┌──────▼─────────────── mira_perception [planned] ───────────────┐
+ ┌──────▼─────────────── cairn_perception [planned] ───────────────┐
  │ speech_node      gesture_node        head_pose_node            │
- │ /mira/speech     /mira/gesture       /mira/head_pose           │
+ │ /cairn/speech     /cairn/gesture       /cairn/head_pose           │
  └──────┬──────────────────┬───────────────────┬──────────────────┘
         └──────────┬───────┴───────────────────┘
-          mira_intent_fusion [planned]  (rule-based | logistic reg. | MLP)
-                   │ /mira/intent  (IntentEstimate)
-          mira_task_manager [planned]  ── clarify ──► /mira/robot_say
+          cairn_intent_fusion [planned]  (rule-based | logistic reg. | MLP)
+                   │ /cairn/intent  (IntentEstimate)
+          cairn_task_manager [planned]  ── clarify ──► /cairn/robot_say
                    │ NavigateToPose action
-          Nav2 + SLAM Toolbox / AMCL  (mira_navigation) [planned]
+          Nav2 + SLAM Toolbox / AMCL  (cairn_navigation) [planned]
                    │ /cmd_vel
-          Gazebo Harmonic  (mira_simulation, mira_description) [done]
+          Gazebo Harmonic  (cairn_simulation, cairn_description) [done]
                    │ /scan /odom /tf /imu /camera/*
 ```
 
@@ -45,15 +45,15 @@ rendering (Mesa llvmpipe), so no display or GPU passthrough is needed. See `docs
 
 | Package | Type | Status | Responsibility |
 |---|---|---|---|
-| `mira_description` | ament_cmake | done | URDF/Xacro diff-drive robot, Gazebo sensor/plugin tags |
-| `mira_simulation` | ament_python | done | world SDF (+generator), semantic `locations.yaml`, ros_gz bridge, pedestrian driver, `sim.launch.py` |
-| `mira_navigation` | ament_python | planned | Nav2 params, map, SLAM Toolbox / AMCL launch |
-| `mira_interfaces` | ament_cmake | planned | custom msgs/srvs below |
-| `mira_perception` | ament_python | planned | speech / gesture / head-pose nodes + scenario player |
-| `mira_intent_fusion` | ament_python | planned | ROS wrapper around `mira_ai.fusion` |
-| `mira_task_manager` | ament_python | planned | task state machine, Nav2 action client, clarification |
-| `mira_bringup` | ament_python | planned | full-system launch |
-| `mira_ai/` (repo root) | pip package | planned | ROS-free perception post-processing, fusion, dataset, metrics |
+| `cairn_description` | ament_cmake | done | URDF/Xacro diff-drive robot, Gazebo sensor/plugin tags |
+| `cairn_simulation` | ament_python | done | world SDF (+generator), semantic `locations.yaml`, ros_gz bridge, pedestrian driver, `sim.launch.py` |
+| `cairn_navigation` | ament_python | planned | Nav2 params, map, SLAM Toolbox / AMCL launch |
+| `cairn_interfaces` | ament_cmake | planned | custom msgs/srvs below |
+| `cairn_perception` | ament_python | planned | speech / gesture / head-pose nodes + scenario player |
+| `cairn_intent_fusion` | ament_python | planned | ROS wrapper around `cairn_ai.fusion` |
+| `cairn_task_manager` | ament_python | planned | task state machine, Nav2 action client, clarification |
+| `cairn_bringup` | ament_python | planned | full-system launch |
+| `cairn_ai/` (repo root) | pip package | planned | ROS-free perception post-processing, fusion, dataset, metrics |
 | `reinforcement_learning/` | pip package | planned | Gymnasium env, PPO training, baseline, evaluation |
 
 ## 5. Robot [done]
@@ -66,11 +66,11 @@ TF: `odom → base_footprint → base_link → {left_wheel, right_wheel, lidar_l
 
 ## 6. World [done]
 
-`mira_home`: 12 × 8 m. Living room (NW, two tables + sofa), kitchen (NE, counter + table),
+`cairn_home`: 12 × 8 m. Living room (NW, two tables + sofa), kitchen (NE, counter + table),
 corridor (middle, east–west), meeting room (SE), lobby (SW, spawn/dock). Two kinematic
 pedestrians (VelocityControl) shuttle along the corridor and in the kitchen.
-Geometry is generated by `mira_simulation/scripts/generate_world.py`; a test fails if the SDF is stale.
-Destinations: `mira_simulation/config/locations.yaml` (the single source for task manager and dataset).
+Geometry is generated by `cairn_simulation/scripts/generate_world.py`; a test fails if the SDF is stale.
+Destinations: `cairn_simulation/config/locations.yaml` (the single source for task manager and dataset).
 
 ## 7. ROS interfaces
 
@@ -90,7 +90,7 @@ Destinations: `mira_simulation/config/locations.yaml` (the single source for tas
 | `/camera/camera_info` | sensor_msgs/CameraInfo | gz→ROS | 10 Hz |
 | `/model/pedestrian_N/cmd_vel` | geometry_msgs/Twist | ROS→gz | 10 Hz |
 
-### Messages [planned, `mira_interfaces`]
+### Messages [planned, `cairn_interfaces`]
 
 ```
 # SpeechObservation.msg
@@ -132,8 +132,8 @@ string explanation
 ```
 
 Services/actions [planned]: task manager uses Nav2 `nav2_msgs/action/NavigateToPose`;
-it exposes `/mira/cancel` (std_srvs/Trigger) and publishes `/mira/task_status` (string state) and
-`/mira/robot_say` (std_msgs/String, clarification questions and confirmations).
+it exposes `/cairn/cancel` (std_srvs/Trigger) and publishes `/cairn/task_status` (string state) and
+`/cairn/robot_say` (std_msgs/String, clarification questions and confirmations).
 
 ## 8. Fusion design [planned]
 

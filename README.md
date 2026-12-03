@@ -1,4 +1,4 @@
-# MIRA: Multimodal Intelligent Robotic Assistant
+# CAIRN: Confidence-Aware Intent Recognition for Navigation
 
 A simulated indoor mobile robot that will understand people through **speech, hand gestures and
 head pose**, fuse them with **explicit confidence**, ask for **clarification** when instructions
@@ -35,9 +35,9 @@ Vosk/Whisper, PyTorch, scikit-learn, Gymnasium, Stable-Baselines3 · Docker (Ubu
 ## Quick start
 
 ```bash
-scripts/mira.sh image   # build the Docker image (once)
-scripts/mira.sh test    # build workspace, run unit + headless simulation tests
-scripts/mira.sh sim     # launch the simulation
+scripts/cairn.sh image   # build the Docker image (once)
+scripts/cairn.sh test    # build workspace, run unit + headless simulation tests
+scripts/cairn.sh sim     # launch the simulation
 ```
 Full instructions: [docs/installation.md](docs/installation.md).
 
@@ -52,10 +52,10 @@ Full instructions: [docs/installation.md](docs/installation.md).
 
 ```
 docker/            Dockerfile for the ROS 2 Jazzy + Gazebo Harmonic image
-scripts/mira.sh    build / test / sim helper
+scripts/cairn.sh    build / test / sim helper
 ros2_ws/src/
-  mira_description/   robot URDF/Xacro
-  mira_simulation/    world, bridge, pedestrians, launch
+  cairn_description/   robot URDF/Xacro
+  cairn_simulation/    world, bridge, pedestrians, launch
 docs/              architecture, installation
 todo.md, handoff.md   progress tracking and session handoff
 ```

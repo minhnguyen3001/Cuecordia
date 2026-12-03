@@ -24,18 +24,18 @@ are fully functional.
 1. Install and start Docker Desktop (the only host-level dependency).
 2. Build the image (one time, about 5 GB on disk):
    ```bash
-   scripts/mira.sh image
+   scripts/cairn.sh image
    ```
 3. Build and test the ROS workspace:
    ```bash
-   scripts/mira.sh build
-   scripts/mira.sh test      # unit tests + headless simulation test (~1 min)
+   scripts/cairn.sh build
+   scripts/cairn.sh test      # unit tests + headless simulation test (~1 min)
    ```
 4. Run the simulation:
    ```bash
-   scripts/mira.sh sim                     # headless
-   scripts/mira.sh sim camera_rate:=5      # lighter
-   scripts/mira.sh shell                   # second terminal: docker exec / inspect topics
+   scripts/cairn.sh sim                     # headless
+   scripts/cairn.sh sim camera_rate:=5      # lighter
+   scripts/cairn.sh shell                   # second terminal: docker exec / inspect topics
    ```
 
 Linux hosts with ROS 2 Jazzy installed natively can skip Docker and use `colcon build` in `ros2_ws/`.
