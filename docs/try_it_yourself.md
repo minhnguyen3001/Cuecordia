@@ -14,7 +14,7 @@ Docker paths: start Docker Desktop (`open -a Docker` on macOS). First time only:
 
 ## 0. The interactive website
 
-Open **https://minhnguyen3001.github.io/MIRA/**, or run it from your copy of the repo:
+Open **https://minhnguyen3001.github.io/Cuecordia/**, or run it from your copy of the repo:
 ```bash
 python3 -m http.server 8000 --directory web     # then open http://localhost:8000
 ```

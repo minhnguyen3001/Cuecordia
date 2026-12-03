@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <a href="https://minhnguyen3001.github.io/MIRA/"><b>Live demo</b></a> &nbsp;|&nbsp;
+  <a href="https://minhnguyen3001.github.io/Cuecordia/"><b>Live demo</b></a> &nbsp;|&nbsp;
   <a href="docs/try_it_yourself.md">Try it yourself</a> &nbsp;|&nbsp;
   <a href="docs/architecture.md">System design</a> &nbsp;|&nbsp;
   <a href="docs/experiments.md">Experiments</a>
@@ -66,7 +66,7 @@ checked against the Python on 682 shared test cases. Diagrams, UML and design de
 
 | Goal | Command |
 |---|---|
-| Try it, nothing to install | open the [live demo](https://minhnguyen3001.github.io/MIRA/) |
+| Try it, nothing to install | open the [live demo](https://minhnguyen3001.github.io/Cuecordia/) |
 | Website locally | `python3 -m http.server 8000 --directory web` |
 | Full simulation in your browser | `scripts/cuecordia.sh image` (once), then `scripts/cuecordia.sh view` → http://localhost:6080/vnc.html |
 | All tests | `scripts/cuecordia.sh test` · `.venv/bin/python -m pytest cuecordia_ai/tests` · `node --test web/tests/*.test.mjs` |
