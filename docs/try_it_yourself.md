@@ -17,9 +17,11 @@ Docker paths: start Docker Desktop (`open -a Docker` on macOS). First time only:
 Open **https://minhnguyen3001.github.io/MIRA/**, or run it from your copy of the repo:
 ```bash
 python3 -m http.server 8000 --directory web     # then open http://localhost:8000
-``` Type an instruction (or click an example), pick what your hand and gaze do,
-and watch the decision update as you change anything. **Send to the robot** makes it act: it drives, asks
-which place you meant, or says it did not understand. Things to try:
+```
+Type or say an instruction (or click an example), pick what your hand and gaze do, or turn on your camera.
+The robot responds by itself as soon as your signals settle: it drives, or asks which place you meant.
+Enter or **Send again** repeats an instruction. The moon/sun button switches between light and dark themes.
+Things to try:
 - "Go to the nearest table" with your hand down, then drag yourself or the robot: the guess changes.
 - Choose **Point**, drag the teal handle at the other table: the robot asks instead of guessing.
 - Open **How reliable are the sensors?** and lower speech recognition: watch it stop acting.

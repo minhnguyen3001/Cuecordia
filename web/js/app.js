@@ -27,6 +27,7 @@ const state = {
   nav: null, peds: [],
   activeCase: null,
   bubbleTimer: 0,
+  signal: null,                        // kind of the latest user signal, consumed by the next preview
 };
 
 // ---------------------------------------------------------------- setup
@@ -161,9 +162,13 @@ function update() {
   requestAnimationFrame(() => { pending = false; refreshPreview(); });
 }
 
+/** A user signal (words, hand, gaze, camera): refresh the reading and let the robot respond by itself. */
+function signal(kind) { state.signal = kind; update(); }
+
 function refreshPreview() {
   const { obs, est } = compute();
   state.preview = { obs, est };
+  if (state.signal) { autoAct(obs, est, state.signal); state.signal = null; }
   const key = JSON.stringify([est.decision, est.action, est.target, est.probs, est.question, est.explanation, Object.keys(est.modality_probs)]);
   if (key !== state.previewKey) {
     state.previewKey = key;
@@ -255,9 +260,34 @@ function renderHalos(obs, est) {
 }
 
 // ---------------------------------------------------------------- acting on a decision
+// The robot acts once a signal has held still: long enough not to act on half-typed words or a
+// gesture caught mid-motion, short enough to feel immediate. Stop is (almost) instant.
+const SETTLE_MS = { typing: 900, camera: 600, case: 700, click: 450, aim: 450 };
+const auto = { key: '', done: '', timer: 0 };
+// "Won't act" is never announced by itself (it would nag while someone is typing), except for research cases.
+const intentKey = (obs, est, allowReject = false) => (idle(obs) || (est.decision === REJECT && !allowReject) ? ''
+  : `${est.decision}|${est.action}|${est.target}|${est.options.join()}`);
+
+function autoAct(obs, est, kind) {
+  const key = intentKey(obs, est, kind === 'case');
+  if (key === auto.key && kind !== 'typing') return;   // same intent still held: let the countdown run
+  clearTimeout(auto.timer);
+  auto.key = key;
+  if (!key || key === auto.done) return;               // nothing usable, or already carried out
+  const stop = est.decision === EXECUTE && est.action === 'stop';
+  auto.timer = setTimeout(() => {
+    const now = compute();
+    if (intentKey(now.obs, now.est, kind === 'case') !== key) return;
+    auto.done = key;
+    act(now.est);
+  }, stop ? (kind === 'camera' ? 200 : 0) : SETTLE_MS[kind]);
+}
+
 function send() {
+  clearTimeout(auto.timer);
   const { obs, est } = compute();
   if (idle(obs)) { say('Tell me where to go, or show me with your hand.', [], 3500); return; }
+  auto.done = intentKey(obs, est);
   act(est);
 }
 
@@ -483,19 +513,20 @@ function positionBubble() {
 // ---------------------------------------------------------------- controls
 function bindControls() {
   $('#say-form').addEventListener('submit', (e) => { e.preventDefault(); send(); });
-  $('#say').addEventListener('input', () => { leaveCase(); update(); });
+  $('#say').addEventListener('input', () => { leaveCase(); signal('typing'); });
   for (const b of document.querySelectorAll('[data-say]')) {
-    b.addEventListener('click', () => { $('#say').value = b.dataset.say; leaveCase(); update(); $('#say').focus(); });
+    b.addEventListener('click', () => { $('#say').value = b.dataset.say; leaveCase(); signal('click'); $('#say').focus(); });
   }
-  for (const r of document.querySelectorAll('input[name="hand"]')) r.addEventListener('change', () => { setHand(r.value); leaveCase(); });
-  for (const r of document.querySelectorAll('input[name="gaze"]')) r.addEventListener('change', () => { setGaze(r.value); leaveCase(); });
+  for (const r of document.querySelectorAll('input[name="hand"]')) r.addEventListener('change', () => { setHand(r.value); leaveCase(); signal('click'); });
+  for (const r of document.querySelectorAll('input[name="gaze"]')) r.addEventListener('change', () => { setGaze(r.value); leaveCase(); signal('click'); });
   for (const k of ['speech', 'hand', 'face']) {
     $(`#conf-${k}`).addEventListener('input', (e) => { setConf(k, Number(e.target.value)); leaveCase(); });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && (state.nav || !$('#bubble').hidden)) { halt('Stopped. Waiting for the next instruction.'); hideBubble(); }
+    if (e.key === 'Escape' && (state.nav || !$('#bubble').hidden)) { halt('Stopped. Waiting for the next instruction.'); hideBubble(); auto.done = ''; }
   });
   window.addEventListener('resize', positionBubble);
+  setupTheme();
 
   makeDraggable(ui.person, (x, y) => { state.person = clampPoint(x, y); }, 'person');
   makeDraggable(ui.robot, (x, y) => {
@@ -532,7 +563,8 @@ function makeDraggable(node, onMove, kind) {
     if (!dragging) return;
     const p = toSvg(e);
     onMove(...toWorld(p.x, p.y));
-    update();
+    if (kind === 'robot') auto.done = '';   // moved by hand: the same instruction should work again
+    if (kind === 'hand' || kind === 'gaze') signal('aim'); else update();
   });
   const end = () => { if (dragging) { dragging = false; if (kind === 'robot') { const [x, y] = clampPoint(state.robot.x, state.robot.y, true); state.robot.x = x; state.robot.y = y; } update(); } };
   node.addEventListener('pointerup', end);
@@ -552,10 +584,11 @@ function makeDraggable(node, onMove, kind) {
       state.person = clampPoint(state.person.x + keys[e.key][0], state.person.y + keys[e.key][1]);
     } else {
       halt(null);
+      auto.done = '';
       const [x, y] = clampPoint(state.robot.x + keys[e.key][0], state.robot.y + keys[e.key][1], true);
       state.robot.x = x; state.robot.y = y;
     }
-    update();
+    if (kind === 'hand' || kind === 'gaze') signal('aim'); else update();
   });
 }
 
@@ -617,11 +650,11 @@ async function toggleCamera() {
       const tipAt = (a) => [h.x + 2.4 * Math.cos(h.heading + a), h.y + 2.4 * Math.sin(h.heading + a)];
       state.cameraRays.hand = gesture.pointing_angle !== null && gesture.available ? tipAt(gesture.pointing_angle) : null;
       state.cameraRays.gaze = head.available && Math.abs(head.yaw / DEG) >= cfg.head.looking_at_robot_deg ? tipAt(head.yaw) : null;
-      update();
+      signal('camera');
     });
     btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop using the camera';
     $('#hand').disabled = true; $('#gaze').disabled = true; leaveCase();
-    msg.textContent = 'Face the screen as if it were the robot. Point to your left or right, raise a palm, or beckon with two fingers.';
+    msg.textContent = 'Face the screen as if it were the robot. Point to your left or right, raise a palm to stop, or show two fingers to call it. Hold the gesture for a moment and the robot responds.';
   } catch (err) {
     state.camera = null;
     msg.textContent = err && err.name === 'NotAllowedError'
@@ -669,8 +702,8 @@ function loadCase(sc) {
   if (!sc.head) setGaze('robot');
   state.activeCase = sc;
   for (const b of document.querySelectorAll('.case')) b.setAttribute('aria-pressed', String(b.dataset.id === sc.id));
-  setStatus(`${sc.title}. Press “Send to the robot” to see it respond.`);
-  refreshPreview();
+  setStatus(`${sc.title}. Watch how the robot responds.`);
+  signal('case');
   $('.stage').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -706,6 +739,27 @@ function renderResults() {
   const s = results.slam_map;
   $('#slam-result').textContent = `The map the robot built while driving: ${pyFixed(s.precision * 100, 0)}% of the walls it drew are real, `
     + `it traced ${pyFixed(s.boundary_recall * 100, 0)}% of the real wall and furniture edges, and it explored ${pyFixed(s.free_coverage * 100, 0)}% of the floor.`;
+}
+
+// ---------------------------------------------------------------- theme
+const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>';
+const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>';
+function setupTheme() {
+  const btn = $('#theme'), root = document.documentElement, system = matchMedia('(prefers-color-scheme: dark)');
+  const current = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
+  const paint = () => {
+    const dark = current() === 'dark';
+    btn.innerHTML = dark ? SUN : MOON;
+    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.title = btn.getAttribute('aria-label');
+  };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('cairn-theme', root.dataset.theme); } catch { /* storage unavailable: theme lasts this visit */ }
+    paint();
+  });
+  system.addEventListener('change', paint);
+  paint();
 }
 
 // ---------------------------------------------------------------- misc
