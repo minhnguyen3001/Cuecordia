@@ -35,7 +35,7 @@ rendering (Mesa llvmpipe), so no display or GPU passthrough is needed. See `docs
                    │ /cairn/intent  (IntentEstimate)
           cairn_task_manager [planned]  ── clarify ──► /cairn/robot_say
                    │ NavigateToPose action
-          Nav2 + SLAM Toolbox / AMCL  (cairn_navigation) [planned]
+          Nav2 + AMCL on known map | SLAM Toolbox  (cairn_navigation) [done]
                    │ /cmd_vel
           Gazebo Harmonic  (cairn_simulation, cairn_description) [done]
                    │ /scan /odom /tf /imu /camera/*
@@ -47,7 +47,7 @@ rendering (Mesa llvmpipe), so no display or GPU passthrough is needed. See `docs
 |---|---|---|---|
 | `cairn_description` | ament_cmake | done | URDF/Xacro diff-drive robot, Gazebo sensor/plugin tags |
 | `cairn_simulation` | ament_python | done | world SDF (+generator), semantic `locations.yaml`, ros_gz bridge, pedestrian driver, `sim.launch.py` |
-| `cairn_navigation` | ament_python | planned | Nav2 params, map, SLAM Toolbox / AMCL launch |
+| `cairn_navigation` | ament_python | done | Nav2 + SLAM params, ground-truth map, `nav.launch.py`, `nav_tour` evaluator, `compare_maps` |
 | `cairn_interfaces` | ament_cmake | planned | custom msgs/srvs below |
 | `cairn_perception` | ament_python | planned | speech / gesture / head-pose nodes + scenario player |
 | `cairn_intent_fusion` | ament_python | planned | ROS wrapper around `cairn_ai.fusion` |
@@ -88,7 +88,10 @@ Destinations: `cairn_simulation/config/locations.yaml` (the single source for ta
 | `/camera/image_raw` | sensor_msgs/Image 320×240 RGB | gz→ROS | 10 Hz (measured) |
 | `/camera/depth/image_raw` | sensor_msgs/Image 32FC1 | gz→ROS | 10 Hz |
 | `/camera/camera_info` | sensor_msgs/CameraInfo | gz→ROS | 10 Hz |
-| `/model/pedestrian_N/cmd_vel` | geometry_msgs/Twist | ROS→gz | 10 Hz |
+| `/model/pedestrian_N/cmd_vel` | geometry_msgs/Twist | ROS→gz | 20 Hz |
+| `/model/pedestrian_N/pose` | geometry_msgs/PoseStamped | gz→ROS | 20 Hz |
+| `/cairn/ground_truth_pose` | geometry_msgs/PoseStamped (world frame) | gz→ROS | 20 Hz, **evaluation only** |
+| `/map`, `/amcl_pose`, `navigate_to_pose` action | Nav2 standard | – | – |
 
 ### Messages [planned, `cairn_interfaces`]
 
@@ -150,7 +153,13 @@ small MLP) learn from the same per-candidate features + availability masks on a 
 | # | Decision | Why |
 |---|---|---|
 | D1 | Docker (Ubuntu 24.04 arm64) instead of native macOS ROS or a UTM VM | Jazzy has Tier-1 arm64 Debian packages; native macOS is Tier 3 and Gazebo/Nav2 there are fragile; a container is reproducible and disposable. |
-| D2 | Gazebo server-only, headless EGL rendering, no GUI by default | Docker on macOS has no GPU or X; camera/LiDAR still render via Mesa. GUI/RViz via noVNC is a later option. |
+| D2 | Gazebo server-only, headless EGL rendering, no GUI by default | Docker on macOS has no GPU or X; camera/LiDAR still render via Mesa. GUI/RViz via noVNC (D11). |
 | D3 | Pedestrians are boxes driven by VelocityControl, not animated actors | Actor skins need Fuel downloads at runtime and actors don't collide; boxes are deterministic and visible to the LiDAR. |
 | D4 | Sensors: 320×240 RGB-D at 10 Hz, 360-beam LiDAR at 10 Hz | Software rendering budget; configurable via `camera_rate` launch arg. |
 | D5 | World generated from a Python layout table | One source of truth; a test guards against stale SDF. |
+| D6 | Primary navigation = AMCL on a ground-truth map generated from the layout; SLAM Toolbox is a second mode | Known map isolates navigation from mapping errors; the SLAM map is scored against it (`compare_maps`). |
+| D7 | Navigation is evaluated on Gazebo ground truth (`/cairn/ground_truth_pose`), never on Nav2's own result | Observed Nav2 reporting SUCCEEDED while the robot was 8 m away after AMCL diverged. |
+| D8 | Pedestrians are closed-loop waypoint walkers that stop when the robot is <0.9 m ahead (`yield_to_robot`) | Non-yielding 70 kg kinematic boxes shove the robot, which breaks odometry and AMCL; real people yield. `yield_to_robot:=false` keeps the stress case. This makes the benchmark easier and is reported as such. |
+| D9 | Jazzy default Nav2 stack (MPPI controller, NavFn) with only footprint/inflation/initial-pose changes | Defaults reached 9/9 goals; tune only against measured failures. |
+| D10 | SLAM map frame = robot start pose; tour converts goals, `compare_maps --offset` converts the map | slam_toolbox ignores `map_start_pose` when mapping from scratch (observed). |
+| D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cairn.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |

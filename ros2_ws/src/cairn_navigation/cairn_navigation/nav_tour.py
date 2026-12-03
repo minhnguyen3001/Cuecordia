@@ -7,6 +7,7 @@ import argparse
 import json
 import math
 import os
+import subprocess
 
 import rclpy
 import yaml
@@ -16,7 +17,7 @@ from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 
-from cairn_navigation.metrics import min_valid_range, path_length, summarize
+from cairn_navigation.metrics import min_valid_range, path_length, summarize, world_to_start_frame
 
 
 def load_locations() -> dict:
@@ -65,6 +66,7 @@ def main() -> None:
     ap.add_argument('--timeout', type=float, default=120.0, help='seconds (sim time) per goal')
     ap.add_argument('--out', help='write per-goal records + summary JSON here')
     ap.add_argument('--slam', action='store_true', help='running SLAM Toolbox instead of AMCL')
+    ap.add_argument('--save-map', metavar='PATH', help='after the tour, save /map to PATH.{yaml,pgm}')
     args = ap.parse_args(rclpy.utilities.remove_ros_args()[1:])
 
     cfg = load_locations()
@@ -90,7 +92,10 @@ def main() -> None:
         start = rec.trail[-1] if rec.trail else (math.nan, math.nan)
         rec.reset()
         t0 = nav.get_clock().now()
-        nav.goToPose(make_pose(nav, x, y, yaw))
+        # SLAM Toolbox's map frame starts at the spawn pose; AMCL's map frame is the world frame.
+        gx, gy, gyaw = (world_to_start_frame(x, y, yaw, (spawn['x'], spawn['y'], spawn['yaw']))
+                        if args.slam else (x, y, yaw))
+        nav.goToPose(make_pose(nav, gx, gy, gyaw))
         recoveries = 0
         while not nav.isTaskComplete():
             fb = nav.getFeedback()
@@ -121,5 +126,9 @@ def main() -> None:
         os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
         with open(args.out, 'w') as f:
             json.dump(report, f, indent=2)
+    if args.save_map:
+        # The default 2 s wait is sim time and too short under software rendering.
+        subprocess.run(['ros2', 'run', 'nav2_map_server', 'map_saver_cli', '-f', args.save_map, '--ros-args',
+                        '-p', 'use_sim_time:=true', '-p', 'save_map_timeout:=15.0'], check=True)
     nav.destroy_node()
     rclpy.shutdown()

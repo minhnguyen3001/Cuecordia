@@ -16,6 +16,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       mesa-utils libgl1-mesa-dri \
     && rm -rf /var/lib/apt/lists/*
 
+# Browser viewer (scripts/cairn.sh view): VNC desktop served by noVNC on port 6080, RViz, keyboard teleop.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ros-jazzy-rviz2 ros-jazzy-nav2-rviz-plugins ros-jazzy-teleop-twist-keyboard \
+      tigervnc-standalone-server novnc python3-websockify fluxbox xterm x11-utils \
+    && rm -rf /var/lib/apt/lists/*
+COPY start_viewer.sh /usr/local/bin/start_viewer.sh
+
 # No GPU passthrough on macOS Docker: force Mesa software rendering for camera sensors.
 ENV LIBGL_ALWAYS_SOFTWARE=1 \
     GZ_SIM_RESOURCE_PATH=/cairn/ros2_ws/install/share \

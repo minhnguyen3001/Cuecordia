@@ -1,0 +1,60 @@
+# Try CAIRN yourself
+
+Everything runs inside Docker; your Mac only needs Docker Desktop running (`open -a Docker`).
+First time only: `scripts/cairn.sh image && scripts/cairn.sh build` (~5 GB image, a few minutes).
+
+## 1. Run the automated tests (2 minutes, no window)
+
+```bash
+scripts/cairn.sh test
+```
+Expect `Summary: N tests, 0 errors, 0 failures`. This boots Gazebo headless, checks every sensor,
+drives the robot, and sends Nav2 from the lobby to the kitchen, judged on Gazebo's true robot pose.
+
+## 2. Watch and drive the robot in your browser
+
+Terminal 1:
+```bash
+scripts/cairn.sh view
+```
+Wait for `Viewer ready`, then open **http://localhost:6080/vnc.html** and click **Connect**.
+You get a desktop with three windows (give it ~30–60 s to load):
+
+| Window | What to do |
+|---|---|
+| **RViz** (left: map, robot, LiDAR, costmaps) | Click **Nav2 Goal** in the toolbar, then click-and-drag on the map (drag sets the final heading): the robot plans and drives there. The Navigation 2 panel shows progress. |
+| **Gazebo** (top right: 3D world) | Watch the robot and the two orange pedestrians. Orbit with left-drag, zoom with scroll. |
+| **Teleop** (bottom right) | Click it to focus, then drive by hand: `i` forward, `,` back, `j`/`l` turn, `k` stop. (Don't mix with Nav2 goals.) |
+
+The robot starts in the lobby (bottom-left). Rooms: living room with two tables (top-left),
+kitchen (top-right), corridor (middle), meeting room (bottom-right).
+
+Lighter options: `scripts/cairn.sh view gui:=false` (no Gazebo window, RViz only, much less CPU),
+`scripts/cairn.sh view slam:=true` (build the map live in RViz while you drive),
+`scripts/cairn.sh view yield_to_robot:=false` (pedestrians no longer stop for the robot).
+
+## 3. Send the robot on a measured tour
+
+While `view` runs, in terminal 2:
+```bash
+scripts/cairn.sh tour kitchen table_left home     # or no names = all 9 destinations
+```
+Each goal prints success, time, path length, final error against the true pose, recoveries and
+minimum LiDAR clearance, followed by a summary. Destination names are in
+`ros2_ws/src/cairn_simulation/config/locations.yaml`.
+
+## 4. Poke around
+
+```bash
+scripts/cairn.sh attach            # shell inside the running container
+ros2 topic list
+ros2 topic hz /scan
+ros2 topic echo /cairn/ground_truth_pose --once
+```
+
+## Troubleshooting
+
+- **Page doesn't load:** wait until terminal 1 prints `Viewer ready`; make sure nothing else uses port 6080.
+- **"container name cairn_view already in use":** a previous viewer is still running: `docker rm -f cairn_view`.
+- **Slow or choppy:** software rendering on CPU. Use `gui:=false`, or close the Gazebo window.
+- **Stop everything:** Ctrl-C in terminal 1 (the container is removed automatically).

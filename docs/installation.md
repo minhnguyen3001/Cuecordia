@@ -38,4 +38,6 @@ are fully functional.
    scripts/cairn.sh shell                   # second terminal: docker exec / inspect topics
    ```
 
+Next: [try_it_yourself.md](try_it_yourself.md) (browser viewer, clicking Nav2 goals, measured tours).
+
 Linux hosts with ROS 2 Jazzy installed natively can skip Docker and use `colcon build` in `ros2_ws/`.

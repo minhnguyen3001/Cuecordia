@@ -8,10 +8,10 @@ A separate **reinforcement-learning** experiment studies local navigation around
 Research direction: confidence-aware multimodal human-intent recognition for autonomous mobile robot
 navigation in dynamic indoor environments. Simulation only, $0 hardware.
 
-> **Status: Phase 1 (simulation foundation) done.** The robot, world, sensors and ROS bridge run
-> headless and pass automated tests. Navigation, perception, fusion and RL are designed
-> (see [docs/architecture.md](docs/architecture.md)) but not implemented yet. No evaluation results
-> exist yet; none are claimed.
+> **Status: Phases 1–2 done (simulation + autonomous navigation).** The robot drives itself between
+> rooms with Nav2, on a known map or while building one with SLAM, and is evaluated against
+> simulator ground truth. Perception, intent fusion and RL are designed
+> (see [docs/architecture.md](docs/architecture.md)) but not implemented yet.
 
 ## Research questions
 
@@ -37,16 +37,21 @@ Vosk/Whisper, PyTorch, scikit-learn, Gymnasium, Stable-Baselines3 · Docker (Ubu
 ```bash
 scripts/cairn.sh image   # build the Docker image (once)
 scripts/cairn.sh test    # build workspace, run unit + headless simulation tests
-scripts/cairn.sh sim     # launch the simulation
+scripts/cairn.sh view    # watch + drive it in your browser: http://localhost:6080/vnc.html
 ```
-Full instructions: [docs/installation.md](docs/installation.md).
+**Try it yourself (click goals in RViz, drive with the keyboard, run a measured tour):
+[docs/try_it_yourself.md](docs/try_it_yourself.md).** Setup details: [docs/installation.md](docs/installation.md).
 
 ## What works now
 
 - Differential-drive robot with 2D LiDAR (360 beams), RGB-D camera (320×240), IMU and odometry.
 - 12 × 8 m home: living room (two tables), kitchen, corridor, meeting room, lobby; two moving pedestrians.
 - All sensor topics bridged to ROS 2 at their configured rates (/scan and /camera at 10 Hz).
-- Tests: URDF tree, world/destination collision checks, and a launch test that boots Gazebo and drives the robot.
+- Nav2 navigation to 9 named destinations: AMCL on a ground-truth map, or SLAM Toolbox mapping online.
+- `nav_tour` evaluator: success, time, path length, ground-truth error, recoveries, LiDAR clearance.
+- Browser viewer (noVNC): RViz + Gazebo GUI + keyboard teleop, no host installs beyond Docker.
+- Tests (19): URDF, world/map consistency, metrics, a sim launch test (sensors + driving) and a Nav2
+  launch test (lobby → kitchen judged on ground truth).
 
 ## Repository layout
 
@@ -56,18 +61,30 @@ scripts/cairn.sh    build / test / sim helper
 ros2_ws/src/
   cairn_description/   robot URDF/Xacro
   cairn_simulation/    world, bridge, pedestrians, launch
-docs/              architecture, installation
+  cairn_navigation/    Nav2/SLAM config, map, nav_tour evaluator, map metrics, RViz layout
+experiments/results/ raw measured results (JSON, SLAM map)
+docs/              architecture, installation, try_it_yourself, experiments
 todo.md, handoff.md   progress tracking and session handoff
 ```
 
 ## Results
 
-None yet. Experiments start in Phase 4 (fusion) and Phase 5 (RL).
+Navigation (Phase 2, details and caveats in [docs/experiments.md](docs/experiments.md)):
+
+| Condition | Goals reached | Collisions | Recoveries |
+|---|---|---|---|
+| Known map + AMCL, pedestrians yield | 9/9 (two runs) | 0 | 8 / 5 |
+| SLAM Toolbox online mapping | 9/9 and 7/9 (two runs) | 0 | 15 / 16 |
+| Known map, pedestrians **don't** yield | 1/9: robot pinned, never recovered | ~1 incident | 103 |
+
+SLAM map vs. ground truth: precision 0.99, obstacle-surface recall 0.78, free-space coverage 0.88.
+Small n (1–2 tours per condition); repeated randomised trials come in Phase 7.
+Intent-fusion (RQ1/RQ2) and RL (RQ3) results: not yet run.
 
 ## Limitations
 
 - Simulation only; software rendering (no GPU in Docker on macOS) limits camera resolution and rate.
-- Pedestrians are simple shuttling boxes, not humanlike agents.
+- Pedestrians are boxes on fixed lines that stop for the robot by default (non-yielding pedestrians defeat Nav2).
 - Multimodal data will be synthetic; results will not represent real human performance.
 
 ## Demo video

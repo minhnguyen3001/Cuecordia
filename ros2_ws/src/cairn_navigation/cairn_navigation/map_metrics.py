@@ -1,6 +1,9 @@
 """Compare an occupancy map (e.g. from SLAM Toolbox) against the ground-truth map.
 
-  ros2 run cairn_navigation compare_maps slam_map.yaml [ground_truth.yaml]
+  ros2 run cairn_navigation compare_maps slam_map.yaml [ground_truth.yaml] [--offset X Y]
+
+--offset shifts the test map's origin into world coordinates (a SLAM map's frame is the robot's
+start pose, e.g. --offset -4.5 -2.5 for the default spawn; start yaw must be 0).
 
 Metrics (all cells resampled into the ground-truth grid by world coordinates):
   precision        SLAM-occupied cells within `tol` of a ground-truth obstacle
@@ -69,9 +72,13 @@ def compare(test: np.ndarray, truth: np.ndarray, res: float, tol: float = 0.1) -
 
 
 def main() -> None:
-    args = [a for a in sys.argv[1:] if not a.startswith('--ros-args')]
-    if not args:
-        raise SystemExit(__doc__)
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('test_map')
+    ap.add_argument('truth_map', nargs='?')
+    ap.add_argument('--offset', nargs=2, type=float, default=(0.0, 0.0), metavar=('X', 'Y'))
+    a, _ = ap.parse_known_args()
+    args = [a.test_map] + ([a.truth_map] if a.truth_map else [])
     if len(args) > 1:
         truth_path = args[1]
     else:
@@ -79,5 +86,6 @@ def main() -> None:
         truth_path = os.path.join(get_package_share_directory('cairn_navigation'), 'maps', 'cairn_home.yaml')
     truth, res, origin = load_map(truth_path)
     test, tres, torigin = load_map(args[0])
+    torigin = (torigin[0] + a.offset[0], torigin[1] + a.offset[1])
     metrics = compare(resample(test, tres, torigin, truth.shape, res, origin), truth, res)
     print(yaml.safe_dump(metrics, sort_keys=False))

@@ -6,6 +6,14 @@ from typing import Iterable, Sequence, Tuple
 COLLISION_CLEARANCE = 0.21
 
 
+def world_to_start_frame(x: float, y: float, yaw: float, start: Tuple[float, float, float]) -> Tuple[float, float, float]:
+    """Express a world pose in the frame of the robot's start pose (SLAM Toolbox's map frame)."""
+    sx, sy, syaw = start
+    dx, dy = x - sx, y - sy
+    c, s = math.cos(-syaw), math.sin(-syaw)
+    return c * dx - s * dy, s * dx + c * dy, yaw - syaw
+
+
 def path_length(points: Iterable[Tuple[float, float]]) -> float:
     pts = list(points)
     return sum(math.dist(a, b) for a, b in zip(pts, pts[1:]))

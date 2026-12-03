@@ -1,6 +1,7 @@
 import math
 
-from cairn_navigation.metrics import COLLISION_CLEARANCE, min_valid_range, path_length, summarize
+from cairn_navigation.metrics import (COLLISION_CLEARANCE, min_valid_range, path_length, summarize,
+                                      world_to_start_frame)
 
 
 def test_path_length():
@@ -19,3 +20,9 @@ def test_summarize_counts_collisions_and_successes():
     s = summarize([t, bad])
     assert s['success_rate'] == 0.5 and s['collision_rate'] == 0.5
     assert s['mean_path_ratio'] == 1.2 and s['recoveries'] == 2
+
+
+def test_world_to_start_frame():
+    assert world_to_start_frame(0, 0, 0, (-4.5, -2.5, 0)) == (4.5, 2.5, 0)
+    x, y, yaw = world_to_start_frame(0, 1, 0, (0, 0, math.pi / 2))  # start facing +y: (0,1) is straight ahead
+    assert abs(x - 1) < 1e-9 and abs(y) < 1e-9 and abs(yaw + math.pi / 2) < 1e-9

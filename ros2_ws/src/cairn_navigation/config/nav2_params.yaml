@@ -498,7 +498,8 @@ slam_toolbox:
     # or at the dock, but they are mutually exclusive, if pose is given
     # will use pose
     #map_file_name: test_steve
-    map_start_pose: [-4.5, -2.5, 0.0]  # CAIRN: spawn, so map frame == world frame
+    # CAIRN: map_start_pose is NOT applied when mapping from scratch; the SLAM map frame is the
+    # robot start pose. nav_tour --slam and compare_maps --offset convert from/to world coordinates.
     #map_start_at_dock: true
 
     debug_logging: false
