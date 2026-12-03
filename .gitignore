@@ -13,3 +13,6 @@ datasets/raw/*.csv
 experiments/results/**/*.pt
 experiments/results/**/*.zip
 *.egg-info/
+# local-only working notes (not published)
+handoff.md
+todo.md

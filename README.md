@@ -12,7 +12,7 @@ navigation in dynamic indoor environments. Simulation only, $0 hardware.
 > (known map or SLAM), evaluated against simulator ground truth. Speech parsing, gesture and head-pose
 > recognition and rule-based confidence-aware fusion are implemented and tested in `cairn_ai/`, and you can
 > try them in an **interactive website** (`web/`). Not done yet: the ROS nodes that wrap `cairn_ai`, ML
-> fusion, the task manager and RL (see [todo.md](todo.md)).
+> fusion, the task manager and RL.
 
 ## Research questions
 
@@ -40,7 +40,8 @@ scripts/cairn.sh image   # build the Docker image (once)
 scripts/cairn.sh test    # build workspace, run unit + headless simulation tests
 scripts/cairn.sh view    # watch + drive it in your browser: http://localhost:6080/vnc.html
 ```
-**Interactive website** (no Docker needed): `python3 -m http.server 8000 --directory web`, then open
+**Interactive website:** https://minhnguyen3001.github.io/MIRA/ (deployed from `web/` by `.github/workflows/pages.yml`).
+To run it locally (no Docker needed): `python3 -m http.server 8000 --directory web`, then open
 http://localhost:8000. Type or speak an instruction, set where you point and look, and watch the robot decide
 to go, ask, or refuse; drag yourself or the robot around the house. Camera and microphone input are optional
 (Chrome/Edge; camera needs an internet connection to fetch the MediaPipe model).
@@ -79,7 +80,6 @@ web/               interactive website (static, no build step) + JS parity tests
 scripts/build_web_data.py  regenerates web/data and web/tests/fixtures.json from cairn_ai
 experiments/results/ raw measured results (JSON, SLAM map)
 docs/              architecture, installation, try_it_yourself, experiments
-todo.md, handoff.md   progress tracking and session handoff
 ```
 
 ## Results
