@@ -506,6 +506,8 @@ function bindControls() {
   makeDraggable(ui.handHandle, (x, y) => { state.handTip = clampTip(x, y); }, 'hand');
   makeDraggable(ui.gazeHandle, (x, y) => { state.gazeTip = clampTip(x, y); }, 'gaze');
 
+  // embedded viewers (e.g. sandboxed iframes) refuse camera and microphone, so don't offer them there
+  if (window.self !== window.top) { $('.camera').hidden = true; return; }
   setupVoice();
   $('#camera').addEventListener('click', toggleCamera);
 }
