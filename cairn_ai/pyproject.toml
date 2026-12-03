@@ -17,4 +17,4 @@ build-backend = "setuptools.build_meta"
 packages = ["cairn_ai"]
 
 [tool.setuptools.package-data]
-cairn_ai = ["*.json"]
+cairn_ai = ["*.json", "*.yaml"]

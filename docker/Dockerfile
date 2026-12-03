@@ -26,7 +26,8 @@ COPY start_viewer.sh /usr/local/bin/start_viewer.sh
 # No GPU passthrough on macOS Docker: force Mesa software rendering for camera sensors.
 ENV LIBGL_ALWAYS_SOFTWARE=1 \
     GZ_SIM_RESOURCE_PATH=/cairn/ros2_ws/install/share \
-    ROS_DOMAIN_ID=42
+    ROS_DOMAIN_ID=42 \
+    PYTHONPATH=/cairn/cairn_ai
 
 WORKDIR /cairn
 RUN echo 'source /opt/ros/jazzy/setup.bash' >> /root/.bashrc && \
