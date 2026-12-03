@@ -25,7 +25,7 @@ When those signals disagree, it asks instead of guessing.
 
 </div>
 
-![The website: you said "east table" but pointed at the west table, so the robot asks which one you meant](docs/images/website.png)
+![Demo: typing "go to the nearest table" makes the robot unsure between two tables; pointing at one makes it go there; saying "west" while pointing east makes it ask which one, and it drives to the answer](docs/images/demo.gif)
 
 ## The idea in 30 seconds
 
