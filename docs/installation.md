@@ -1,5 +1,14 @@
 # Installation
 
+What you need depends on what you want to run:
+
+| Part | Needs | Install |
+|---|---|---|
+| Website | nothing (or Python 3 to serve it locally) | – |
+| `cairn_ai` library + tests | Python ≥ 3.10, [uv](https://docs.astral.sh/uv/) or pip | `uv venv && uv pip install -e 'cairn_ai[dev]'` |
+| Website logic tests | Node.js ≥ 18 | – |
+| ROS 2 simulation | Docker Desktop | steps below |
+
 ## Tested host
 
 macOS 27.2 on Apple M2 (arm64), 24 GB RAM, Docker Desktop 29.8 (VM: 8 CPUs, 8 GB). Python 3.12 on the host.
@@ -29,7 +38,7 @@ are fully functional.
 3. Build and test the ROS workspace:
    ```bash
    scripts/cairn.sh build
-   scripts/cairn.sh test      # unit tests + headless simulation test (~1 min)
+   scripts/cairn.sh test      # 33 tests incl. headless simulation + Nav2 (~1–2 min)
    ```
 4. Run the simulation:
    ```bash
@@ -37,6 +46,13 @@ are fully functional.
    scripts/cairn.sh sim camera_rate:=5      # lighter
    scripts/cairn.sh shell                   # second terminal: docker exec / inspect topics
    ```
+5. After changing `cairn_ai` (logic or `config.json`), regenerate the website data and check the JS port still agrees:
+   ```bash
+   .venv/bin/python -m pytest cairn_ai/tests
+   .venv/bin/python scripts/build_web_data.py
+   node --test web/tests/*.test.mjs
+   ```
+   Any logic change must also be made in `web/js/cairn.js`; the parity tests fail until it is.
 
 Next: [try_it_yourself.md](try_it_yourself.md) (browser viewer, clicking Nav2 goals, measured tours).
 

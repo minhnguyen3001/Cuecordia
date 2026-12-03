@@ -245,6 +245,7 @@ td.num { font-variant-numeric: tabular-nums; }
 
 .footer { max-width: 1320px; margin: clamp(3rem, 7vw, 5rem) auto 0; padding: 1.5rem clamp(1rem, 3vw, 2rem) 2.5rem; border-top: 1px solid var(--rule); }
 .footer p { margin: 0; max-width: 46em; color: var(--slate); font-size: 0.9rem; }
+.footer p + p { margin-top: 0.6rem; }
 
 /* ---------- small screens ---------- */
 @media (max-width: 960px) {

@@ -1,14 +1,23 @@
 # Try CAIRN yourself
 
-Everything runs inside Docker; your Mac only needs Docker Desktop running (`open -a Docker`).
-First time only: `scripts/cairn.sh image && scripts/cairn.sh build` (~5 GB image, a few minutes).
+Pick the path that fits how much time you have:
 
-## 0. The interactive website (no Docker, 10 seconds)
+| Time | Path | You need |
+|---|---|---|
+| 1 minute | [0. The website](#0-the-interactive-website): talk to the robot in your browser | a browser |
+| 5 minutes | [1. Automated tests](#1-run-the-automated-tests-2-minutes-no-window): see everything pass | Docker |
+| 15 minutes | [2. Drive the real simulation](#2-watch-and-drive-the-robot-in-your-browser) and [3. a measured tour](#3-send-the-robot-on-a-measured-tour) | Docker |
+| 5 minutes | [5. Replay perception scenarios in ROS](#5-replay-perception-scenarios-in-ros) | Docker |
 
+Docker paths: start Docker Desktop (`open -a Docker` on macOS). First time only:
+`scripts/cairn.sh image && scripts/cairn.sh build` (about 5 GB, a few minutes).
+
+## 0. The interactive website
+
+Open **https://minhnguyen3001.github.io/MIRA/**, or run it from your copy of the repo:
 ```bash
-python3 -m http.server 8000 --directory web
-```
-Open **http://localhost:8000**. Type an instruction (or click an example), pick what your hand and gaze do,
+python3 -m http.server 8000 --directory web     # then open http://localhost:8000
+``` Type an instruction (or click an example), pick what your hand and gaze do,
 and watch the decision update as you change anything. **Send to the robot** makes it act: it drives, asks
 which place you meant, or says it did not understand. Things to try:
 - "Go to the nearest table" with your hand down, then drag yourself or the robot: the guess changes.
@@ -17,7 +26,7 @@ which place you meant, or says it did not understand. Things to try:
 - Click any **research case**; the check mark confirms the page agrees with the Python code.
 
 Microphone and camera buttons appear in Chrome/Edge when the page is served from localhost or https.
-Logic tests: `node --test web/tests/` (needs Node 18+).
+Logic tests: `node --test web/tests/*.test.mjs` (needs Node 18+).
 
 ## 1. Run the automated tests (2 minutes, no window)
 
@@ -67,6 +76,18 @@ ros2 topic list
 ros2 topic hz /scan
 ros2 topic echo /cairn/ground_truth_pose --once
 ```
+
+## 5. Replay perception scenarios in ROS
+
+The 12 research scenarios (the same ones as on the website) can be published as ROS messages, which is how the
+fusion and task-manager nodes will be tested:
+```bash
+scripts/cairn.sh shell
+ros2 run cairn_perception scenario_player --ros-args -p scenario:=speech_gesture_conflict &
+ros2 topic echo /cairn/gesture --once      # gesture: point_right, pointing_angle: -0.90, confidence: 0.78
+```
+Leave out `-p scenario:=...` to cycle through all 12 (one per second). Topics: `/cairn/speech`, `/cairn/gesture`,
+`/cairn/head_pose`, `/cairn/human_pose`, `/cairn/scenario`. Scenario definitions: `cairn_ai/cairn_ai/scenarios.yaml`.
 
 ## Troubleshooting
 
