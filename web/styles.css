@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .wordmark { display: inline-flex; align-items: center; gap: 0.55rem; text-decoration: none; }
 .wordmark span { font-weight: 800; font-stretch: 125%; font-size: 1.3rem; letter-spacing: 0.04em; }
-.mark { width: 30px; height: 30px; fill: var(--ink); }
+.mark { width: 34px; height: 31px; }
 .masthead nav { display: flex; gap: 1.4rem; font-size: 0.95rem; }
 .masthead nav a { text-decoration: none; color: var(--slate); }
 .masthead nav a:hover { color: var(--ink); text-decoration: underline; }
