@@ -23,7 +23,6 @@
   <img src="https://img.shields.io/badge/JavaScript-ES%20modules-C9A800?logo=javascript&logoColor=white" alt="JavaScript ES modules">
   <img src="https://img.shields.io/badge/Docker-Ubuntu%2024.04-2496ED?logo=docker&logoColor=white" alt="Docker, Ubuntu 24.04">
   <img src="https://img.shields.io/badge/pytest-node%3Atest-0A9EDC?logo=pytest&logoColor=white" alt="pytest and node:test">
-  <img src="https://img.shields.io/badge/hosting-%240%20(GitHub%20Pages)-2EA043" alt="hosting: $0 on GitHub Pages">
   <img src="https://img.shields.io/badge/license-MIT-0A7BBB" alt="license: MIT">
 </p>
 
