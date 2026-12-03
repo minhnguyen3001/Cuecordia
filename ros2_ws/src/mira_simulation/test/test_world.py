@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
-from mira_simulation.pedestrian_driver import shuttle_velocity
+from mira_simulation.pedestrian_driver import pedestrian_step
 
 PKG = pathlib.Path(__file__).resolve().parents[1]
 ROBOT_RADIUS = 0.2
@@ -50,7 +50,15 @@ def test_world_has_required_rooms_furniture_and_pedestrians():
     assert {'pedestrian_1', 'pedestrian_2'} <= names
 
 
-def test_shuttle_velocity_alternates():
-    assert shuttle_velocity(0.0, 0.5, 10) == 0.5
-    assert shuttle_velocity(10.5, 0.5, 10) == -0.5
-    assert shuttle_velocity(20.0, 0.5, 10) == 0.5
+def test_pedestrian_turns_around_at_waypoints():
+    kw = dict(low=-4, high=4, speed=0.5, robot_xy=None, axis='x', yield_to_robot=True, yield_distance=0.9)
+    assert pedestrian_step(4.1, 1, ped_xy=(4.1, 0), **kw) == (-0.5, -1)
+    assert pedestrian_step(-4.1, -1, ped_xy=(-4.1, 0), **kw) == (0.5, 1)
+    assert pedestrian_step(0.0, 1, ped_xy=(0, 0), **kw) == (0.5, 1)
+
+
+def test_pedestrian_yields_only_to_robot_ahead():
+    kw = dict(low=-4, high=4, speed=0.5, axis='x', yield_distance=0.9)
+    assert pedestrian_step(0, 1, ped_xy=(0, 0), robot_xy=(0.6, 0.2), yield_to_robot=True, **kw) == (0.0, 1)
+    assert pedestrian_step(0, 1, ped_xy=(0, 0), robot_xy=(-0.6, 0), yield_to_robot=True, **kw) == (0.5, 1)  # behind
+    assert pedestrian_step(0, 1, ped_xy=(0, 0), robot_xy=(0.6, 0), yield_to_robot=False, **kw) == (0.5, 1)

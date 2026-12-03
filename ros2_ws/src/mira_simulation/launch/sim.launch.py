@@ -4,6 +4,7 @@ Args:
   gui:          start the Gazebo GUI (needs a display; default false for headless Docker).
   camera_rate:  RGB-D camera Hz (lower it on slow machines).
   pedestrians:  drive the moving pedestrians.
+  yield_to_robot: pedestrians stop for the robot (false = stress test).
 """
 import os
 
@@ -40,7 +41,8 @@ def _setup(context):
              parameters=[{'config_file': os.path.join(sim_share, 'config', 'bridge.yaml'), 'use_sim_time': True}]),
         Node(package='mira_simulation', executable='pedestrian_driver', output='screen',
              condition=IfCondition(LaunchConfiguration('pedestrians')),
-             parameters=[os.path.join(sim_share, 'config', 'pedestrians.yaml')]),
+             parameters=[os.path.join(sim_share, 'config', 'pedestrians.yaml'),
+                         {'yield_to_robot': LaunchConfiguration('yield_to_robot').perform(context).lower() == 'true'}]),
     ]
 
 
@@ -49,5 +51,6 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='false'),
         DeclareLaunchArgument('camera_rate', default_value='10'),
         DeclareLaunchArgument('pedestrians', default_value='true'),
+        DeclareLaunchArgument('yield_to_robot', default_value='true'),
         OpaqueFunction(function=_setup),
     ])

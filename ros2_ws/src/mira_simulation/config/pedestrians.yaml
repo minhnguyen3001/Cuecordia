@@ -1,8 +1,12 @@
 pedestrian_driver:
   ros__parameters:
     use_sim_time: true
-    # Parallel lists: each pedestrian shuttles along `axes[i]` at `speeds[i]` m/s, reversing every `half_periods[i]` s.
+    # Parallel lists: pedestrian i walks along axes[i] between lows[i] and highs[i] at speeds[i] m/s.
     names: [pedestrian_1, pedestrian_2]
     axes: ['x', 'y']  # quoted: bare y is YAML boolean true
+    lows: [-4.0, 1.6]
+    highs: [4.0, 3.0]
     speeds: [0.5, 0.3]
-    half_periods: [12.0, 4.5]
+    # Humans stop when the robot is within yield_distance in front of them. false = stress test (they push it).
+    yield_to_robot: true
+    yield_distance: 0.9
