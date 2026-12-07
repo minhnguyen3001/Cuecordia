@@ -681,7 +681,7 @@ async function toggleCamera() {
     state.cameraStop(); state.cameraStop = null; state.camera = null;
     btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Use my camera for hand and gaze';
     $('#hand').disabled = false; $('#gaze').disabled = false; msg.textContent = '';
-    setHand(state.hand); setGaze(state.gaze);          // back to the pictures chosen by hand
+    setHand(state.hand); setGaze(state.gaze);          // back to the choices made by hand
     update();
     return;
   }
@@ -693,7 +693,7 @@ async function toggleCamera() {
       const gesture = frame.hand ? classifyGesture(frame.hand, cfg, frame.handScore * state.conf.hand) : noGesture();
       const head = frame.face ? estimateHead(frame.face, cfg, state.conf.face) : noHead();
       state.camera = { gesture, head };
-      // show at once which picture the camera sees
+      // show at once which choice the camera sees
       const seen = !gesture.available ? 'none' : gesture.gesture.startsWith('point_') ? 'point' : gesture.gesture;
       const gazing = !head.available ? 'hidden' : Math.abs(head.yaw / DEG) < cfg.head.looking_at_robot_deg ? 'robot' : 'away';
       for (const [name, value] of [['hand', seen], ['gaze', gazing]]) {
@@ -707,7 +707,7 @@ async function toggleCamera() {
     });
     btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop using the camera';
     $('#hand').disabled = true; $('#gaze').disabled = true; leaveCase();
-    msg.textContent = 'Face the screen as if it were the robot. Point to your left or right, raise a palm to stop, or show two fingers to call it, as in the pictures above. The picture the camera sees lights up.';
+    msg.textContent = 'Face the screen as if it were the robot. Point to your left or right, raise a palm to stop, or show two fingers to call it, as described above. The choice the camera sees lights up.';
   } catch (err) {
     state.camera = null;
     msg.textContent = err && err.name === 'NotAllowedError'

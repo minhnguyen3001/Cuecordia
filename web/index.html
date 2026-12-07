@@ -18,17 +18,6 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <svg class="sprite" aria-hidden="true">
-    <symbol id="hand-none" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><g transform="rotate(180 24 24)"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15 36 6 27"/><path d="M15.200 30v-9M21.800 30V18M28.400 30V19M34 30v-8"/></g></g></symbol>
-    <symbol id="hand-point" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><g transform="rotate(-90 24 24)"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15.500 30V5"/><path d="M21.800 29v-5M28 29v-4M34 29.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></g></symbol>
-    <symbol id="hand-stop" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15 36 6 27"/><path d="M15.200 30V11M21.800 30V5M28.400 30V7M34.500 30V13"/></g></symbol>
-    <symbol id="hand-come_here" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M18 30 10 7M25 30 30 6M30.500 30v-4M35 30.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></symbol>
-    <symbol id="hand-move_forward" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15.500 30V5"/><path d="M21.800 29v-5M28 29v-4M34 29.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></symbol>
-    <symbol id="hand-move_backward" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><g transform="rotate(180 24 24)"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15.500 30V5"/><path d="M21.800 29v-5M28 29v-4M34 29.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></g></symbol>
-    <symbol id="gaze-robot" viewBox="0 0 48 48"><g stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="24" cy="24" r="18" stroke-width="3"/><g fill="currentColor" stroke="none"><circle cx="17.5" cy="20" r="3"/><circle cx="30.5" cy="20" r="3"/></g><path d="M24 22v8M18 35h12" stroke-width="3"/></g></symbol>
-    <symbol id="gaze-away" viewBox="0 0 48 48"><g stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="18" cy="24" r="15" stroke-width="3"/><g fill="currentColor" stroke="none"><circle cx="21" cy="19" r="2.8"/><circle cx="29" cy="19" r="2.2"/></g><path d="M28 23l3 6h-4M21 33h8" stroke-width="2.500"/><path d="M36 24h10m-4-4.500 4.500 4.500-4.500 4.500" stroke-width="3"/></g></symbol>
-    <symbol id="gaze-hidden" viewBox="0 0 48 48"><g stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="24" cy="24" r="18" stroke-width="3" stroke-dasharray="5 5"/><path d="M10 38 38 10" stroke-width="3.500"/></g></symbol>
-  </svg>
   <a class="skip" href="#say">Skip to the controls</a>
   <header class="masthead">
     <a class="wordmark" href="#top" aria-label="Cuecordia, back to the top">
@@ -110,21 +99,21 @@
         <fieldset class="block seg" id="hand">
           <legend class="block-title">Your hand</legend>
           <div class="seg-row">
-            <label><input type="radio" name="hand" value="none" checked><span><svg aria-hidden="true"><use href="#hand-none"/></svg><b>Down</b><small>no signal</small></span></label>
-            <label><input type="radio" name="hand" value="point"><span><svg aria-hidden="true"><use href="#hand-point"/></svg><b>Point</b><small>index finger, sideways</small></span></label>
-            <label><input type="radio" name="hand" value="stop"><span><svg aria-hidden="true"><use href="#hand-stop"/></svg><b>Stop</b><small>open palm, fingers up</small></span></label>
-            <label><input type="radio" name="hand" value="come_here"><span><svg aria-hidden="true"><use href="#hand-come_here"/></svg><b>Come here</b><small>two fingers, V shape</small></span></label>
-            <label><input type="radio" name="hand" value="move_forward"><span><svg aria-hidden="true"><use href="#hand-move_forward"/></svg><b>Forward</b><small>index finger up</small></span></label>
-            <label><input type="radio" name="hand" value="move_backward"><span><svg aria-hidden="true"><use href="#hand-move_backward"/></svg><b>Back</b><small>index finger down</small></span></label>
+            <label><input type="radio" name="hand" value="none" checked><span><b>Down</b><small>no signal</small></span></label>
+            <label><input type="radio" name="hand" value="point"><span><b>Point</b><small>index finger, sideways</small></span></label>
+            <label><input type="radio" name="hand" value="stop"><span><b>Stop</b><small>open palm, fingers up</small></span></label>
+            <label><input type="radio" name="hand" value="come_here"><span><b>Come here</b><small>two fingers, V shape</small></span></label>
+            <label><input type="radio" name="hand" value="move_forward"><span><b>Forward</b><small>index finger up</small></span></label>
+            <label><input type="radio" name="hand" value="move_backward"><span><b>Back</b><small>index finger down</small></span></label>
           </div>
         </fieldset>
 
         <fieldset class="block seg" id="gaze">
           <legend class="block-title">Your gaze</legend>
           <div class="seg-row">
-            <label><input type="radio" name="gaze" value="robot" checked><span><svg aria-hidden="true"><use href="#gaze-robot"/></svg><b>At the robot</b><small>face the camera</small></span></label>
-            <label><input type="radio" name="gaze" value="away"><span><svg aria-hidden="true"><use href="#gaze-away"/></svg><b>At a place</b><small>turn your head to it</small></span></label>
-            <label><input type="radio" name="gaze" value="hidden"><span><svg aria-hidden="true"><use href="#gaze-hidden"/></svg><b>No face</b><small>gaze is ignored</small></span></label>
+            <label><input type="radio" name="gaze" value="robot" checked><span><b>At the robot</b><small>face the camera</small></span></label>
+            <label><input type="radio" name="gaze" value="away"><span><b>At a place</b><small>turn your head to it</small></span></label>
+            <label><input type="radio" name="gaze" value="hidden"><span><b>No face</b><small>gaze is ignored</small></span></label>
           </div>
         </fieldset>
 
