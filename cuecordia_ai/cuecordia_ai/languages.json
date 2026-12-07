@@ -2,7 +2,7 @@
   "en": {
     "stop": ["stop", "halt", "freeze", "wait", "hold on", "don't move", "dont move", "stay"],
     "stop_alone": [],
-    "negation": ["not", "dont", "never", "cant", "wont", "avoid", "except", "anywhere but"],
+    "negation": ["not", "dont", "never", "cant", "wont", "avoid", "except", "anywhere but", "no need", "no longer"],
     "not_a_request": ["where is", "where are", "where's", "what is", "what's", "who is", "who's", "why", "is there", "is anyone", "is the", "are there", "did you", "later", "tomorrow", "afterwards"],
     "come_here": ["come here", "come to me", "over here", "come closer", "here please"],
     "come_here_alone": [],

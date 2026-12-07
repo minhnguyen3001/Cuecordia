@@ -4,11 +4,11 @@ All numbers below come from real runs of this repository's code. Raw records:
 `experiments/results/navigation/*.json`, `experiments/results/fusion/results.json` and `experiments/results/rl/`.
 Nothing here is real-world robot performance, and no real people took part.
 
-- [N1: Nav2 destination tour](#n1-nav2-destination-tour-phase-2)
+- [N1: Nav2 destination tours](#n1-nav2-destination-tours)
 - [F1: fusion study](#f1-fusion-study-phase-4)
 - [R1: reinforcement learning for local navigation](#r1-reinforcement-learning-for-local-navigation-phase-5)
 
-## N1: Nav2 destination tour (Phase 2)
+## N1: Nav2 destination tours
 
 **Setup.** `cuecordia_home` world, robot spawned in the lobby (−4.5, −2.5). `nav_tour` visits the
 8 other destinations in `locations.yaml` and then returns home (9 goals, run sequentially, so each
@@ -28,7 +28,28 @@ ros2 launch cuecordia_navigation nav.launch.py [slam:=true] [yield_to_robot:=fal
 ros2 run cuecordia_navigation nav_tour --out experiments/results/navigation/<name>.json [--slam --save-map <path>]
 ```
 
-### Results
+### Repeated tours (Phase 7)
+
+5 tours per condition, each in a fresh simulator with a different seeded goal order, always starting at the dock and
+ending there. `scripts/nav_trials.py --tours 5`; records in `experiments/results/navigation/trials/`.
+Here *reached* also requires the true position to be within 0.5 m of the goal.
+
+| Known map + AMCL | Reached | Per-tour mean (95% t interval) | Near-collisions | Recoveries | Mean time (s) | Median path ratio |
+|---|---|---|---|---|---|---|
+| Pedestrians give way | 45/45 | 100% | 0/45 | 11 | 28.2 | 1.63 |
+| Pedestrians don't give way | 23/45 | 51% (7–95%) | 13/45 | 255 | 26.8 | 1.53 |
+
+Time and path are for reached goals only.
+
+- **The two conditions differ a lot, but the non-yielding figure is very uncertain.** Per tour it ranged from 1 to 9
+  of 9 places. Tours are the independent unit (a robot that gets pinned fails the following goals too), so five is few.
+- **No failure in 45 goals does not mean the failure rate is zero.** With five tours there is no useful interval for it.
+- **Nav2 said "succeeded" twice when it was wrong** (25 reported, 23 true): one goal ended 0.53 m away, and one 3.35 m
+  away after localisation had drifted. The largest localisation error in these tours was 7.0 m.
+- Other work (tests, headless browser checks, model measurements) ran on the same laptop during some tours. The
+  simulator uses its own clock, but a loaded machine may still have affected the results.
+
+### Single tours (Phase 2, fixed order)
 
 | Condition | Run | Success | Collisions | Mean time (s) | Mean path (m) | Path ratio | Recoveries | Min clearance (m) |
 |---|---|---|---|---|---|---|---|---|
@@ -66,8 +87,8 @@ Without pedestrians (4-goal check during development): 4/4, 0 recoveries.
 
 ### Limitations
 
-- n = 1–2 tours per condition, one fixed route and spawn; no confidence intervals yet.
-  Phase 7 will add repeated trials with randomised starts and seeds.
+- SLAM was run only twice. Known-map conditions have 5 tours each: goal order is shuffled, but the spawn point and the
+  pedestrians' paths are not varied.
 - Pedestrians are boxes on fixed lines; yielding makes the benchmark easier than real crowds.
 - Collision is a LiDAR-distance proxy.
 - Software rendering on an M2 (Docker, no GPU); the simulation runs at about real-time speed (96–100%).

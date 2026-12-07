@@ -64,15 +64,17 @@ def results_json() -> dict:
     """Measured navigation results (experiments/results/navigation), so the site never hand-copies numbers."""
     nav = ROOT / 'experiments' / 'results' / 'navigation'
     runs = []
-    for name, label in (('amcl_tour', 'Known map, pedestrians give way'),
-                        ('slam_tour', 'Mapping as it goes (SLAM), pedestrians give way'),
-                        ('stress_tour', "Known map, pedestrians don't give way")):
-        data = json.loads((nav / f'{name}.json').read_text())
-        s = data['summary']
-        runs.append({'id': name, 'label': label, 'goals': s['goals'],
-                     'reached': sum(t['success'] for t in data['trials']),
-                     'collisions': round(s['collision_rate'] * s['goals']), 'recoveries': s['recoveries'],
-                     'mean_time_s': s['mean_time_s'], 'mean_path_ratio': s['mean_path_ratio']})
+    for name, pattern, label in (
+            ('yielding', 'trials/yielding_seed*.json', 'Known map, pedestrians give way (5 tours)'),
+            ('non_yielding', 'trials/non_yielding_seed*.json', "Known map, pedestrians don't give way (5 tours)"),
+            ('slam_tour', 'slam_tour.json', 'Mapping as it goes (SLAM), pedestrians give way (1 tour)')):
+        trials = [t for p in sorted(nav.glob(pattern)) for t in json.loads(p.read_text())['trials']]
+        # reached means Nav2 said so AND the true position agrees: after a shove its own estimate can be metres off
+        reached = [t for t in trials if t['success'] and t['final_error_m'] <= 0.5]
+        runs.append({'id': name, 'label': label, 'goals': len(trials), 'reached': len(reached),
+                     'collisions': sum(t['min_clearance'] < 0.21 for t in trials),
+                     'recoveries': sum(t['recoveries'] for t in trials),
+                     'mean_path_ratio': sum(t['path_m'] / t['straight_m'] for t in reached) / len(reached)})
     spec = importlib.util.spec_from_file_location(
         'map_metrics', ROOT / 'ros2_ws/src/cuecordia_navigation/cuecordia_navigation/map_metrics.py')
     mm = importlib.util.module_from_spec(spec)

@@ -6273,6 +6273,36 @@
   {
    "expected": "en",
    "preferred": "en",
+   "text": "no need to visit the kitchen any more"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "no need to visit the kitchen any more"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "there is no need to go home"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "there is no need to go home"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "you no longer have to come here"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "you no longer have to come here"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
    "text": "where is the kitchen?"
   },
   {
@@ -61537,6 +61567,45 @@
    },
    "lang": "hi",
    "text": "\u091a\u0932\u094b, \u0909\u0938 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902 \u092c\u093e\u0926 \u092e\u0947\u0902 \u092c\u093e\u0924 \u0915\u0930\u0924\u0947 \u0939\u0948\u0902"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.16,
+    "qualifier": "",
+    "target": "",
+    "transcript": "no need to visit the kitchen any more"
+   },
+   "lang": "en",
+   "text": "no need to visit the kitchen any more"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.16,
+    "qualifier": "",
+    "target": "",
+    "transcript": "there is no need to go home"
+   },
+   "lang": "en",
+   "text": "there is no need to go home"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.16,
+    "qualifier": "",
+    "target": "",
+    "transcript": "you no longer have to come here"
+   },
+   "lang": "en",
+   "text": "you no longer have to come here"
   },
   {
    "asr": 0.8,

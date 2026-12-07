@@ -20,6 +20,8 @@ NOT_A_REQUEST = [
     ('zh', '他回来了吗'), ('zh', '反过来'), ('zh', '转过来'), ('zh', '醒过来'), ('zh', '往后我们再说'), ('zh', '向前看'),
     ('zh', '厨房在哪里？'), ('zh', '桌面上有什么'), ('zh', '等会儿去厨房'), ('zh', '待会儿再去会议室'),
     ('hi', 'रसोई कहाँ है'), ('hi', 'चलो, उस बारे में बाद में बात करते हैं'),
+    ('en', 'no need to visit the kitchen any more'), ('en', 'there is no need to go home'),
+    ('en', 'you no longer have to come here'),
     ('en', 'where is the kitchen?'), ('en', 'is anyone in the kitchen?'), ('en', 'go to the kitchen later'),
 ]
 STOPS = [

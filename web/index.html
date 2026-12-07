@@ -178,17 +178,18 @@
       <p>While driving, the robot walks round anyone who has stood still for three seconds. If they are in the only way,
         it backs off to let them pass, or tells you it is waiting.</p>
       <p class="fine">This page runs the same decision logic as the robot software, translated to JavaScript and checked
-        against 2,620 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
+        against 2,629 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
         Gazebo Harmonic and the Nav2 navigation stack.</p>
     </section>
 
     <section class="prose" id="results" aria-labelledby="results-title">
       <h2 id="results-title">Measured so far</h2>
-      <p>Navigation in the full simulation, visiting all nine places in a fixed order. Success and distance
-        are judged against the simulator's true robot position, not the robot's own report.</p>
+      <p>Navigation in the full simulation, visiting all nine places. A place counts as reached only if the
+        simulator's true robot position agrees, not just the robot's own report. The collision count comes from the
+        distance sensor, not from a touch sensor.</p>
       <div class="table-wrap">
         <table id="nav-results">
-          <caption>Nav2 destination tour (one run per condition)</caption>
+          <caption>Nav2 destination tours</caption>
           <thead><tr><th scope="col">Condition</th><th scope="col">Places reached</th><th scope="col">Collisions</th><th scope="col">Recovery manoeuvres</th><th scope="col">Path vs. straight line</th></tr></thead>
           <tbody></tbody>
         </table>
@@ -209,7 +210,7 @@
         separate, simpler 2D world). It did not beat a tuned hand-written rule: with half the people stepping aside, it
         reached the goal in 83% of runs and collided in 17%, against 86% and 12% for the rule. So the robot does not
         use it.</p>
-      <p>The navigation runs are few, so treat them as early numbers.</p>
+      <p>Five tours per condition is still a small number, so treat the navigation results as early.</p>
     </section>
   </main>
 
