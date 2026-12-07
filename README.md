@@ -39,6 +39,8 @@
 
 You can instruct the [live demo](https://minhnguyen3001.github.io/Cuecordia/) in English, Vietnamese, Mandarin,
 Spanish, French or Hindi ([how](docs/try_it_yourself.md#7-talking-to-the-website-in-other-languages)).
+For anything the word lists miss, you can load a free [AI model that runs in your browser](docs/try_it_yourself.md#8-saying-anything-the-optional-ai-model);
+it never moves the robot on its own say-so.
 
 Each signal (🗣️ speech, 👉 pointing, 👀 gaze) becomes a probability for every place in the house, weighted by
 how reliably it was sensed. The robot combines them and makes one of three decisions:
@@ -101,6 +103,11 @@ Combining signals helps, and asking prevents most wrong moves but costs many que
 Reinforcement learning for moving among people, in a separate small 2D world, did **not** beat a tuned hand-written
 driver: with half the people giving way it reached the goal in 83% of runs and collided in 17%, against 86% and 12%
 ([details](docs/experiments.md#r1-reinforcement-learning-for-local-navigation-phase-5)).
+
+The website's word lists take any mention of a place as a request: on 100 sentences written blind, they would have
+moved the robot for 13 of 42 that asked for nothing of the kind. With the optional AI model loaded this fell to 6, and
+sentences read correctly rose from 52 to 80 ([details](docs/experiments.md#m1-free-form-sentences-with-a-small-language-model);
+the way the two are combined was chosen after seeing that set).
 
 Navigation runs are few and the other data is synthetic, so treat these as early numbers.
 

@@ -5,7 +5,8 @@ import {
 } from './cuecordia.js';
 import { buildGrid, nearestFree, pathLength, plan } from './planner.js';
 import { pedestrianDiscs, stepPedestrians, stepRobot } from './drive.js';
-import { chooseAlternative, EXAMPLES, languageNote } from './phrases.js';
+import { chooseAlternative, EXAMPLES, isPlain, languageNote } from './phrases.js';
+import { loadModel, MODEL, suggestionOf } from './llm.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -201,6 +202,7 @@ function renderReading(obs, est) {
       head = "Won't act";
       body = est.explanation;
     }
+    if (modelReads(obs)) { head = 'The AI model will read this'; body = 'Press Enter. The word lists only handle short commands.'; }
     v.innerHTML = '';
     const s = document.createElement('strong'); s.textContent = head;
     v.append(s, document.createTextNode(body));
@@ -273,6 +275,7 @@ function autoAct(obs, est, kind) {
   if (key === auto.key && kind !== 'typing') return;   // same intent still held: let the countdown run
   clearTimeout(auto.timer);
   auto.key = key;
+  if (modelReads(obs)) { auto.key = ''; return; }      // waits for Enter (or the end of speech), then the model
   if (!key || key === auto.done) return;               // nothing usable, or already carried out
   const stop = est.decision === EXECUTE && est.action === 'stop';
   auto.timer = setTimeout(() => {
@@ -285,10 +288,69 @@ function autoAct(obs, est, kind) {
 
 function send() {
   clearTimeout(auto.timer);
+  ai.turn++;
   const { obs, est } = compute();
   if (idle(obs)) { say('Tell me where to go, or show me with your hand.', [], 3500); return; }
+  if (modelReads(obs)) { auto.done = ''; halt(null); askModel(obs.speech.transcript, est); return; }
   auto.done = intentKey(obs, est);
   act(est);
+  if (ai.understand && est.decision === REJECT && obs.speech.available && obs.speech.action === 'unknown') askModel(obs.speech.transcript);
+}
+
+// ---------------------------------------------------------------- the optional language model
+// turn and the thinking bubble: a reply that arrives after something newer is dropped. question: the one on screen
+const ai = { understand: null, turn: 0, question: null };
+
+/** A sentence too long to trust the word lists with, and no hand signal to weigh it against. */
+const modelReads = (obs) => !!ai.understand && !state.activeCase && obs.speech.available && obs.speech.action !== 'stop' && !isPlain(obs.speech.transcript)
+  && (!obs.gesture.available || obs.gesture.gesture === 'none');
+
+/**
+ * Let the model read the sentence. It may stop the robot or ask to move it, never move it by itself. `lists` is what
+ * the word lists would do: that goes ahead only if the model reads the same thing.
+ */
+async function askModel(text, lists) {
+  const turn = ai.turn, negated = negates(text, cfg, languageOf(text));
+  say('Let me think about that…');
+  const thinking = $('#bubble p');
+  let reply;
+  try { reply = await ai.understand(text); } catch (err) { console.error(err); reply = { action: 'none', place: 'none' }; }
+  // anything done meanwhile (a gesture, a stop, Escape, new words) replaced or hid the thinking bubble
+  if (turn !== ai.turn || $('#say').value !== text || $('#bubble').hidden || $('#bubble p') !== thinking) return;
+  const s = suggestionOf(reply, locs, negated);
+  if (s?.stop) { halt('Stopped. Waiting for the next instruction.'); say('Stopping.', [], 1800); return; }
+  if (state.nav) { hideBubble(); return; }                 // it has since set off on something else
+  if (!s) { say("I didn't find an instruction in that.", [], 4000); return; }
+  const doing = locs.has(lists?.target) ? locs.get(lists.target).label : ACTION_TEXT[lists?.action];
+  if (lists?.decision === EXECUTE && doing === s.options[0]) { hideBubble(); act(lists); return; }    // both agree
+  say(s.question, s.options, 0, false);                    // no focus: an Enter already on its way must not say yes
+  ai.question = $('#bubble p');
+  setStatus(`The robot is asking: ${s.question}`);
+}
+
+/** Newer words make the model's question about older ones stale: take it away. */
+function dropModelQuestion() {
+  if (ai.question && $('#bubble p') === ai.question) hideBubble();
+}
+
+function setupModel() {
+  if (window.self !== window.top || !navigator.gpu) return;    // needs WebGPU and its own tab
+  const button = $('#ai-load'), msg = $('#ai-msg');
+  $('#ai').hidden = false;
+  msg.textContent = `Optional: a free AI model (${MODEL.name}, about ${MODEL.megabytes} MB, downloaded once) runs on your `
+    + 'computer and reads longer or unusual sentences. It never moves the robot on its own say-so: it asks you.';
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      ai.understand = await loadModel(MODEL.id, (p) => { msg.textContent = `Loading the model: ${Math.round(p * 100)}%`; });
+      button.hidden = true;
+      msg.textContent = `${MODEL.name} is ready. Say or type anything. For longer sentences, press Enter.`;
+    } catch (err) {
+      console.error(err);
+      button.disabled = false;
+      msg.textContent = "The model couldn't load on this computer. The built-in word lists still work.";
+    }
+  });
 }
 
 function act(est) {
@@ -410,7 +472,7 @@ function renderDynamic() {
 }
 
 // ---------------------------------------------------------------- speech bubble
-function say(text, options = [], hideAfter = 0) {
+function say(text, options = [], hideAfter = 0, focus = true) {
   const b = $('#bubble');
   clearTimeout(state.bubbleTimer);
   b.innerHTML = '';
@@ -426,7 +488,7 @@ function say(text, options = [], hideAfter = 0) {
   }
   b.hidden = false;
   positionBubble();
-  if (options.length) b.querySelector('button').focus({ preventScroll: true });
+  if (options.length && focus) b.querySelector('button').focus({ preventScroll: true });
   if (hideAfter) state.bubbleTimer = setTimeout(hideBubble, hideAfter);
 }
 function hideBubble() { $('#bubble').hidden = true; }
@@ -457,6 +519,8 @@ function bindControls() {
   $('#lang').addEventListener('change', () => {
     try { localStorage.setItem('cuecordia-lang', $('#lang').value); } catch { /* the choice lasts this visit */ }
     $('#say').value = '';
+    ai.turn++;
+    if ($('#bubble button')) hideBubble();
     leaveCase(); showLanguage(); update();
   });
   for (const r of document.querySelectorAll('input[name="hand"]')) r.addEventListener('change', () => { setHand(r.value); leaveCase(); signal('click'); });
@@ -465,10 +529,11 @@ function bindControls() {
     $(`#conf-${k}`).addEventListener('input', (e) => { setConf(k, Number(e.target.value)); leaveCase(); });
   }
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && (state.nav || !$('#bubble').hidden)) { halt('Stopped. Waiting for the next instruction.'); hideBubble(); auto.done = ''; }
+    if (e.key === 'Escape' && (state.nav || !$('#bubble').hidden)) { ai.turn++; halt('Stopped. Waiting for the next instruction.'); hideBubble(); auto.done = ''; }
   });
   window.addEventListener('resize', positionBubble);
   setupTheme();
+  setupModel();
 
   makeDraggable(ui.person, (x, y) => { state.person = clampPoint(x, y); }, 'person');
   makeDraggable(ui.robot, (x, y) => {
@@ -561,10 +626,11 @@ function setConf(k, v) {
 function typed() {
   leaveCase();
   const text = $('#say').value;
+  dropModelQuestion();
   // some languages put "don't" after the place, so the robot may have set off already: stop it
-  if (state.nav && negates(text, cfg, languageOf(text))) {
-    halt('Stopped: you said not to. Waiting for the next instruction.');
-    auto.done = '';
+  if (negates(text, cfg, languageOf(text))) {
+    if (state.nav) { halt('Stopped: you said not to. Waiting for the next instruction.'); auto.done = ''; }
+    if ($('#bubble button')) { hideBubble(); auto.done = ''; }   // and no old question stays to be said yes to
   }
   signal('typing');
 }
@@ -578,7 +644,7 @@ function showLanguage() {
   box.replaceChildren(...EXAMPLES[lang].go.map((text) => {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = text; b.lang = $('#lang').value;
-    b.addEventListener('click', () => { $('#say').value = text; leaveCase(); signal('click'); $('#say').focus(); });
+    b.addEventListener('click', () => { dropModelQuestion(); $('#say').value = text; leaveCase(); signal('click'); $('#say').focus(); });
     return b;
   }));
   $('#say').placeholder = EXAMPLES[lang].go[1];

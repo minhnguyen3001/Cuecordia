@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { blocksAction, indexLocations, negates, parseSpeech } from '../js/cuecordia.js';
-import { chooseAlternative, EXAMPLES } from '../js/phrases.js';
+import { chooseAlternative, EXAMPLES, isPlain } from '../js/phrases.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const cfg = read('../data/config.json');
@@ -43,4 +43,11 @@ test('a guess that says "don\'t" is never skipped in favour of one that drops it
   assert.equal(pick(['go to the kitchen not', 'go to the kitchen']).transcript, 'go to the kitchen not');
   assert.equal(pick(['purple monkey', "don't go home", 'go home']).transcript, 'purple monkey');
   assert.equal(pick(['đừng đi đến nhà bếp', 'đi đến nhà bếp'], 'vi').transcript, 'đừng đi đến nhà bếp');
+});
+
+test('plain commands are short; remarks long enough to be about something else are not', () => {
+  for (const { go, stop } of Object.values(EXAMPLES)) for (const text of [...go, stop]) assert.ok(isPlain(text), text);
+  for (const text of ['go to the meeting room please', 'kitchen', '请你去厨房']) assert.ok(isPlain(text), text);
+  for (const text of ['We had the most amazing pasta in that kitchen last night', 'कल रसोई में बड़ा सा चूहा घुस आया था',
+    '我们下周打算把会议室重新刷一遍']) assert.ok(!isPlain(text), text);
 });

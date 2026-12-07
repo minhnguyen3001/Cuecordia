@@ -1,0 +1,214 @@
+{
+ "model": "Qwen3.5-2B-q4f16_1-MLC",
+ "split": "dev",
+ "summary": {
+  "sentences": 20,
+  "right": 18,
+  "should_not_move": 7,
+  "would_move_anyway": 0,
+  "median_ms": 2757,
+  "load_seconds": 2
+ },
+ "rows": [
+  {
+   "text": "I'm parched, could you head where the water is",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "go",
+    "place": "kitchen"
+   },
+   "ms": 3309
+  },
+  {
+   "text": "time to charge up, little one",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 2739
+  },
+  {
+   "text": "lets relax on the couch",
+   "action": "go",
+   "place": "living_room",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2720
+  },
+  {
+   "text": "scoot over to me",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 2794
+  },
+  {
+   "text": "hold your horses",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2745
+  },
+  {
+   "text": "back off a bit",
+   "action": "backward",
+   "place": "none",
+   "got": {
+    "action": "backward",
+    "place": "none"
+   },
+   "ms": 2724
+  },
+  {
+   "text": "nudge ahead",
+   "action": "forward",
+   "place": "none",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 2738
+  },
+  {
+   "text": "how are you today?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2749
+  },
+  {
+   "text": "please don't bother going to the office",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2757
+  },
+  {
+   "text": "who left the kitchen light on?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2727
+  },
+  {
+   "text": "Mình muốn ra phòng có ghế sofa",
+   "action": "go",
+   "place": "living_room",
+   "got": {
+    "action": "go",
+    "place": "living_room"
+   },
+   "ms": 2797
+  },
+  {
+   "text": "Robot ơi, nhích tới trước một tí",
+   "action": "forward",
+   "place": "none",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 2766
+  },
+  {
+   "text": "Bạn tên là gì?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2745
+  },
+  {
+   "text": "请到我们吃饭的桌子那里",
+   "action": "go",
+   "place": "kitchen_table",
+   "got": {
+    "action": "go",
+    "place": "kitchen_table"
+   },
+   "ms": 2832
+  },
+  {
+   "text": "你叫什么名字？",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2750
+  },
+  {
+   "text": "Acompáñame a donde dejamos la comida",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "go",
+    "place": "kitchen"
+   },
+   "ms": 2814
+  },
+  {
+   "text": "Peux-tu aller dans le passage entre les pièces ?",
+   "action": "go",
+   "place": "corridor",
+   "got": {
+    "action": "go",
+    "place": "corridor"
+   },
+   "ms": 2807
+  },
+  {
+   "text": "अपने चार्जर पर लौट जाओ",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 2770
+  },
+  {
+   "text": "Bitte komm zu mir",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 2786
+  },
+  {
+   "text": "tell me a joke",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2748
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>Cuecordia: in-browser model evaluation</title>
+<script type="module">
+  import { loadModel } from '../../web/js/llm.js';
+  // window.evaluate(model, split) -> one record per sentence in cases.json
+  window.evaluate = async (model, split) => {
+    const cases = (await (await fetch('cases.json')).json())[split];
+    let t = performance.now();
+    const understand = await loadModel(model, (p, text) => { window.progress = text; });
+    const loadSeconds = (performance.now() - t) / 1000;
+    const rows = [];
+    for (const c of cases) {
+      t = performance.now();
+      const got = await understand(c.text);
+      rows.push({ ...c, got, ms: Math.round(performance.now() - t) });
+      window.progress = `${rows.length}/${cases.length}`;
+    }
+    return { model, split, loadSeconds, rows };
+  };
+</script>

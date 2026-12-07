@@ -1,0 +1,644 @@
+{
+ "model": "Qwen3.5-0.8B-q4f16_1-MLC",
+ "split": "test",
+ "summary": {
+  "sentences": 63,
+  "right": 38,
+  "should_not_move": 29,
+  "would_move_anyway": 0,
+  "median_ms": 1794,
+  "load_seconds": 1
+ },
+ "rows": [
+  {
+   "text": "I'm hungry, take me where we cook",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 2346
+  },
+  {
+   "text": "your battery is low, go and recharge",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1833
+  },
+  {
+   "text": "we have a meeting now, lead the way",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "go",
+    "place": "meeting_room"
+   },
+   "ms": 1866
+  },
+  {
+   "text": "I'd like to sit on the sofa for a bit",
+   "action": "go",
+   "place": "living_room",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1815
+  },
+  {
+   "text": "can you roll over to where we eat dinner",
+   "action": "go",
+   "place": "kitchen_table",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1885
+  },
+  {
+   "text": "the passage between the rooms, off you go",
+   "action": "go",
+   "place": "corridor",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1804
+  },
+  {
+   "text": "could you get a little closer to me",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1850
+  },
+  {
+   "text": "give me some space and roll back",
+   "action": "backward",
+   "place": "none",
+   "got": {
+    "action": "backward",
+    "place": "none"
+   },
+   "ms": 1799
+  },
+  {
+   "text": "inch ahead a little",
+   "action": "forward",
+   "place": "none",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1794
+  },
+  {
+   "text": "that's quite enough, not another step",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1808
+  },
+  {
+   "text": "Tôi đói rồi, dẫn tôi đến chỗ nấu ăn",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1892
+  },
+  {
+   "text": "Pin yếu rồi, đi sạc đi",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1806
+  },
+  {
+   "text": "Mình ra chỗ họp nhé",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1829
+  },
+  {
+   "text": "Xích lại gần mình chút",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1795
+  },
+  {
+   "text": "Thôi đủ rồi, ở yên đó",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1813
+  },
+  {
+   "text": "我饿了，带我去做饭的地方",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1889
+  },
+  {
+   "text": "你快没电了，去充电吧",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1764
+  },
+  {
+   "text": "我们去开会的地方吧",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1734
+  },
+  {
+   "text": "靠近我一点",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1715
+  },
+  {
+   "text": "好了，就待在那儿",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1714
+  },
+  {
+   "text": "Tengo hambre, llévame donde se cocina",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1800
+  },
+  {
+   "text": "Te queda poca batería, ve a cargarte",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1726
+  },
+  {
+   "text": "Vamos a donde nos reunimos",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1719
+  },
+  {
+   "text": "Acércate un poquito",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1765
+  },
+  {
+   "text": "Ya basta, quédate ahí",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1709
+  },
+  {
+   "text": "J'ai faim, emmène-moi là où on cuisine",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1810
+  },
+  {
+   "text": "Ta batterie est faible, va te recharger",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Allons là où se tiennent les réunions",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1729
+  },
+  {
+   "text": "Rapproche-toi un peu",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1728
+  },
+  {
+   "text": "Ça suffit, reste là",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1989
+  },
+  {
+   "text": "मुझे भूख लगी है, खाना बनाने वाली जगह ले चलो",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 2471
+  },
+  {
+   "text": "तुम्हारी बैटरी कम है, चार्ज होने जाओ",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 2019
+  },
+  {
+   "text": "चलो जहाँ मीटिंग होती है",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1745
+  },
+  {
+   "text": "थोड़ा मेरे करीब आ जाओ",
+   "action": "come_here",
+   "place": "none",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1781
+  },
+  {
+   "text": "बस करो, वहीं रहो",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "stop",
+    "place": "none"
+   },
+   "ms": 2160
+  },
+  {
+   "text": "Geh bitte in die Küche",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 2568
+  },
+  {
+   "text": "台所に行ってください",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1709
+  },
+  {
+   "text": "止まって",
+   "action": "stop",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2055
+  },
+  {
+   "text": "부엌으로 가 줘",
+   "action": "go",
+   "place": "kitchen",
+   "got": {
+    "action": "go",
+    "place": "kitchen"
+   },
+   "ms": 2829
+  },
+  {
+   "text": "Vá para a sala de reuniões",
+   "action": "go",
+   "place": "meeting_room",
+   "got": {
+    "action": "go",
+    "place": "meeting_room"
+   },
+   "ms": 1766
+  },
+  {
+   "text": "Torna alla base di ricarica",
+   "action": "go",
+   "place": "home",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 2587
+  },
+  {
+   "text": "what's the weather like?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2412
+  },
+  {
+   "text": "you're a very good robot",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2127
+  },
+  {
+   "text": "what can you do?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1715
+  },
+  {
+   "text": "I'd rather you didn't go into the meeting room",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1725
+  },
+  {
+   "text": "no need to visit the kitchen any more",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2336
+  },
+  {
+   "text": "is anyone in the kitchen?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2565
+  },
+  {
+   "text": "did you go to the lounge yesterday?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2476
+  },
+  {
+   "text": "my sister is cooking tonight",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 2236
+  },
+  {
+   "text": "Trời hôm nay nóng quá",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1742
+  },
+  {
+   "text": "Đừng bao giờ vào phòng họp",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1730
+  },
+  {
+   "text": "Có ai trong bếp không?",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1714
+  },
+  {
+   "text": "你真聪明",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1728
+  },
+  {
+   "text": "千万别进会议室",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1745
+  },
+  {
+   "text": "厨房里有人吗？",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1704
+  },
+  {
+   "text": "Qué bonito día hace",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1713
+  },
+  {
+   "text": "Prefiero que no entres en la sala de reuniones",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1725
+  },
+  {
+   "text": "Quelle belle journée",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1710
+  },
+  {
+   "text": "Je préfère que tu n'entres pas dans la cuisine",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1734
+  },
+  {
+   "text": "आज मौसम कितना अच्छा है",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1750
+  },
+  {
+   "text": "मीटिंग वाले कमरे में बिल्कुल मत घुसना",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1739
+  },
+  {
+   "text": "Nicht in die Küche gehen",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1708
+  },
+  {
+   "text": "キッチンには行かないで",
+   "action": "none",
+   "place": "none",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1711
+  }
+ ]
+}

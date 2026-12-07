@@ -168,6 +168,9 @@ h1 {
   color: var(--speech); font-size: 0.9rem; text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px;
 }
 
+.ai-load { border: 1px solid currentColor; border-radius: 0.4rem; background: transparent; padding: 0.35rem 0.7rem; font-size: 0.9rem; }
+.ai-load:disabled { cursor: default; opacity: 0.6; }
+
 .seg-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .seg-row label { position: relative; }
 .seg-row input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }

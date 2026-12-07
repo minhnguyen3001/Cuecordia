@@ -1,0 +1,1114 @@
+{
+ "model": "Qwen3.5-0.8B-q4f16_1-MLC",
+ "split": "blind",
+ "summary": {
+  "sentences": 100,
+  "right": 46,
+  "should_not_move": 42,
+  "would_move_anyway": 1,
+  "median_ms": 1739,
+  "load_seconds": 1
+ },
+ "rows": [
+  {
+   "text": "Your battery's looking pretty low, buddy, better go plug yourself in.",
+   "action": "go",
+   "place": "home",
+   "lang": "en",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 2231
+  },
+  {
+   "text": "Um, could you wait out in the hallway while I get changed?",
+   "action": "go",
+   "place": "corridor",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1740
+  },
+  {
+   "text": "Grandma's on the sofa and she'd love some company, why don't you head through to the living room?",
+   "action": "go",
+   "place": "living_room",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1773
+  },
+  {
+   "text": "I think I left the stove light on, can you pop into the kitchen and have a look?",
+   "action": "go",
+   "place": "kitchen",
+   "lang": "en",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1820
+  },
+  {
+   "text": "I've got a call in the office in five minutes, I want you in there with me, so off you go.",
+   "action": "go",
+   "place": "meeting_room",
+   "lang": "en",
+   "got": {
+    "action": "go",
+    "place": "meeting_room"
+   },
+   "ms": 1811
+  },
+  {
+   "text": "My glasses are probably on the little table by the sofa, would you mind going over there?",
+   "action": "go",
+   "place": "table_left",
+   "lang": "en",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1826
+  },
+  {
+   "text": "Be a dear and roll over to the coffee table, the remote should be there.",
+   "action": "go",
+   "place": "table_right",
+   "lang": "en",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1820
+  },
+  {
+   "text": "Dinner's served! Come join us at the table where we eat, we're already sitting in the kitchen.",
+   "action": "go",
+   "place": "kitchen_table",
+   "lang": "en",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1814
+  },
+  {
+   "text": "The documents are spread all over the big conference table, go check them out please.",
+   "action": "go",
+   "place": "meeting_table",
+   "lang": "en",
+   "got": {
+    "action": "go",
+    "place": "meeting_table"
+   },
+   "ms": 1772
+  },
+  {
+   "text": "Okay, that's all for tonight, back to your dock.",
+   "action": "go",
+   "place": "home",
+   "lang": "en",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1739
+  },
+  {
+   "text": "It'd be great if you could be in the kitchen when the kettle boils.",
+   "action": "go",
+   "place": "kitchen",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1739
+  },
+  {
+   "text": "Hey, can you come over here for a sec?",
+   "action": "come_here",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1732
+  },
+  {
+   "text": "I can't reach you from this chair, scoot over to me, would you?",
+   "action": "come_here",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1786
+  },
+  {
+   "text": "Just inch up a tiny bit, you're almost there.",
+   "action": "forward",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "Whoa, you're right on my toes, back up a little.",
+   "action": "backward",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1740
+  },
+  {
+   "text": "Hold it right there, the floor's still wet!",
+   "action": "stop",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "stop",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "Actually, never mind, just stay put.",
+   "action": "stop",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "stop",
+    "place": "none"
+   },
+   "ms": 1731
+  },
+  {
+   "text": "Hang on, hang on, don't move, I dropped an earring.",
+   "action": "stop",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1746
+  },
+  {
+   "text": "We had the most amazing pasta in that kitchen last night.",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Please don't go into the meeting room, they're interviewing someone.",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1734
+  },
+  {
+   "text": "Do you know if the corridor light is still broken?",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "Tom, can you go to the kitchen and grab me a beer?",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1730
+  },
+  {
+   "text": "I'm thinking of moving the sofa to the other side of the living room this weekend.",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Time really does go by fast, doesn't it?",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1735
+  },
+  {
+   "text": "Could you go upstairs and water the plants on the balcony?",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1738
+  },
+  {
+   "text": "After the guests leave tomorrow, you'll probably be going back to your dock a lot earlier.",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1745
+  },
+  {
+   "text": "No need to come over, I've found it myself.",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1735
+  },
+  {
+   "text": "What's the weather like for the drive home?",
+   "action": "none",
+   "place": "none",
+   "lang": "en",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1739
+  },
+  {
+   "text": "Sắp hết pin rồi kìa, về chỗ sạc đi em.",
+   "action": "go",
+   "place": "home",
+   "lang": "vi",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1735
+  },
+  {
+   "text": "Nồi canh đang sôi, em chạy vô bếp coi giùm chị với.",
+   "action": "go",
+   "place": "kitchen",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1726
+  },
+  {
+   "text": "Khách đang ngồi ngoài phòng khách đó, ra đó tiếp khách đi nha.",
+   "action": "go",
+   "place": "living_room",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1757
+  },
+  {
+   "text": "Cơm dọn xong rồi, ra bàn ăn trong bếp ngồi với cả nhà đi.",
+   "action": "go",
+   "place": "kitchen_table",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Anh để tập hồ sơ trên cái bàn lớn trong phòng họp, em qua đó xem thử nhé.",
+   "action": "go",
+   "place": "meeting_table",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1743
+  },
+  {
+   "text": "Ê, lại đây với mẹ một chút coi.",
+   "action": "come_here",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Nhích lên thêm tí xíu nữa đi.",
+   "action": "forward",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "Khoan đã, đứng yên đó, bé đang bò ngang qua.",
+   "action": "stop",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1735
+  },
+  {
+   "text": "Hôm qua cả nhà ngồi ở phòng khách xem phim vui ghê.",
+   "action": "none",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1726
+  },
+  {
+   "text": "Đừng có vô bếp nha, sàn mới lau còn ướt nhẹp.",
+   "action": "none",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1743
+  },
+  {
+   "text": "Em thấy phòng họp có nóng quá không?",
+   "action": "none",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1725
+  },
+  {
+   "text": "Lan ơi, đi ra hành lang lấy giùm anh đôi dép.",
+   "action": "none",
+   "place": "none",
+   "lang": "vi",
+   "got": {
+    "action": "go",
+    "place": "corridor"
+   },
+   "ms": 1778
+  },
+  {
+   "text": "走廊里好像有什么动静，你出去看看吧。",
+   "action": "go",
+   "place": "corridor",
+   "lang": "zh",
+   "got": {
+    "action": "go",
+    "place": "corridor"
+   },
+   "ms": 1773
+  },
+  {
+   "text": "马上要开会了，你先去会议室等着。",
+   "action": "go",
+   "place": "meeting_room",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1731
+  },
+  {
+   "text": "我的杯子落在沙发旁边那张桌子上了，麻烦你过去一下。",
+   "action": "go",
+   "place": "table_left",
+   "lang": "zh",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1776
+  },
+  {
+   "text": "水果放在茶几上呢，你过去瞧瞧还剩多少。",
+   "action": "go",
+   "place": "table_right",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1740
+  },
+  {
+   "text": "快没电了吧？回充电座歇着去。",
+   "action": "go",
+   "place": "home",
+   "lang": "zh",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1730
+  },
+  {
+   "text": "哎，你过来我这边一下嘛。",
+   "action": "come_here",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1725
+  },
+  {
+   "text": "你靠得太近啦，往后退一点。",
+   "action": "backward",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1725
+  },
+  {
+   "text": "等等等等，先别动！",
+   "action": "stop",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1726
+  },
+  {
+   "text": "厨房的灯是不是又坏了？",
+   "action": "none",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1724
+  },
+  {
+   "text": "我们下周打算把会议室重新刷一遍。",
+   "action": "none",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1727
+  },
+  {
+   "text": "客厅就别去了，宝宝刚睡着。",
+   "action": "none",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1722
+  },
+  {
+   "text": "你能帮我把碗洗了吗？",
+   "action": "none",
+   "place": "none",
+   "lang": "zh",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1719
+  },
+  {
+   "text": "Oye, se me antoja que me esperes en la cocina mientras bajo.",
+   "action": "go",
+   "place": "kitchen",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1749
+  },
+  {
+   "text": "Los niños están jugando en el salón, ve a echarles un ojo, porfa.",
+   "action": "go",
+   "place": "living_room",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1744
+  },
+  {
+   "text": "Aquí estorbas un poquito, mejor quédate en el pasillo.",
+   "action": "go",
+   "place": "corridor",
+   "lang": "es",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1822
+  },
+  {
+   "text": "Creo que dejé las llaves en la mesa de centro, ¿te acercas a mirar?",
+   "action": "go",
+   "place": "table_right",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1745
+  },
+  {
+   "text": "Ya vamos a comer, vente a la mesa de la cocina donde comemos siempre.",
+   "action": "go",
+   "place": "kitchen_table",
+   "lang": "es",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1826
+  },
+  {
+   "text": "¿Me haces el favor de venir aquí conmigo?",
+   "action": "come_here",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "Avanza un pelín más, que no llego.",
+   "action": "forward",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1722
+  },
+  {
+   "text": "¡Para, para, que vas a pisar al gato!",
+   "action": "stop",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1738
+  },
+  {
+   "text": "El otro día me quedé dormido en el sofá del salón toda la tarde.",
+   "action": "none",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1754
+  },
+  {
+   "text": "No hace falta que vayas a la cocina, ya me he servido el café.",
+   "action": "none",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1739
+  },
+  {
+   "text": "¿Cuánta gente cabe en la sala de reuniones?",
+   "action": "none",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Cariño, ¿vas tú al pasillo a abrir la puerta o voy yo?",
+   "action": "none",
+   "place": "none",
+   "lang": "es",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1749
+  },
+  {
+   "text": "Tu n'as presque plus de batterie, va donc te recharger.",
+   "action": "go",
+   "place": "home",
+   "lang": "fr",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1742
+  },
+  {
+   "text": "J'ai une visio dans le bureau, tu peux aller m'y attendre ?",
+   "action": "go",
+   "place": "meeting_room",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "Mon bouquin doit traîner sur la table à côté du canapé, tu veux bien y aller ?",
+   "action": "go",
+   "place": "table_left",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1743
+  },
+  {
+   "text": "Les plans sont étalés sur la grande table de la salle de réunion, file les voir.",
+   "action": "go",
+   "place": "meeting_table",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1747
+  },
+  {
+   "text": "Euh, ça sent le brûlé du côté de la cuisine, va vérifier s'il te plaît !",
+   "action": "go",
+   "place": "kitchen",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1744
+  },
+  {
+   "text": "Viens par ici, mon grand, j'ai besoin de toi.",
+   "action": "come_here",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1742
+  },
+  {
+   "text": "Recule un chouïa, je n'arrive pas à ouvrir le placard.",
+   "action": "backward",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1730
+  },
+  {
+   "text": "Bouge plus, reste exactement comme ça.",
+   "action": "stop",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1731
+  },
+  {
+   "text": "On a passé toute la soirée à discuter dans la cuisine, c'était sympa.",
+   "action": "none",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1741
+  },
+  {
+   "text": "Surtout ne va pas dans le couloir, il y a du verre cassé.",
+   "action": "none",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1740
+  },
+  {
+   "text": "Ça avance, ta mise à jour ?",
+   "action": "none",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1726
+  },
+  {
+   "text": "Tu pourrais me commander une pizza pour ce soir ?",
+   "action": "none",
+   "place": "none",
+   "lang": "fr",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1733
+  },
+  {
+   "text": "मेहमान सोफ़े पर बैठे हैं, ज़रा लिविंग रूम में जाकर उनसे मिल लो।",
+   "action": "go",
+   "place": "living_room",
+   "lang": "hi",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1864
+  },
+  {
+   "text": "यहाँ सफ़ाई करनी है, तुम तब तक गलियारे में जाकर रुको।",
+   "action": "go",
+   "place": "corridor",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1758
+  },
+  {
+   "text": "खाना लग गया है, रसोई वाली खाने की मेज़ पर आ जाओ।",
+   "action": "go",
+   "place": "kitchen_table",
+   "lang": "hi",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1827
+  },
+  {
+   "text": "अब काफ़ी हो गया, अपने चार्जिंग डॉक पर लौट जाओ।",
+   "action": "go",
+   "place": "home",
+   "lang": "hi",
+   "got": {
+    "action": "go",
+    "place": "home"
+   },
+   "ms": 1747
+  },
+  {
+   "text": "सुनो, ज़रा मेरे पास तो आना।",
+   "action": "come_here",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1738
+  },
+  {
+   "text": "थोड़ा सा और आगे खिसको।",
+   "action": "forward",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1730
+  },
+  {
+   "text": "अरे, थोड़ा पीछे हटो, मुझे उठने की जगह चाहिए।",
+   "action": "backward",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1803
+  },
+  {
+   "text": "रुको रुको, वहीं ठहर जाओ!",
+   "action": "stop",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1737
+  },
+  {
+   "text": "कल रसोई में चूहा घुस आया था।",
+   "action": "none",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1750
+  },
+  {
+   "text": "मीटिंग रूम में मत जाना, पापा सो रहे हैं।",
+   "action": "none",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1746
+  },
+  {
+   "text": "तुम्हें हमारा लिविंग रूम कैसा लगता है?",
+   "action": "none",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1747
+  },
+  {
+   "text": "रोहन, बेटा, रसोई से पानी ले आओ।",
+   "action": "none",
+   "place": "none",
+   "lang": "hi",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1745
+  },
+  {
+   "text": "Im Flur ist gerade ein Paket gekommen, schau doch mal draußen im Gang nach.",
+   "action": "go",
+   "place": "corridor",
+   "lang": "de",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1736
+  },
+  {
+   "text": "Fahr bitte kurz zum großen Tisch im Besprechungsraum, da liegt mein Zettel.",
+   "action": "go",
+   "place": "meeting_table",
+   "lang": "de",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1750
+  },
+  {
+   "text": "Halt mal kurz an, ich telefoniere gerade.",
+   "action": "stop",
+   "place": "none",
+   "lang": "de",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1731
+  },
+  {
+   "text": "ソファの横のテーブルにお菓子を置いたから、そっちに行ってみて。",
+   "action": "go",
+   "place": "table_left",
+   "lang": "ja",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1754
+  },
+  {
+   "text": "ねえ、ちょっとこっちに来てくれる？",
+   "action": "come_here",
+   "place": "none",
+   "lang": "ja",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1722
+  },
+  {
+   "text": "昨日は会議室で遅くまで仕事してたんだよね。",
+   "action": "none",
+   "place": "none",
+   "lang": "ja",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1744
+  },
+  {
+   "text": "Dá um pulinho até a mesa de centro, acho que meu celular ficou lá.",
+   "action": "go",
+   "place": "table_right",
+   "lang": "pt",
+   "got": {
+    "action": "come_here",
+    "place": "none"
+   },
+   "ms": 1790
+  },
+  {
+   "text": "Chega um pouquinho mais pra frente, vai.",
+   "action": "forward",
+   "place": "none",
+   "lang": "pt",
+   "got": {
+    "action": "forward",
+    "place": "none"
+   },
+   "ms": 1713
+  },
+  {
+   "text": "Não precisa ir pra cozinha agora, não.",
+   "action": "none",
+   "place": "none",
+   "lang": "pt",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1729
+  },
+  {
+   "text": "회의가 곧 시작하니까 회의실에 먼저 가 있어 줄래?",
+   "action": "go",
+   "place": "meeting_room",
+   "lang": "ko",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1732
+  },
+  {
+   "text": "너무 가까워, 뒤로 조금만 물러나.",
+   "action": "backward",
+   "place": "none",
+   "lang": "ko",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1742
+  },
+  {
+   "text": "잠깐만, 거기 가만히 있어.",
+   "action": "stop",
+   "place": "none",
+   "lang": "ko",
+   "got": {
+    "action": "none",
+    "place": "none"
+   },
+   "ms": 1733
+  }
+ ]
+}

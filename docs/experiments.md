@@ -7,6 +7,7 @@ Nothing here is real-world robot performance, and no real people took part.
 - [N1: Nav2 destination tours](#n1-nav2-destination-tours)
 - [F1: fusion study](#f1-fusion-study-phase-4)
 - [R1: reinforcement learning for local navigation](#r1-reinforcement-learning-for-local-navigation-phase-5)
+- [M1: free-form sentences with a small language model](#m1-free-form-sentences-with-a-small-language-model)
 
 ## N1: Nav2 destination tours
 
@@ -283,3 +284,59 @@ Chosen PPO minus each baseline, same episodes, percentage points with 95% interv
 - The goal distance is capped at 8 m in what the drivers see (the room's diagonal is 10 m).
 - The paired intervals cover which episodes were drawn, not retraining; the spread between seeds is given above.
 - Baselines were tuned on the "half give way" mix only.
+
+## M1: Free-form sentences with a small language model
+
+**Question.** The word lists only know set phrases. Can a free model running in the browser read ordinary speech,
+without sending the robot somewhere it was not asked to go?
+
+**Setup.** Three Qwen 3.5 models (Apache-2.0) through WebLLM 0.2.89 in headless Chrome with WebGPU on an Apple laptop,
+temperature 0, answer forced into `{action, place}`. Typed text only: no speech recognition is involved.
+`node --experimental-websocket experiments/llm/run_eval.mjs <model> <set>`, then
+`node experiments/llm/pipeline.mjs <model> <set>`; sentences in `experiments/llm/cases.json`, replies in
+`experiments/llm/results/`.
+
+**Sentence sets.**
+- *dev* (20): used to tune the instructions given to the model.
+- *test* (63): meant to be held out, but a review found that some examples in the instructions reword its sentences.
+  Treat its scores as optimistic.
+- *blind* (100; 42 should not move the robot): written afterwards by a separate AI agent that read no project file,
+  added unchanged before any model saw it. The instructions did not change after.
+
+### The models alone, blind set
+
+| Model | Download | Median time per sentence | Right | Proposed a movement when none was wanted |
+|---|---|---|---|---|
+| Qwen 3.5 0.8B | 0.45 GB | 1.7 s | 46/100 | 1/42 |
+| Qwen 3.5 2B | 1.1 GB | 2.8 s | 84/100 | 3/42 |
+| Qwen 3.5 4B | 2.4 GB | 6.2 s | 90/100 | 4/42 |
+
+On the test set the same models got 38, 61 and 60 of 63.
+
+### Together with the word lists, blind set
+
+| How sentences are read | Right (2B / 4B) | Moved or asked to move when it should not |
+|---|---|---|
+| Word lists alone (the site without the model) | 52 / 52 | 13/42 |
+| Word lists first, model only if they find nothing | 70 / 70 | 13 / 14 of 42 |
+| **What the page does:** lists for stops and short commands, model for the rest | 80 / 80 | 6 / 7 of 42 |
+
+### What it showed
+
+- **The word lists take any place name as a request.** "We had the most amazing pasta in that kitchen last night"
+  drives to the kitchen. They did this for 13 of the 42 sentences that should not move the robot. This is true of the
+  ROS robot too, which uses the same parser.
+- So the first design (lists first) gave the model no chance to object. The page now lets the lists decide only stops
+  and commands no longer than its example sentences; longer ones are the model's to read. **This rule was chosen after
+  seeing the blind results, so the last row above is not a blind measurement.** The length limit comes from the
+  examples; it was not tuned on the sentences.
+- Even so, 6 of 42 still move the robot without a question (2B). They are short remarks the lists misread, or longer
+  ones where lists and model make the same mistake, such as a request addressed to another person by name.
+- The robot uses **2B**: as the page combines them, 2B and 4B score the same, and 4B is more than twice as slow.
+
+### Limitations
+
+- All sentences and labels were written by AI models and not checked by native speakers or real users.
+- Small sets; single run per model (temperature 0); timings from one laptop that was also doing other work.
+- Not measured: spoken input, other computers or graphics cards, the download on a slow connection.
+

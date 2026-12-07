@@ -1,0 +1,30 @@
+{
+ "model": "Qwen3.5-2B-q4f16_1-MLC",
+ "split": "blind",
+ "summary": {
+  "sentences": 100,
+  "model_alone": {
+   "right": 84,
+   "should_not_move": 42,
+   "would_move_or_ask_to": 3
+  },
+  "word_lists_alone": {
+   "right": 52,
+   "should_not_move": 42,
+   "would_move_or_ask_to": 13
+  },
+  "lists_first_then_model": {
+   "right": 70,
+   "should_not_move": 42,
+   "would_move_or_ask_to": 13
+  },
+  "as_the_page_does_it": {
+   "right": 80,
+   "should_not_move": 42,
+   "would_move_or_ask_to": 6
+  },
+  "moves_without_asking": 6,
+  "without_model_moves_when_it_should_not": 13,
+  "answered_by_word_lists": 13
+ }
+}

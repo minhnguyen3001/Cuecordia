@@ -12,6 +12,14 @@ export const languageNote = (lang) => (lang === 'en' ? ''
   : `To stop, say “${EXAMPLES[lang].stop}” or “stop”. The robot answers in English. These word lists have not been checked by native speakers.`);
 
 /**
+ * No longer than the example commands. The word lists take any place name in a sentence as a wish to go there
+ * ("we ate in the kitchen yesterday"), so with the language model loaded, longer sentences are the model's to read.
+ */
+export const isPlain = (text) => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text)
+  ? text.replace(/[^\p{L}]/gu, '').length <= 8              // Chinese and Japanese do not space words
+  : text.trim().split(/\s+/).length <= 7);
+
+/**
  * Which of the recogniser's guesses to believe. An accent often puts the right words second, so if the best guess
  * is not a command, take the next one that is, with less confidence. Never skip past a "don't", a question or a "later".
  */

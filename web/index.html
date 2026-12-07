@@ -101,6 +101,10 @@
           <div class="examples" id="examples" aria-label="Example phrases"></div>
           <p class="fine" id="lang-note"></p>
           <p class="fine mic-tip" hidden>Speak normally, close to the microphone. In a noisy room come closer or use a headset.</p>
+          <div class="ai" id="ai" hidden>
+            <button type="button" id="ai-load" class="ai-load">Understand any sentence</button>
+            <p class="fine" id="ai-msg" aria-live="polite"></p>
+          </div>
         </form>
 
         <fieldset class="block seg" id="hand">
@@ -217,7 +221,7 @@
   <footer class="footer">
     <p>Cuecordia (cue + concordia, agreement) is a simulation-only student research project on confidence-aware intent recognition for robot navigation.
       Everything on this page runs in your browser; nothing you type is sent anywhere unless you use your browser's
-      own speech recognition.</p>
+      own speech recognition. The optional AI model is downloaded from the internet and then runs on your computer.</p>
     <p><a href="https://github.com/minhnguyen3001/Cuecordia">Source code, tests and full robot simulation on GitHub</a></p>
   </footer>
 </body>

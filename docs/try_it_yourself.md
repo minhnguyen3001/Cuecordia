@@ -121,7 +121,8 @@ kitchen", two places at once or anything unclear make the robot stay or ask agai
 
 ## 7. Talking to the website in other languages
 
-Pick the language and accent above the text box, then press the microphone (Chrome, Edge or Safari) or type.
+Typed words are recognised in any of these languages by themselves. For the microphone, first pick the language and
+accent above the text box, then press it (Chrome, Edge or Safari).
 
 | Language | To the kitchen | Stop |
 |---|---|---|
@@ -138,6 +139,22 @@ Pick the language and accent above the text box, then press the microphone (Chro
 - How well it hears depends on your browser's recogniser and microphone. **This has not been measured.** To check it,
   say the two sentences above at a quiet, normal and loud voice, then again with music or talk in the room, and note
   which ones appear correctly in the text box.
+
+## 8. Saying anything: the optional AI model
+
+The word lists understand set phrases. For everything else, press **Understand any sentence** on the website. It
+downloads a free open model (Qwen 3.5 2B, Apache-2.0 licence, about 1.1 GB, once) and runs it on your own computer.
+It needs a browser with WebGPU (recent Chrome or Edge) and a few gigabytes of free graphics memory; the button is hidden
+where WebGPU is missing. Then type or say a sentence and press Enter.
+
+- Try "I'm parched, could you head where the water is" or "your battery must be low, go and recharge".
+- The model **never moves the robot on its own say-so**: it asks, and you click the place to confirm. It acts on a stop
+  at once.
+- Stops and short commands are still answered instantly by the word lists. Longer sentences go to the model, which takes
+  a few seconds. If it reads a longer sentence the same way the lists do, the robot just goes.
+- For a longer typed sentence, press Enter: the robot does not act on it while you are still typing.
+- A sentence with "don't" never becomes a question about moving.
+- It can misread you. How often is measured in [experiments.md](experiments.md#m1-free-form-sentences-with-a-small-language-model).
 
 ## Troubleshooting
 
