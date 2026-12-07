@@ -136,6 +136,71 @@
     "find",
     "visit"
    ],
+   "polite": {
+    "words": [
+     "please",
+     "kindly",
+     "can you",
+     "could you",
+     "would you",
+     "will you",
+     "i want you to",
+     "i need you to",
+     "i'd like you to",
+     "let's",
+     "lets",
+     "let us",
+     "robot",
+     "hey",
+     "hi",
+     "ok",
+     "okay",
+     "now",
+     "right now",
+     "quickly",
+     "slowly",
+     "just",
+     "then",
+     "and",
+     "again",
+     "thanks",
+     "thank you",
+     "for me",
+     "with me",
+     "to",
+     "towards",
+     "toward",
+     "into",
+     "in",
+     "at",
+     "over",
+     "up",
+     "down",
+     "near",
+     "next to",
+     "by",
+     "of",
+     "the",
+     "a",
+     "an",
+     "my",
+     "our",
+     "your",
+     "side",
+     "one",
+     "me",
+     "take",
+     "bring",
+     "come",
+     "walk",
+     "run",
+     "return",
+     "back",
+     "straight",
+     "on",
+     "yes"
+    ]
+   },
    "qualifiers": {
     "nearest": [
      "nearest",
@@ -262,6 +327,40 @@
     "dẫn tôi",
     "đưa tôi"
    ],
+   "polite": {
+    "words": [
+     "làm ơn",
+     "xin",
+     "hãy",
+     "giúp tôi",
+     "giúp mình",
+     "bạn",
+     "robot",
+     "ơi",
+     "nhé",
+     "nha",
+     "nào",
+     "ngay",
+     "bây giờ",
+     "cái",
+     "căn",
+     "chỗ",
+     "phía",
+     "bên",
+     "vào",
+     "ra",
+     "về",
+     "qua",
+     "sang",
+     "ở",
+     "của",
+     "tôi",
+     "mình",
+     "đi",
+     "lại",
+     "với"
+    ]
+   },
    "qualifiers": {
     "nearest": [
      "gần nhất"
@@ -421,6 +520,34 @@
     "到",
     "带我"
    ],
+   "polite": {
+    "words": [
+     "请",
+     "帮我",
+     "麻烦",
+     "你",
+     "机器人",
+     "现在",
+     "马上",
+     "快",
+     "一下",
+     "吧",
+     "啊",
+     "呀",
+     "到",
+     "往",
+     "向",
+     "走",
+     "的",
+     "那里",
+     "里",
+     "边",
+     "张",
+     "个",
+     "给我",
+     "我"
+    ]
+   },
    "qualifiers": {
     "nearest": [
      "最近"
@@ -591,6 +718,35 @@
     "llévame",
     "lléveme"
    ],
+   "polite": {
+    "words": [
+     "por favor",
+     "puedes",
+     "podrías",
+     "puede",
+     "podría",
+     "quiero que",
+     "robot",
+     "ahora",
+     "ya",
+     "a",
+     "al",
+     "la",
+     "el",
+     "los",
+     "las",
+     "un",
+     "una",
+     "de",
+     "del",
+     "en",
+     "hacia",
+     "hasta",
+     "para",
+     "más",
+     "me"
+    ]
+   },
    "qualifiers": {
     "nearest": [
      "más cercana",
@@ -760,6 +916,35 @@
     "emmène moi",
     "emmenez moi"
    ],
+   "polite": {
+    "words": [
+     "s il te plaît",
+     "s il vous plaît",
+     "peux tu",
+     "pouvez vous",
+     "tu peux",
+     "robot",
+     "maintenant",
+     "à",
+     "au",
+     "aux",
+     "la",
+     "le",
+     "les",
+     "l",
+     "un",
+     "une",
+     "de",
+     "du",
+     "d",
+     "dans",
+     "en",
+     "vers",
+     "jusqu",
+     "plus",
+     "moi"
+    ]
+   },
    "qualifiers": {
     "nearest": [
      "plus proche"
@@ -911,6 +1096,30 @@
     "चलिए",
     "ले चलो"
    ],
+   "polite": {
+    "words": [
+     "कृपया",
+     "सबसे",
+     "ज़रा",
+     "जरा",
+     "रोबोट",
+     "अब",
+     "अभी",
+     "में",
+     "पर",
+     "को",
+     "के",
+     "की",
+     "का",
+     "पास",
+     "तक",
+     "तरफ़",
+     "ओर",
+     "वाली",
+     "वाले",
+     "मुझे"
+    ]
+   },
    "qualifiers": {
     "nearest": [
      "सबसे पास",

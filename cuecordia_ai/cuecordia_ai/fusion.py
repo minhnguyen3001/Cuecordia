@@ -112,6 +112,19 @@ def posterior(liks: Dict[str, Tuple[np.ndarray, float]], weights: dict) -> np.nd
 
 def fuse(speech: SpeechObservation, gesture: GestureObservation, head: HeadPoseObservation,
          locs: Dict[str, Location], human: Pose2D, robot: Pose2D, cfg: dict) -> IntentEstimate:
+    est = _decide(speech, gesture, head, locs, human, robot, cfg)
+    # "we ate in the kitchen yesterday" names a place without asking to go there: confirm before driving
+    if speech.mention and est.decision == EXECUTE and est.action in ('go_to', 'come_back'):
+        place = ACTION_TEXT['come_back'] if est.action == 'come_back' else locs[est.target].label
+        est.decision = CLARIFY
+        est.question = f'Do you want me to {place}?' if est.action == 'come_back' else f'Do you want me to go to the {place}?'
+        est.options = [place, 'no']
+        est.explanation += ' The place was mentioned in more than a plain command, so I check first.'
+    return est
+
+
+def _decide(speech: SpeechObservation, gesture: GestureObservation, head: HeadPoseObservation,
+            locs: Dict[str, Location], human: Pose2D, robot: Pose2D, cfg: dict) -> IntentEstimate:
     dc = cfg['decision']
     keys = list(locs)
 

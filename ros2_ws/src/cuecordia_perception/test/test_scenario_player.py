@@ -8,13 +8,14 @@ from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 
+from cuecordia_ai import speech
 from cuecordia_ai.scenario import load_scenarios, observe
 from cuecordia_ai.world import load_config, load_locations
 from cuecordia_interfaces.msg import GestureObservation, HeadPoseObservation, SpeechObservation
 from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import Header
 
-from cuecordia_perception.conversions import gesture_msg, head_msg, pose_msg, speech_msg
+from cuecordia_perception.conversions import gesture_msg, head_msg, pose_msg, speech_msg, speech_obs
 from cuecordia_perception.scenario_player import ScenarioPlayer
 
 
@@ -87,3 +88,9 @@ def test_player_can_publish_once(ros):
     player.destroy_node()
     listener.destroy_node()
     assert len(got) == 1
+
+
+def test_a_mention_survives_the_trip_through_a_message():
+    for text, mention in (('we ate in the kitchen yesterday', True), ('go to the kitchen', False)):
+        said = speech.parse(text, load_locations(), load_config())
+        assert speech_obs(speech_msg(said, Header())).mention is mention

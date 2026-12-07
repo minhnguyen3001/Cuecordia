@@ -6,3 +6,4 @@ string action          # go_to | stop | come_here | come_back | move_forward | m
 string target          # location key ("kitchen"), category ("table"), or ""
 string qualifier       # nearest | left | right | deictic | ""
 float32 confidence     # [0, 1]
+bool mention           # a place came up in more than a plain command: ask before driving there

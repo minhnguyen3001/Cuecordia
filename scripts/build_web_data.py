@@ -113,7 +113,8 @@ def fixtures(locs, cfg) -> dict:
                'no, stop going there', 'come here', 'come back', 'go home', 'move forward', 'back up', 'go to the kitchn',
                'go to the kitchen table', 'head to the dining table', 'visit the lounge', 'make me a sandwich',
                'go to the meeting tabel', 'find a room', 'go to the hallway', 'freeze', 'go forward',
-               "don't move", 'drive to the coffee table', 'go to the west table', 'East table.', '', 'tabel']
+               "don't move", 'drive to the coffee table', 'go to the west table', 'East table.', '', 'tabel',
+               'we ate in the kitchen yesterday', 'I might go home early', 'my laptop is on the east table']
     out = {'speech': [], 'gesture': [], 'head': [], 'fusion': []}
     negated = ["don't go to the kitchen", 'do not go to the west table', 'never come here', 'dont go back',
                "you can't move forward", "won't you go home", "don't go, stop", 'not the kitchen table',
@@ -140,6 +141,15 @@ def fixtures(locs, cfg) -> dict:
         lang = speech.detect_language(text, locs, picked)
         out['speech'].append({'text': text, 'lang': lang, 'asr': 0.8,
                               'expected': speech.parse(text, locs, cfg, 0.8, lang).to_dict()})
+
+    # plain commands against places merely mentioned
+    spec = importlib.util.spec_from_file_location('mention', ROOT / 'cuecordia_ai/tests/test_mention.py')
+    mention = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mention)
+    mentioned = [(c['text'], 'en') for c in json.loads((ROOT / 'experiments/mention/cases.json').read_text())['new']]
+    for text, lang in mentioned + [(t, l) for l, t in mention.PLAIN + mention.MENTIONS]:
+        out['speech'].append({'text': text, 'lang': lang, 'asr': 1.0,
+                              'expected': speech.parse(text, locs, cfg, 1.0, lang).to_dict()})
 
     samples = [c['text'] for c in out['speech'] if c['text']] + ['Đi tới bếp', 'no, go to the kitchen', 'va à la cuisine',
                                                                 've a la cocina', 'avance', 'purple monkey']

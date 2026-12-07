@@ -104,10 +104,10 @@ Reinforcement learning for moving among people, in a separate small 2D world, di
 driver: with half the people giving way it reached the goal in 83% of runs and collided in 17%, against 86% and 12%
 ([details](docs/experiments.md#r1-reinforcement-learning-for-local-navigation-phase-5)).
 
-The website's word lists take any mention of a place as a request: on 100 sentences written blind, they would have
-moved the robot for 13 of 42 that asked for nothing of the kind. With the optional AI model loaded this fell to 6, and
-sentences read correctly rose from 52 to 80 ([details](docs/experiments.md#m1-free-form-sentences-with-a-small-language-model);
-the way the two are combined was chosen after seeing that set).
+A place that is only mentioned ("we ate in the kitchen yesterday") now gets a question instead of a drive. On 35 new
+sentences, unwanted drives fell from 17 of 20 to 0. The price is more questions: on an older set of chatty requests,
+those driven without one fell from 29 to 6 of 58
+([details](docs/experiments.md#m2-asking-when-a-place-is-only-mentioned); the sentences were written by AI, not people).
 
 Navigation runs are few and the other data is synthetic, so treat these as early numbers.
 

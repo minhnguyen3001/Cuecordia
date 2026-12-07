@@ -71,6 +71,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.95,
+    "mention": false,
     "qualifier": "",
     "target": "kitchen",
     "transcript": "Go to the kitchen"
@@ -175,6 +176,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.828,
+    "mention": false,
     "qualifier": "nearest",
     "target": "table",
     "transcript": "Go to the nearest table"
@@ -267,6 +269,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.828,
+    "mention": false,
     "qualifier": "nearest",
     "target": "table",
     "transcript": "Go to the nearest table"
@@ -376,6 +379,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.93,
+    "mention": false,
     "qualifier": "",
     "target": "table_right",
     "transcript": "Go to the east table"
@@ -472,6 +476,7 @@
     "action": "unknown",
     "available": false,
     "confidence": 0.0,
+    "mention": false,
     "qualifier": "",
     "target": "",
     "transcript": ""
@@ -561,6 +566,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.72,
+    "mention": false,
     "qualifier": "deictic",
     "target": "",
     "transcript": "Go over there"
@@ -618,6 +624,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.4,
+    "mention": false,
     "qualifier": "",
     "target": "kitchen",
     "transcript": "Go to the kitchen"
@@ -736,6 +743,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.92,
+    "mention": false,
     "qualifier": "",
     "target": "table_left",
     "transcript": "Go to the west table"
@@ -845,6 +853,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.72,
+    "mention": false,
     "qualifier": "deictic",
     "target": "table",
     "transcript": "Go to that table"
@@ -902,6 +911,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.9,
+    "mention": false,
     "qualifier": "",
     "target": "kitchen",
     "transcript": "Go to the kitchen"
@@ -962,6 +972,7 @@
     "action": "unknown",
     "available": false,
     "confidence": 0.0,
+    "mention": false,
     "qualifier": "",
     "target": "",
     "transcript": ""
@@ -1012,6 +1023,7 @@
     "action": "unknown",
     "available": true,
     "confidence": 0.19,
+    "mention": false,
     "qualifier": "",
     "target": "",
     "transcript": "Make me a sandwich"

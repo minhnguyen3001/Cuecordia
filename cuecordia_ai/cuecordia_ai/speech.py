@@ -53,6 +53,18 @@ def _fuzzy_alias(text: str, aliases: Dict[str, str], ratio: float) -> Optional[s
     return best
 
 
+def _says_more(text: str, known: List[str], lang: str) -> bool:
+    """Anything left once the place, the "go" words and the politeness are taken out of the normalised text."""
+    rest = text if lang == 'zh' else f' {text} '
+    for phrase in sorted({normalize(p, lang) for p in known}, key=lambda p: (-len(p), p)):
+        if lang == 'zh':
+            rest = rest.replace(phrase, '')
+        else:
+            while f' {phrase} ' in rest:
+                rest = rest.replace(f' {phrase} ', ' ')
+    return bool(rest.strip())
+
+
 _VIETNAMESE = re.compile('[\u0103\u0111\u01a1\u01b0\u1ea0-\u1ef9]')      # letters Spanish, French and English never use
 
 
@@ -111,6 +123,15 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
     def done(action: str, quality: float, target: str = '', qualifier: str = '') -> SpeechObservation:
         obs.action, obs.target, obs.qualifier = action, target, qualifier
         obs.confidence = round(max(0.0, min(1.0, asr_confidence * quality)), 4)
+        if action in ('go_to', 'come_back'):
+            # "go to the cofee table": in a command, a near-miss of a place word is that word, not extra talk
+            names = {*aliases, *(w for a in aliases for w in a.split())}
+            misspelt = [w for w in s.split() if lang == 'en' and has(words['go_verbs'])
+                        and any(difflib.SequenceMatcher(None, w, n).ratio() >= sc['fuzzy_ratio'] for n in names)]
+            known = [*words['go_verbs'], *words['come_back'], *words['come_back_alone'], *words['polite']['words'],
+                     *(p for group in ('qualifiers', 'categories') for ps in words[group].values() for p in ps),
+                     *aliases, *misspelt]
+            obs.mention = _says_more(s, known, lang)
         return obs
 
     # Safety first: any stop word wins, even inside a longer sentence ("no, stop!"). "stop" counts in every language.

@@ -32,7 +32,7 @@ test(`speech parser: ${fx.speech.length} cases`, () => {
     const got = parseSpeech(c.text, locs, cfg, c.asr, c.lang);
     const exp = c.expected;
     const msg = `${c.lang || 'en'} ${JSON.stringify(c.text)}`;
-    for (const k of ['available', 'transcript', 'action', 'target', 'qualifier']) assert.equal(got[k], exp[k], `${msg} ${k}`);
+    for (const k of ['available', 'transcript', 'action', 'target', 'qualifier', 'mention']) assert.equal(got[k], exp[k], `${msg} ${k}`);
     close(got.confidence, exp.confidence, 1e-9, `${msg} confidence`);
   }
 });

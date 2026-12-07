@@ -8,6 +8,7 @@ Nothing here is real-world robot performance, and no real people took part.
 - [F1: fusion study](#f1-fusion-study-phase-4)
 - [R1: reinforcement learning for local navigation](#r1-reinforcement-learning-for-local-navigation-phase-5)
 - [M1: free-form sentences with a small language model](#m1-free-form-sentences-with-a-small-language-model)
+- [M2: asking when a place is only mentioned](#m2-asking-when-a-place-is-only-mentioned)
 
 ## N1: Nav2 destination tours
 
@@ -287,6 +288,8 @@ Chosen PPO minus each baseline, same episodes, percentage points with 95% interv
 
 ## M1: Free-form sentences with a small language model
 
+The word-list figures here were measured before the rule in [M2](#m2-asking-when-a-place-is-only-mentioned).
+
 **Question.** The word lists only know set phrases. Can a free model running in the browser read ordinary speech,
 without sending the robot somewhere it was not asked to go?
 
@@ -339,4 +342,31 @@ On the test set the same models got 38, 61 and 60 of 63.
 - All sentences and labels were written by AI models and not checked by native speakers or real users.
 - Small sets; single run per model (temperature 0); timings from one laptop that was also doing other work.
 - Not measured: spoken input, other computers or graphics cards, the download on a slow connection.
+
+## M2: Asking when a place is only mentioned
+
+**Question.** M1 found that the word lists drive to any place that is named. How often does that still happen if the
+robot asks whenever a sentence holds more than the place, "go" words and politeness words?
+
+**Setup.** `.venv/bin/python experiments/mention/study.py`: parser and fusion only, typed text, no gesture or gaze, no
+AI model. Results in `experiments/mention/results.json`.
+
+- *new* (35; 20 should not move the robot): written for this rule, before it existed, by the same AI that then wrote it.
+  Not blind to the idea.
+- *blind* (100; 42 should not move the robot): the M1 set, already seen.
+
+| | new: before → after | blind: before → after |
+|---|---|---|
+| Drove when it should not | 17 → 0 of 20 | 13 → 1 of 42 |
+| Asked about a sentence that was no request | 2 → 19 of 20 | 0 → 12 of 42 |
+| Request driven without a question | 13 → 11 of 15 | 29 → 6 of 58 |
+| Request answered with a question | 1 → 3 of 15 | 4 → 27 of 58 |
+
+**What it showed.** Unwanted drives almost disappear, and chatty requests now cost one confirmation: "I think I left the
+stove light on, can you pop into the kitchen and have a look?" is asked, not driven. Short commands like the examples on
+the website still drive at once. A remark heard while the robot is driving stops it to ask (D21). The word lists were not
+adjusted after these figures.
+
+**Limitations.** All sentences were written by AI models. The politeness lists outside English were not checked by native
+speakers. "Come here", "move forward" and "move back" are not covered: they name no place.
 

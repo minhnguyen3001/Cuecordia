@@ -136,6 +136,8 @@ accent above the text box, then press it (Chrome, Edge or Safari).
 - The robot **answers in English**, and you answer its questions by clicking, or by saying "yes" or "no" in English.
   "Yes" counts only when the robot offered a single choice. Typing it and pressing Enter works too, except for the
   AI model's questions, which disappear as soon as you type.
+- If your sentence holds more than a place and a plain request ("we ate in the kitchen yesterday"), the robot asks
+  before driving. The words it treats as politeness are the `polite` lists in the file below.
 - The word lists are in `cuecordia_ai/cuecordia_ai/languages.json`. Add a phrase there, then run
   `.venv/bin/python scripts/build_web_data.py` and both test commands.
 - How well it hears depends on your browser's recogniser and microphone. **This has not been measured.** To check it,
@@ -153,7 +155,7 @@ where WebGPU is missing. Then type or say a sentence and press Enter.
 - The model **never moves the robot on its own say-so**: it asks, and you click the place to confirm. It acts on a stop
   at once.
 - Stops and short commands are still answered instantly by the word lists. Longer sentences go to the model, which takes
-  a few seconds. If it reads a longer sentence the same way the lists do, the robot just goes.
+  a few seconds. If the lists read it as a plain command and the model agrees, the robot just goes.
 - For a longer typed sentence, press Enter: the robot does not act on it while you are still typing.
 - A sentence with "don't" never becomes a question about moving.
 - It can misread you. How often is measured in [experiments.md](experiments.md#m1-free-form-sentences-with-a-small-language-model).

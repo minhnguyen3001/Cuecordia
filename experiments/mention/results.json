@@ -1,0 +1,38 @@
+{
+ "new": {
+  "before": {
+   "unwanted_drives": 17,
+   "unwanted_questions": 2,
+   "should_not_move": 20,
+   "commands_driven": 13,
+   "commands_asked": 1,
+   "commands": 15
+  },
+  "after": {
+   "unwanted_drives": 0,
+   "unwanted_questions": 19,
+   "should_not_move": 20,
+   "commands_driven": 11,
+   "commands_asked": 3,
+   "commands": 15
+  }
+ },
+ "blind (seen before)": {
+  "before": {
+   "unwanted_drives": 13,
+   "unwanted_questions": 0,
+   "should_not_move": 42,
+   "commands_driven": 29,
+   "commands_asked": 4,
+   "commands": 58
+  },
+  "after": {
+   "unwanted_drives": 1,
+   "unwanted_questions": 12,
+   "should_not_move": 42,
+   "commands_driven": 6,
+   "commands_asked": 27,
+   "commands": 58
+  }
+ }
+}

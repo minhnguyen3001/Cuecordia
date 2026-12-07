@@ -144,6 +144,7 @@ classDiagram
         str target
         str qualifier
         float confidence
+        bool mention
     }
     class GestureObservation {
         bool available
@@ -219,7 +220,7 @@ How the website stays identical to the Python code:
 flowchart LR
     py["cuecordia_ai<br/>(Python)"] --> b["scripts/build_web_data.py"]
     b --> d["web/data/*.json<br/>world, config, scenarios, results"]
-    b --> fx["web/tests/fixtures.json<br/>2,629 input → expected output cases"]
+    b --> fx["web/tests/fixtures.json<br/>2,810 input → expected output cases"]
     js["web/js/cuecordia.js<br/>(JavaScript port)"] --> t{"node --test<br/>parity tests"}
     fx --> t
     t -->|pass| pages["GitHub Pages<br/>deploy"]
@@ -301,7 +302,7 @@ head yaw is relative to facing the robot.
 
 | Message | Fields |
 |---|---|
-| `SpeechObservation` | available, transcript, action, target, qualifier, confidence |
+| `SpeechObservation` | available, transcript, action, target, qualifier, confidence, mention |
 | `GestureObservation` | available, gesture, pointing_angle (NaN if not pointing), confidence |
 | `HeadPoseObservation` | available, yaw, pitch, confidence |
 | `IntentEstimate` | action, target, confidence, decision, candidates[], probs[], conflicts[], explanation, question, options[], has_goal, goal |
@@ -369,7 +370,7 @@ See [installation.md](installation.md).
 | D10 | SLAM map frame = robot start pose; tour converts goals, `compare_maps --offset` converts the map | slam_toolbox ignores `map_start_pose` when mapping from scratch (observed). |
 | D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cuecordia.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |
 | D12 | `cuecordia_ai` is ROS-free and all thresholds live in one JSON file shared with the website | Testable on the host in < 1 s; the website and ROS nodes cannot drift from the reference. |
-| D13 | Website runs fusion client-side from a JS port, checked against 2,629 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
+| D13 | Website runs fusion client-side from a JS port, checked against 2,810 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
 | D14 | Website driving uses a 0.1 m grid A* with 0.32 m inflation, not Nav2 | Nav2 cannot run in a browser; the page says so. Nav2 numbers come only from the Gazebo runs. |
 | D15 | Head pose is closed-form from five face landmarks, not solvePnP | No camera calibration needed and exact on the synthetic face model; ignores roll and lens distortion. |
 | D16 | ROS nodes import `cuecordia_ai` via `PYTHONPATH=/cuecordia/cuecordia_ai` in the image instead of a colcon package | Keeps one copy of the code, usable both on the host (venv) and in the container. |
@@ -384,4 +385,5 @@ See [installation.md](installation.md).
 | D25 | On the website, someone who has not moved for 3 s is driven around; if there is no way round, the robot backs off (a walker may be waiting for the robot) or says someone is in the only way | Mutual yielding froze both for good: the walker waited for the robot, the robot for the walker. The user is an obstacle too. This is the website's planner; Nav2 in the simulator is unchanged. |
 | D26 | Six languages (English, Vietnamese, Mandarin, Spanish, French, Hindi), as word lists in `languages.json` read by Python and the website; typed words are matched to a language automatically, the person picks it for the microphone | The browser recogniser needs the language set in advance. Lists are small, readable and testable. They were written without native-speaker review. "stop" is understood in every language. |
 | D27 | Hearing stays with the browser's recogniser; the website only picks the accent and, when the best guess is not a command, takes the next guess that is (with less confidence, never skipping past a "don't") | No download and quick replies. How well quiet, loud, noisy or accented speech is heard is the recogniser's; it has not been measured here. Whisper in the browser is the fallback if it proves too weak. |
-| D28 | On the website, an optional small language model (Qwen 3.5 2B via WebLLM, in the browser) reads what the word lists cannot. The lists decide stops and short commands; longer or unread sentences go to the model. It may stop the robot but never move it alone: it asks, unless the lists read the same thing. After "don't" it may only stop; late replies are dropped | The owner wants free-form speech at no cost: no server, no key, nothing typed leaves the computer. A model can be wrong, so a person confirms every movement. As the page uses them, 2B and 4B scored the same and 4B was more than twice as slow ([M1](experiments.md#m1-free-form-sentences-with-a-small-language-model)). Not used in ROS. |
+| D28 | On the website, an optional small language model (Qwen 3.5 2B via WebLLM, in the browser) reads what the word lists cannot. The lists decide stops and short commands; longer or unread sentences go to the model. It may stop the robot but never move it alone: it asks, unless the lists read the same thing as a plain command (D29). After "don't" it may only stop; late replies are dropped | The owner wants free-form speech at no cost: no server, no key, nothing typed leaves the computer. A model can be wrong, so a person confirms every movement. As the page uses them, 2B and 4B scored the same and 4B was more than twice as slow ([M1](experiments.md#m1-free-form-sentences-with-a-small-language-model)). Not used in ROS. |
+| D29 | A sentence that holds more than a place, "go" words and politeness words is marked `mention`; fusion then asks wherever it would have driven to a place | The owner chose asking over driving: a place merely mentioned moved the robot. A list of allowed words errs towards asking. Cost and measurements: [M2](experiments.md#m2-asking-when-a-place-is-only-mentioned). |

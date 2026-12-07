@@ -30,7 +30,7 @@ const pct = (x) => pyFixed(x * 100, 0) + '%';
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ---------- observations ----------
-export const noSpeech = () => ({ available: false, transcript: '', action: 'unknown', target: '', qualifier: '', confidence: 0 });
+export const noSpeech = () => ({ available: false, transcript: '', action: 'unknown', target: '', qualifier: '', confidence: 0, mention: false });
 export const noGesture = () => ({ available: false, gesture: 'none', pointing_angle: null, confidence: 0 });
 export const noHead = () => ({ available: false, yaw: 0, pitch: 0, confidence: 0 });
 
@@ -101,6 +101,17 @@ export function seqRatio(a, b) {
   return (2 * matches) / (la + lb);
 }
 
+/** Anything left once the place, the "go" words and the politeness are taken out of the normalised text. */
+function saysMore(text, known, lang) {
+  let rest = lang === 'zh' ? text : ` ${text} `;
+  const phrases = [...new Set(known.map((p) => normalize(p, lang)))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
+  for (const phrase of phrases) {
+    if (lang === 'zh') rest = rest.split(phrase).join('');
+    else while (rest.includes(` ${phrase} `)) rest = rest.replace(` ${phrase} `, ' ');
+  }
+  return rest.trim() !== '';
+}
+
 function aliasMap(locs) {
   const m = new Map();
   for (const l of locs.values()) for (const a of l.aliases) m.set(a, l.key);
@@ -124,12 +135,21 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
   const s = normalize(text, lang);
   const words = cfg.languages[lang];
   const sc = cfg.speech, q = sc.quality;
-  const obs = { available: s.length > 0, transcript: text, action: 'unknown', target: '', qualifier: '', confidence: 0 };
+  const obs = { available: s.length > 0, transcript: text, action: 'unknown', target: '', qualifier: '', confidence: 0, mention: false };
   if (!s) return obs;
   const hears = (phrases) => has(s, phrases, lang);
   const isAll = (phrases) => phrases.some((p) => normalize(p, lang) === s);   // only as the whole sentence
   const done = (action, quality, target = '', qualifier = '') => {
     Object.assign(obs, { action, target, qualifier, confidence: round(Math.max(0, Math.min(1, asrConfidence * quality)), 4) });
+    if (action === 'go_to' || action === 'come_back') {
+      // "go to the cofee table": in a command, a near-miss of a place word is that word, not extra talk
+      const names = [...aliases.keys()].flatMap((a) => [a, ...a.split(' ')]);
+      const misspelt = lang === 'en' && hears(words.go_verbs)
+        ? s.split(' ').filter((w) => names.some((n) => seqRatio(w, n) >= sc.fuzzy_ratio)) : [];
+      const known = [...words.go_verbs, ...words.come_back, ...words.come_back_alone, ...words.polite.words,
+        ...Object.values(words.qualifiers).flat(), ...Object.values(words.categories).flat(), ...aliases.keys(), ...misspelt];
+      obs.mention = saysMore(s, known, lang);
+    }
     return obs;
   };
   // Safety first: any stop word wins. "stop" counts in every language.
@@ -323,6 +343,19 @@ function estimate(action, extra = {}) {
 }
 
 export function fuse(speech, gesture, head, locs, human, robot, cfg) {
+  const est = decide(speech, gesture, head, locs, human, robot, cfg);
+  // "we ate in the kitchen yesterday" names a place without asking to go there: confirm before driving
+  if (speech.mention && est.decision === EXECUTE && (est.action === 'go_to' || est.action === 'come_back')) {
+    const home = est.action === 'come_back';
+    const place = home ? ACTION_TEXT.come_back : locs.get(est.target).label;
+    Object.assign(est, { decision: CLARIFY, options: [place, 'no'],
+      question: home ? `Do you want me to ${place}?` : `Do you want me to go to the ${place}?`,
+      explanation: `${est.explanation} The place was mentioned in more than a plain command, so I check first.` });
+  }
+  return est;
+}
+
+function decide(speech, gesture, head, locs, human, robot, cfg) {
   const dc = cfg.decision, keys = [...locs.keys()];
 
   const stops = [['speech', speech.action, speech.confidence], ['gesture', gesture.gesture, gesture.confidence]]

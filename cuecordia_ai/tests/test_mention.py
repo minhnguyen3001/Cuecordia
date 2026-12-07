@@ -1,0 +1,53 @@
+"""A place merely mentioned gets a question; a plain command still drives."""
+import pytest
+
+from cuecordia_ai import speech
+from cuecordia_ai.fusion import fuse
+from cuecordia_ai.types import CLARIFY, EXECUTE, GestureObservation, HeadPoseObservation, Pose2D
+from cuecordia_ai.world import load_config, load_locations
+
+LOCS, CFG = load_locations(), load_config()
+
+PLAIN = [
+    ('en', 'go to the kitchen'), ('en', 'Please head to the meeting room.'), ('en', 'the east table'),
+    ('en', 'robot, could you move over to the west table now'), ('en', 'go home'), ('en', 'go to the kitchn'), ('en', 'go to the cofee table'),
+    ('en', 'go to the table on the left'), ('en', 'yes, the kitchen'), ('vi', 'Bạn ơi, đi tới bếp giúp mình với'),
+    ('vi', 'Đi đến nhà bếp'), ('vi', 'Đi đến cái bàn gần nhất'), ('zh', '去厨房'), ('zh', '请去最近的桌子'),
+    ('es', 'Ve a la cocina'), ('es', 'Ve a la mesa más cercana'), ('fr', 'Va à la cuisine'),
+    ('fr', 'Va à la table la plus proche'), ('hi', 'रसोई में जाओ'), ('hi', 'सबसे पास वाली मेज़ पर जाओ'),
+]
+MENTIONS = [
+    ('en', 'we ate in the kitchen yesterday'), ('en', 'kitchen smells great'), ('en', 'I might go home early'),
+    ('en', 'Sam, can you go to the kitchen'), ('en', 'my laptop is on the east table'),
+    ('vi', 'Hôm qua tôi ăn ở nhà bếp'), ('zh', '我昨天在厨房吃饭'), ('es', 'Ayer comimos en la cocina'),
+    ('fr', 'Hier nous avons mangé dans la cuisine'), ('hi', 'कल हमने रसोई में खाना खाया'),
+]
+
+
+def decide(text, lang='en'):
+    said = speech.parse(text, LOCS, CFG, 1.0, lang)
+    return said, fuse(said, GestureObservation(), HeadPoseObservation(), LOCS, Pose2D(-3.4, -1.5), Pose2D(-4.5, -2.5), CFG)
+
+
+@pytest.mark.parametrize('lang,text', PLAIN)
+def test_a_plain_command_is_not_a_mention(lang, text):
+    assert not speech.parse(text, LOCS, CFG, 1.0, lang).mention
+
+
+@pytest.mark.parametrize('lang,text', MENTIONS)
+def test_a_mentioned_place_never_drives_by_itself(lang, text):
+    said, est = decide(text, lang)
+    assert said.mention and est.decision != EXECUTE
+
+
+def test_the_robot_asks_about_the_place_it_heard():
+    _, est = decide('we ate in the kitchen yesterday')
+    assert (est.decision, est.target, est.question, est.options) == (
+        CLARIFY, 'kitchen', 'Do you want me to go to the kitchen?', ['kitchen', 'no'])
+    _, home = decide('I might go home early')
+    assert (home.decision, home.options) == (CLARIFY, ['go back home', 'no'])
+
+
+def test_stop_is_never_held_back():
+    _, est = decide('whatever you do in the kitchen, stop')
+    assert (est.decision, est.action) == (EXECUTE, 'stop')

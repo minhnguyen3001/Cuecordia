@@ -24,6 +24,7 @@ class SpeechObservation:
     target: str = ''          # location key, or category name ('table', 'room'), or ''
     qualifier: str = ''       # nearest | left | right | deictic | ''
     confidence: float = 0.0
+    mention: bool = False     # a place came up in more than a plain command: ask before driving there
 
     def to_dict(self) -> dict:
         return _clean(asdict(self))

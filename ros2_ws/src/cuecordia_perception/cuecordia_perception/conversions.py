@@ -8,7 +8,8 @@ from geometry_msgs.msg import Point, PoseStamped
 
 def speech_msg(obs, header):
     return SpeechObservation(header=header, available=obs.available, transcript=obs.transcript, action=obs.action,
-                             target=obs.target, qualifier=obs.qualifier, confidence=float(obs.confidence))
+                             target=obs.target, qualifier=obs.qualifier, confidence=float(obs.confidence),
+                             mention=obs.mention)
 
 
 def gesture_msg(obs, header):
@@ -31,7 +32,7 @@ def pose_msg(pose, header):
 
 # Messages carry float32; rounding to cuecordia_ai's own precision keeps threshold comparisons identical.
 def speech_obs(m):
-    return types.SpeechObservation(m.available, m.transcript, m.action, m.target, m.qualifier, round(m.confidence, 4))
+    return types.SpeechObservation(m.available, m.transcript, m.action, m.target, m.qualifier, round(m.confidence, 4), m.mention)
 
 
 def gesture_obs(m):
