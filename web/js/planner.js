@@ -61,6 +61,22 @@ export function nearestFree(g, x, y, discs = []) {
   return null;
 }
 
+/** Closest cell that can be driven to from (x, y) and passes `ok`, or null. */
+export function nearestReachable(g, x, y, discs, ok) {
+  const blocked = blockedFn(g, discs), start = nearestFree(g, x, y, discs);
+  if (!start) return null;
+  const q = [toCell(g, start[0], start[1])], seen = new Set([q[0].join()]);
+  for (let head = 0; head < q.length; head++) {
+    const [i, j] = q[head];
+    if (ok(...cellCenter(g, i, j))) return cellCenter(g, i, j);
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const n = [i + di, j + dj];
+      if (!blocked(...n) && !seen.has(n.join())) { seen.add(n.join()); q.push(n); }
+    }
+  }
+  return null;
+}
+
 /** A* from start to goal (world coords). Returns a smoothed list of [x, y] or null if unreachable. */
 export function plan(g, start, goal, discs = []) {
   const blocked = blockedFn(g, discs);

@@ -1,16 +1,15 @@
 // Cuecordia web demo: floor plan, controls, live intent preview, and a simple driving robot.
 import {
   ACTION_TEXT, CLARIFY, EXECUTE, REJECT, classifyGesture, estimateHead, facing, fuse, headFromYaw,
-  indexLocations, noGesture, noHead, noSpeech, parseSpeech, pyFixed, relativeBearing, wrap,
+  indexLocations, noGesture, noHead, noSpeech, parseSpeech, pyFixed, relativeBearing,
 } from './cuecordia.js';
 import { buildGrid, nearestFree, pathLength, plan } from './planner.js';
+import { pedestrianDiscs, stepPedestrians, stepRobot } from './drive.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const SVGNS = 'http://www.w3.org/2000/svg';
 const DEG = Math.PI / 180;
 const PAD = 0.3;                       // metres of paper around the house
-const SPEED = 0.9, TURN = 2.6;         // robot m/s and rad/s (Nav2 in the full sim runs at up to 0.5 m/s)
-const PED_RADIUS = 0.3;
 
 let world, cfg, locs, grid, scenarios, results;
 let X, Y, toWorld;                     // world <-> SVG coordinate helpers
@@ -324,16 +323,12 @@ function answer(option) {
   }
 }
 
-function pedestrianDiscs(extra = 0) {
-  return state.peds.map((p) => ({ x: p.x, y: p.y, r: PED_RADIUS + world.robot_radius + extra }));
-}
-
 function navigate(goal, goalYaw, name, action) {
   hideBubble();
   const start = [state.robot.x, state.robot.y];
-  const path = plan(grid, start, goal, pedestrianDiscs()) || plan(grid, start, goal);
+  const path = plan(grid, start, goal, pedestrianDiscs(state.peds, world)) || plan(grid, start, goal);
   if (!path) { say(`I can't find a way to ${name}.`, [], 3500); setStatus(`No route to ${name}.`); return; }
-  state.nav = { path, idx: 1, goalYaw, name, action, t0: performance.now(), travelled: 0, lastCheck: 0, waiting: false, replans: 0 };
+  state.nav = { path, goal: nearestFree(grid, goal[0], goal[1]), idx: 1, goalYaw, name, action, t0: performance.now(), travelled: 0, lastCheck: 0, waiting: false, replans: 0 };
   setStatus(`Heading to ${name}, about ${pathLength(path).toFixed(1)} m away.`);
 }
 
@@ -347,77 +342,15 @@ let lastT = performance.now();
 function loop(t) {
   const dt = Math.min(0.05, (t - lastT) / 1000);
   lastT = t;
-  stepPedestrians(dt);
-  if (state.nav) { stepRobot(dt, t); update(); }
+  stepPedestrians(state.peds, state.robot, state.person, world, dt);
+  if (state.nav) {
+    const step = stepRobot(state.nav, { robot: state.robot, peds: state.peds, person: state.person, grid, world }, dt, t);
+    if (step.status) setStatus(step.status);
+    if (step.arrived) arrive();
+    update();
+  }
   renderDynamic();
   requestAnimationFrame(loop);
-}
-
-function stepPedestrians(dt) {
-  const r = state.robot;
-  for (const p of state.peds) {
-    const pos = p.axis === 'x' ? p.x : p.y;
-    if (pos >= p.high) p.dir = -1; else if (pos <= p.low) p.dir = 1;
-    const dx = r.x - p.x, dy = r.y - p.y;
-    const ahead = (p.axis === 'x' ? dx : dy) * p.dir > 0;
-    if (ahead && Math.hypot(dx, dy) < world.yield_distance) continue;          // give way to the robot
-    if (Math.hypot(state.person.x - p.x, state.person.y - p.y) < 0.6 && ((p.axis === 'x' ? state.person.x - p.x : state.person.y - p.y) * p.dir > 0)) continue;
-    if (p.axis === 'x') p.x += p.dir * p.speed * dt; else p.y += p.dir * p.speed * dt;
-  }
-}
-
-function stepRobot(dt, t) {
-  const nav = state.nav, r = state.robot;
-  if (t - nav.lastCheck > 250) {
-    nav.lastCheck = t;
-    const blocked = state.peds.some((p) => nearPath(nav, p, 1.6));
-    if (blocked) {
-      const fresh = plan(grid, [r.x, r.y], nav.path[nav.path.length - 1], pedestrianDiscs(0.05));
-      if (fresh) { nav.path = fresh; nav.idx = 1; nav.replans++; nav.waiting = false; } else nav.waiting = true;
-      setStatus(nav.waiting ? `Waiting for someone to pass on the way to ${nav.name}.` : `Going around someone on the way to ${nav.name}.`);
-    } else if (nav.waiting) {
-      nav.waiting = false;
-      setStatus(`Heading to ${nav.name}.`);
-    }
-  }
-  const tooClose = state.peds.some((p) => {
-    const dx = p.x - r.x, dy = p.y - r.y;
-    return Math.hypot(dx, dy) < 0.62 && Math.cos(Math.atan2(dy, dx) - r.heading) > 0.3;
-  });
-  if (nav.waiting || tooClose) return;
-
-  if (nav.idx >= nav.path.length) {
-    if (nav.goalYaw === null) return arrive();
-    const err = wrap(nav.goalYaw - r.heading);
-    if (Math.abs(err) < 0.05) return arrive();
-    r.heading = wrap(r.heading + Math.sign(err) * Math.min(Math.abs(err), TURN * dt));
-    return;
-  }
-  const [tx, ty] = nav.path[nav.idx];
-  const d = Math.hypot(tx - r.x, ty - r.y);
-  if (d < 0.08) { nav.idx++; return; }
-  const err = wrap(Math.atan2(ty - r.y, tx - r.x) - r.heading);
-  r.heading = wrap(r.heading + Math.sign(err) * Math.min(Math.abs(err), TURN * dt));
-  const v = SPEED * Math.max(0, Math.cos(err)) ** 2;
-  const step = Math.min(v * dt, d);
-  r.x += step * Math.cos(r.heading);
-  r.y += step * Math.sin(r.heading);
-  nav.travelled += step;
-}
-
-function nearPath(nav, p, lookahead) {
-  let pts = [[state.robot.x, state.robot.y], ...nav.path.slice(nav.idx)], left = lookahead;
-  for (let k = 1; k < pts.length && left > 0; k++) {
-    const [a, b] = [pts[k - 1], pts[k]];
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const n = Math.max(1, Math.ceil(Math.min(L, left) / 0.1));
-    for (let s = 0; s <= n; s++) {
-      const f = (Math.min(L, left) / Math.max(L, 1e-9)) * (s / n);
-      if (Math.hypot(a[0] + (b[0] - a[0]) * f - p.x, a[1] + (b[1] - a[1]) * f - p.y) < PED_RADIUS + world.robot_radius + 0.05) return true;
-    }
-    left -= L;
-  }
-  return false;
 }
 
 function arrive() {
