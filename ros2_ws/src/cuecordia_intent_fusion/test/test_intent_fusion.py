@@ -5,8 +5,9 @@ import pytest
 import rclpy
 from rclpy.executors import SingleThreadedExecutor
 from rclpy.node import Node
+from rclpy.duration import Duration
 from rclpy.parameter import Parameter
-from tf2_ros import StaticTransformBroadcaster
+from tf2_ros import StaticTransformBroadcaster, TransformBroadcaster
 
 from cuecordia_ai.fusion import fuse
 from cuecordia_ai.scenario import load_scenarios, observe
@@ -24,24 +25,33 @@ def ros():
     rclpy.shutdown()
 
 
-def _transform(node, pose):
+def _transform(node, pose, age=None):
+    """A fixed transform, or with `age` a live one whose stamp always lags that many seconds."""
     t = TransformStamped()
     t.header.frame_id, t.child_frame_id = 'map', 'base_footprint'
     t.transform.translation.x, t.transform.translation.y = pose.x, pose.y
     t.transform.rotation.z, t.transform.rotation.w = math.sin(pose.heading / 2), math.cos(pose.heading / 2)
-    broadcaster = StaticTransformBroadcaster(node)
-    broadcaster.sendTransform(t)
+    if age is None:
+        broadcaster = StaticTransformBroadcaster(node)
+        broadcaster.sendTransform(t)
+        return broadcaster
+    broadcaster = TransformBroadcaster(node)
+
+    def send():
+        t.header.stamp = (node.get_clock().now() - Duration(seconds=age)).to_msg()
+        broadcaster.sendTransform(t)
+    node.create_timer(0.02, send)
     return broadcaster
 
 
-def _intent(scenario_id, with_transform=True, spins=300):
+def _intent(scenario_id, with_transform=True, spins=300, age=None):
     sc = next(s for s in load_scenarios() if s['id'] == scenario_id)
     sp, ge, hp, human, robot = observe(sc, load_locations(), load_config())
     fusion_node, player = IntentFusion(), ScenarioPlayer(parameter_overrides=[
         Parameter('scenario', value=scenario_id), Parameter('rate_hz', value=10.0)])
     listener, got = Node('intent_listener'), []
     listener.create_subscription(IntentEstimate, '/cuecordia/intent', got.append, 10)
-    keep = _transform(listener, robot) if with_transform else None
+    keep = _transform(listener, robot, age) if with_transform else None
     ex = SingleThreadedExecutor()
     for n in (fusion_node, player, listener):
         ex.add_node(n)
@@ -70,4 +80,14 @@ def test_same_decision_as_the_library(ros, sc):
 
 def test_nothing_is_published_without_knowing_where_the_robot_is(ros):
     msg, _ = _intent('clear_command', with_transform=False, spins=60)
+    assert msg is None
+
+
+def test_a_live_robot_pose_is_used(ros):
+    msg, expected = _intent('clear_command', age=0.1)
+    assert msg is not None and msg.target == expected.target
+
+
+def test_nothing_is_published_when_the_robot_pose_is_old(ros):
+    msg, _ = _intent('clear_command', spins=150, age=5.0)
     assert msg is None

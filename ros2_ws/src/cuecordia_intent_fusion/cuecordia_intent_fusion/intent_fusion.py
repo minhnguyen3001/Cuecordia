@@ -1,8 +1,8 @@
 """Fuse each set of observations into an intent estimate on /cuecordia/intent.
 
 Inputs: /cuecordia/speech, /cuecordia/gesture, /cuecordia/head_pose, /cuecordia/human_pose with equal stamps
-(missing sensors send available=false), and the robot's pose from TF (map -> base_footprint). All decision
-logic is cuecordia_ai.fusion.fuse.
+(missing sensors send available=false), and the robot's pose from TF (map -> base_footprint). An instruction is
+dropped while that pose is unknown or older than max_pose_age_s. All decision logic is cuecordia_ai.fusion.fuse.
 
   ros2 run cuecordia_intent_fusion intent_fusion
 """
@@ -25,6 +25,7 @@ class IntentFusion(Node):
     def __init__(self, **node_kwargs):
         super().__init__('intent_fusion', **node_kwargs)
         self.robot_frame = self.declare_parameter('robot_frame', 'base_footprint').value
+        self.max_pose_age = self.declare_parameter('max_pose_age_s', 1.0).value
         self.locs, self.cfg = load_locations(), load_config()
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
@@ -38,7 +39,12 @@ class IntentFusion(Node):
         self.sync.registerCallback(self.on_observations)
 
     def robot_pose(self):
-        t = self.tf.lookup_transform('map', self.robot_frame, rclpy.time.Time()).transform
+        found = self.tf.lookup_transform('map', self.robot_frame, rclpy.time.Time())
+        stamp = rclpy.time.Time.from_msg(found.header.stamp).nanoseconds
+        age = (self.get_clock().now().nanoseconds - stamp) / 1e9
+        if stamp and age > self.max_pose_age:                      # stamp 0: fixed transforms never go stale
+            raise TransformException(f'last pose is {age:.1f} s old')
+        t = found.transform
         return Pose2D(t.translation.x, t.translation.y, 2 * math.atan2(t.rotation.z, t.rotation.w))
 
     def on_observations(self, speech, gesture, head, human):
