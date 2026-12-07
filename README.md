@@ -59,7 +59,7 @@ flowchart LR
 ```
 
 The decision logic is plain Python (`cuecordia_ai/`); ROS 2 nodes wrap it, and the website runs a JavaScript port
-checked against the Python on 682 shared test cases. Diagrams, UML and design decisions: [docs/architecture.md](docs/architecture.md).
+checked against the Python on 708 shared test cases. Diagrams, UML and design decisions: [docs/architecture.md](docs/architecture.md).
 
 ## Quick start
 
@@ -91,9 +91,15 @@ Understanding where you want it to go, on 20,000 synthetic test scenes (no real 
 | Pointing only | 33% | 28% | 0.3% | 58% |
 | Speech + pointing | 68% | 21% | 1.9% | 45% |
 | Speech + pointing + gaze | 68% | 21% | 1.9% | 44% |
+| The same, plus the robot's own ask-first rules (what it runs) | – | – | 1.7% | 53% |
 
-Combining signals helps, and asking prevents most wrong moves but costs many questions. Runs are few and the data is
-synthetic, so treat these as early numbers.
+Combining signals helps, and asking prevents most wrong moves but costs many questions.
+
+Reinforcement learning for moving among people, in a separate small 2D world, did **not** beat a tuned hand-written
+driver: with half the people giving way it reached the goal in 83% of runs and collided in 17%, against 86% and 12%
+([details](docs/experiments.md#r1-reinforcement-learning-for-local-navigation-phase-5)).
+
+Navigation runs are few and the other data is synthetic, so treat these as early numbers.
 
 ## Repository
 
@@ -101,6 +107,7 @@ synthetic, so treat these as early numbers.
 cuecordia_ai/        perception + fusion library (Python, no ROS)
 web/             interactive website and its tests
 experiments/     fusion study script and measured results
+reinforcement_learning/   2D navigation world, baselines, PPO training and evaluation
 ros2_ws/src/     robot, world, navigation, messages, perception, fusion and task-manager nodes (ROS 2)
 docker/          container image          scripts/   build, test, run helpers
 docs/            guides, system design, experiments

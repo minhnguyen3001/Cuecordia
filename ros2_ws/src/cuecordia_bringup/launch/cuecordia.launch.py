@@ -4,7 +4,8 @@
   ros2 launch cuecordia_bringup cuecordia.launch.py scenario:=speech_gesture_conflict
   ros2 topic pub --once /cuecordia/answer std_msgs/msg/String "{data: 'east table'}"
 
-With scenario:=<id> the scripted scenario is replayed every `period` seconds. `nav:=false` starts only the two
+With scenario:=<id> the scripted scenario is played once, `period` seconds after start (time for Nav2 to come up);
+it is not replayed, because a replayed question would stop the drive its answer started. `nav:=false` starts only the two
 decision nodes (for tests, or next to an already running simulation).
 """
 import os
@@ -33,7 +34,7 @@ def generate_launch_description():
         Node(package='cuecordia_task_manager', executable='task_manager', parameters=[sim_time], output='screen'),
         Node(package='cuecordia_perception', executable='scenario_player', output='screen',
              condition=IfCondition(PythonExpression(["'", LaunchConfiguration('scenario'), "' != ''"])),
-             parameters=[sim_time, {'scenario': LaunchConfiguration('scenario'),
+             parameters=[sim_time, {'scenario': LaunchConfiguration('scenario'), 'repeat': False,
                                     'rate_hz': ParameterValue(PythonExpression(['1.0 / ', LaunchConfiguration('period')]),
                                                               value_type=float)}]),
     ])

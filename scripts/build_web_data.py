@@ -113,7 +113,10 @@ def fixtures(locs, cfg) -> dict:
                'go to the meeting tabel', 'find a room', 'go to the hallway', 'freeze', 'go forward',
                "don't move", 'drive to the coffee table', 'go to the west table', 'East table.', '', 'tabel']
     out = {'speech': [], 'gesture': [], 'head': [], 'fusion': []}
-    for text in phrases:
+    negated = ["don't go to the kitchen", 'do not go to the west table', 'never come here', 'dont go back',
+               "you can't move forward", "won't you go home", "don't go, stop", 'not the kitchen table',
+               'avoid the kitchen', 'except the kitchen', 'anywhere but the kitchen', 'cant go home', 'we wont go home']
+    for text in phrases + negated:
         for asr in (1.0, 0.62):
             out['speech'].append({'text': text, 'asr': asr, 'expected': speech.parse(text, locs, cfg, asr).to_dict()})
 

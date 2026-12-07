@@ -47043,6 +47043,318 @@
     "transcript": "tabel"
    },
    "text": "tabel"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "don't go to the kitchen"
+   },
+   "text": "don't go to the kitchen"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "don't go to the kitchen"
+   },
+   "text": "don't go to the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "do not go to the west table"
+   },
+   "text": "do not go to the west table"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "do not go to the west table"
+   },
+   "text": "do not go to the west table"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "never come here"
+   },
+   "text": "never come here"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "never come here"
+   },
+   "text": "never come here"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "dont go back"
+   },
+   "text": "dont go back"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "dont go back"
+   },
+   "text": "dont go back"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "you can't move forward"
+   },
+   "text": "you can't move forward"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "you can't move forward"
+   },
+   "text": "you can't move forward"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "won't you go home"
+   },
+   "text": "won't you go home"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "won't you go home"
+   },
+   "text": "won't you go home"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "stop",
+    "available": true,
+    "confidence": 1.0,
+    "qualifier": "",
+    "target": "",
+    "transcript": "don't go, stop"
+   },
+   "text": "don't go, stop"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "stop",
+    "available": true,
+    "confidence": 0.62,
+    "qualifier": "",
+    "target": "",
+    "transcript": "don't go, stop"
+   },
+   "text": "don't go, stop"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "not the kitchen table"
+   },
+   "text": "not the kitchen table"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "not the kitchen table"
+   },
+   "text": "not the kitchen table"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "avoid the kitchen"
+   },
+   "text": "avoid the kitchen"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "avoid the kitchen"
+   },
+   "text": "avoid the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "except the kitchen"
+   },
+   "text": "except the kitchen"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "except the kitchen"
+   },
+   "text": "except the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "anywhere but the kitchen"
+   },
+   "text": "anywhere but the kitchen"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "anywhere but the kitchen"
+   },
+   "text": "anywhere but the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "cant go home"
+   },
+   "text": "cant go home"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "cant go home"
+   },
+   "text": "cant go home"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.2,
+    "qualifier": "",
+    "target": "",
+    "transcript": "we wont go home"
+   },
+   "text": "we wont go home"
+  },
+  {
+   "asr": 0.62,
+   "expected": {
+    "action": "unknown",
+    "available": true,
+    "confidence": 0.124,
+    "qualifier": "",
+    "target": "",
+    "transcript": "we wont go home"
+   },
+   "text": "we wont go home"
   }
  ]
 }

@@ -1,0 +1,34 @@
+{
+ "validation_episodes": 300,
+ "tried_per_baseline": 64,
+ "best": {
+  "gap follower": {
+   "settings": {
+    "look": 0.6,
+    "width": 4,
+    "stop": 0.25
+   },
+   "validation": {
+    "success": 0.8766666666666667,
+    "collision": 0.09333333333333334,
+    "timeout": 0.03,
+    "time_s": 9.63726235741445,
+    "min_clearance_m": 0.17746097810774578
+   }
+  },
+  "dynamic window": {
+   "settings": {
+    "margin": 0.03,
+    "horizon": 1.5,
+    "clear_weight": 0.5
+   },
+   "validation": {
+    "success": 0.7566666666666667,
+    "collision": 0.07666666666666666,
+    "timeout": 0.16666666666666666,
+    "time_s": 10.73920704845815,
+    "min_clearance_m": 0.14389709571025236
+   }
+  }
+ }
+}

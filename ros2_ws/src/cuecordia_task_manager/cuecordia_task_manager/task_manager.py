@@ -4,7 +4,9 @@
   CLARIFY  stop driving, say the question on /cuecordia/robot_say, wait for /cuecordia/answer
   REJECT   say why; a drive in progress continues (stray noise must not stop the robot)
 An answer is republished as an ordinary observation, so it passes through intent_fusion like any command.
-/cuecordia/cancel (std_srvs/Trigger) stops everything. Progress is on /cuecordia/task_status.
+/cuecordia/cancel (std_srvs/Trigger) stops everything. So does a spoken or gestured stop on /cuecordia/speech or
+/cuecordia/gesture, read here directly so that it needs neither the robot's pose nor the other sensors' messages.
+An instruction stamped before the last stop is ignored. Progress is on /cuecordia/task_status.
 """
 import math
 
@@ -37,6 +39,8 @@ class TaskManager(Node):
         self.goal_handle = None            # accepted Nav2 goal
         self.generation = 0           # bumped by every new goal and cancel, so late replies are recognised
         self.last_reject = ''
+        self.last_stop = 0            # ns on this node's clock of the last user stop
+        self.stop_min = self.cfg['decision']['stop_min_confidence']
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.nav = ActionClient(self, NavigateToPose, 'navigate_to_pose')
@@ -48,6 +52,10 @@ class TaskManager(Node):
         self.human_pub = self.create_publisher(PoseStamped, '/cuecordia/human_pose', 10)
         self.create_subscription(interfaces.IntentEstimate, '/cuecordia/intent', self.on_intent, 10)
         self.create_subscription(String, '/cuecordia/answer', self.on_answer, 10)
+        self.create_subscription(interfaces.SpeechObservation, '/cuecordia/speech',
+                                 lambda m: self.on_sensed_stop(m.action, m.confidence), 10)
+        self.create_subscription(interfaces.GestureObservation, '/cuecordia/gesture',
+                                 lambda m: self.on_sensed_stop(m.gesture, m.confidence), 10)
         self.create_subscription(PoseStamped, '/cuecordia/human_pose', lambda m: setattr(self, 'human', m), 10)
         self.create_service(Trigger, '/cuecordia/cancel', self.on_cancel)
 
@@ -60,11 +68,20 @@ class TaskManager(Node):
         self.status_pub.publish(String(data=text))
 
     # ---------------------------------------------------------------- intents and answers
+    def on_sensed_stop(self, what: str, confidence: float):
+        if what == 'stop' and round(confidence, 4) >= self.stop_min:
+            self.halt('Stopping.')
+
     def on_intent(self, est):
+        stamp = est.header.stamp.sec * 10 ** 9 + est.header.stamp.nanosec
+        if est.decision == 'EXECUTE' and 0 < stamp < self.last_stop:
+            if est.action == 'stop':
+                self.stop()           # usually the stop already obeyed from the sensor topic: no second announcement
+            return                    # anything else given before the last stop is void
         if est.decision == 'EXECUTE':
             self.question, self.last_reject = None, ''
             if est.action == 'stop':
-                self.stop('Stopping.')
+                self.halt('Stopping.')
             elif not est.has_goal:
                 self.say("I don't know where that is.")
             else:
@@ -86,8 +103,7 @@ class TaskManager(Node):
         asked = self.question
         heard = resolve_answer(msg.data, asked[0] if asked else interfaces.IntentEstimate(), self.locs, self.cfg)
         if heard is not None and heard.action == 'stop':
-            self.question = None
-            self.stop('Stopping.')
+            self.halt('Stopping.')
         elif asked is None:
             self.say("I haven't asked anything. Give me an instruction.")
         elif (self.get_clock().now() - asked[1]).nanoseconds > self.timeout * 1e9:
@@ -114,8 +130,7 @@ class TaskManager(Node):
         self.human_pub.publish(PoseStamped(header=header, pose=self.human.pose))
 
     def on_cancel(self, _request, response):
-        self.question = None
-        self.stop('Cancelled.')
+        self.halt('Cancelled.')
         response.success, response.message = True, 'stopped'
         return response
 
@@ -150,14 +165,15 @@ class TaskManager(Node):
         goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
         name = f'the {self.locs[est.target].label}' if est.target in self.locs else est.action.replace('_', ' ')
         self.status(f'navigating: {name}')
-        self.nav.send_goal_async(goal).add_done_callback(lambda f: self.on_accepted(f.result(), generation))
+        self.nav.send_goal_async(goal).add_done_callback(lambda f: self.on_goal_response(f, generation))
 
-    def on_accepted(self, handle, generation):
+    def on_goal_response(self, future, generation):
+        handle = future.result() if future.exception() is None else None
         if generation != self.generation:          # stopped or replaced while Nav2 was still deciding
-            if handle.accepted:
+            if handle is not None and handle.accepted:
                 handle.cancel_goal_async()
             return
-        if not handle.accepted:
+        if handle is None or not handle.accepted:
             self.goal_key = None
             self.status('failed')
             self.say('I cannot drive there.')
@@ -175,6 +191,12 @@ class TaskManager(Node):
         else:
             self.status('failed')
             self.say("I couldn't get there.")
+
+    def halt(self, announce: str):
+        """A stop from the user: also drops the question and anything instructed before it."""
+        self.last_stop = self.get_clock().now().nanoseconds
+        self.question = None
+        self.stop(announce)
 
     def stop(self, announce: str = ''):
         self.generation += 1

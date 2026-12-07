@@ -7,7 +7,9 @@ Writes experiments/results/fusion/{results.json,reliability.png}. Scenes are syn
 (cuecordia_ai/dataset.py); every seed has its own training and test scenes, and no setting was tuned
 on the results. Deterministic for the same library versions.
 """
+import itertools
 import json
+import math
 import pathlib
 
 import numpy as np
@@ -51,18 +53,40 @@ def reliability(probs: list, targets: list) -> list:
     return [[float(np.mean([c for c, _ in r])), float(np.mean([a for _, a in r])), len(r)] for r in rows if r]
 
 
+def acted_at_budget(probs: list, targets: list, budget: float) -> np.ndarray:
+    """Per scene, the share of it acted on when the most confident scenes are acted on until wrong moves would
+    exceed `budget` (a share of all scenes). Scenes with the same confidence cannot be told apart by a threshold,
+    so a tie counts at its average credit and a partly used tie acts on each of its scenes in part."""
+    n, acted, wrong = len(targets), np.zeros(len(targets)), 0.0
+    scored = sorted(((float(p.max()), i, _credit(p, targets[i])) for i, p in enumerate(probs) if p is not None),
+                    key=lambda s: -s[0])
+    for _, group in itertools.groupby(scored, key=lambda s: s[0]):
+        group = list(group)
+        miss = 1 - float(np.mean([c for *_, c in group]))
+        k = len(group) if miss == 0 else min(len(group), math.floor((budget * n - wrong) / miss + 1e-9))
+        acted[[i for _, i, _ in group]] = k / len(group)
+        wrong += k * miss
+        if k < len(group):
+            break
+    return acted
+
+
+def _credits(probs: list, targets: list) -> np.ndarray:
+    return np.array([0.0 if p is None else _credit(p, t) for p, t in zip(probs, targets)])
+
+
 def correct_within(probs: list, targets: list, budget: float) -> float:
     """Share of all scenes acted on correctly if the most confident are acted on until wrong moves reach `budget`.
 
     Comparing at equal risk, because one fixed threshold means different things to differently calibrated models.
     """
-    right = wrong = 0.0
-    for confidence, credit in sorted(((float(p.max()), _credit(p, t)) for p, t in zip(probs, targets)
-                                      if p is not None), reverse=True):
-        if (wrong + 1 - credit) / len(targets) > budget:
-            break
-        right, wrong = right + credit, wrong + 1 - credit
-    return right / len(targets)
+    return float(acted_at_budget(probs, targets, budget) @ _credits(probs, targets)) / len(targets)
+
+
+def misleading_wrong_at_budget(probs: list, targets: list, misleading: np.ndarray, budget: float) -> float:
+    """Wrong moves among the misleading scenes, acting on the most confident scenes up to `budget` overall."""
+    wrong = acted_at_budget(probs, targets, budget) * (1 - _credits(probs, targets))
+    return float(wrong[misleading].sum() / max(misleading.sum(), 1))
 
 
 def metrics(probs: list, targets: list, decision: dict) -> dict:
@@ -175,6 +199,9 @@ def main() -> None:
     per_seed = {name: {sub: [] for sub in SUBSETS} for name in (*RULE_MODELS, *LEARNED, FULL)}
     pooled = {name: ([], []) for name in (*RULE_MODELS, *LEARNED)}
     scenes_all, sizes = [], []
+    # Added after review: on misleading scenes, with every model's threshold set so that its overall share of
+    # wrong moves equals D's clear-winner rule on the same seed (like for like, not one fixed threshold).
+    equal_risk = {name: [] for name in (*RULE_MODELS, *LEARNED)}
     for seed in range(SEEDS):
         test, targets, probs = run_seed(seed, locs, cfg)
         scenes_all += test
@@ -187,6 +214,9 @@ def main() -> None:
             for name, p in probs.items():
                 per_seed[name][sub].append(metrics([p[i] for i in idx], [targets[i] for i in idx], cfg['decision']))
             per_seed[FULL][sub].append(full_policy([test[i] for i in idx], locs, cfg))
+        budget = per_seed['D all three, rules']['all'][-1]['wrong_action']
+        for name, p in probs.items():
+            equal_risk[name].append(misleading_wrong_at_budget(p, targets, misleading, budget))
         for name, p in probs.items():
             pooled[name][0].extend(p)
             pooled[name][1].extend(targets)
@@ -203,6 +233,11 @@ def main() -> None:
                                    ('correct_at_2pct_wrong', 'E', 'D'), ('correct_at_2pct_wrong', 'F', 'D'),
                                    ('correct_at_5pct_wrong', 'E', 'D'), ('correct_at_5pct_wrong', 'F', 'D'),
                                    ('wrong_action', 'full', 'D'), ('asks', 'full', 'D'))}
+    misleading_at_equal_risk = {
+        'models': {name: _mean_ci(v) for name, v in equal_risk.items()},
+        'paired': {f'{a} - D': _mean_ci([x - y for x, y in zip(equal_risk[names[a]], equal_risk['D all three, rules'])])
+                   for a in ('E', 'F')},
+        'per_seed': equal_risk}
     n = len(scenes_all)
     data = {
         'target_share': {k: round(sum(s.target == k for s in scenes_all) / n, 4) for k in locs},
@@ -216,7 +251,8 @@ def main() -> None:
     result = {'setup': {'seeds': SEEDS, 'train_scenes': N_TRAIN, 'test_scenes': N_TEST, 'sklearn': sklearn.__version__,
                         'decision': cfg['decision']},
               'assumptions': dataset.ASSUMPTIONS, 'data': data, 'summary': summary,
-              'paired_differences': paired, 'reliability': curves, 'per_seed': per_seed}
+              'paired_differences': paired, 'misleading_wrong_at_equal_risk': misleading_at_equal_risk,
+              'reliability': curves, 'per_seed': per_seed}
     (OUT / 'results.json').write_text(json.dumps(result, indent=1) + '\n')
     _plot(curves, OUT / 'reliability.png')
 
@@ -227,6 +263,9 @@ def main() -> None:
             print(f'{name:34s}' + '  '.join(f'{k} {100 * m:5.1f}±{100 * h:.1f}' for k, (m, h) in subs[sub].items()))
     print('\npaired differences (points):')
     for k, (m, h) in paired.items():
+        print(f'  {k:40s}{100 * m:7.2f} ±{100 * h:.2f}')
+    print("\nwrong moves on misleading scenes, each at D's overall wrong-move share (%):")
+    for k, (m, h) in (misleading_at_equal_risk['models'] | misleading_at_equal_risk['paired']).items():
         print(f'  {k:40s}{100 * m:7.2f} ±{100 * h:.2f}')
 
 

@@ -1,11 +1,12 @@
 # Experiments
 
 All numbers below come from real runs of this repository's code. Raw records:
-`experiments/results/navigation/*.json` and `experiments/results/fusion/results.json`.
+`experiments/results/navigation/*.json`, `experiments/results/fusion/results.json` and `experiments/results/rl/`.
 Nothing here is real-world robot performance, and no real people took part.
 
 - [N1: Nav2 destination tour](#n1-nav2-destination-tour-phase-2)
 - [F1: fusion study](#f1-fusion-study-phase-4)
+- [R1: reinforcement learning for local navigation](#r1-reinforcement-learning-for-local-navigation-phase-5)
 
 ## N1: Nav2 destination tour (Phase 2)
 
@@ -145,21 +146,29 @@ Comparing at the same share of wrong moves (act on the most confident scenes unt
 | with 5% wrong moves | 48.2 | 15.6 | 55.8 | 56.1 | 56.5 | 57.0 |
 
 Against the rules, E gains +1.9 ± 1.2 and F +2.8 ± 1.2 points at 2% risk; at 5% risk, +0.4 ± 0.5 and +1.0 ± 0.7.
-Small gains, and these models were trained on exactly the kind of scenes they were tested on.
+Small gains, and these models were trained on exactly the kind of scenes they were tested on. Scenes with the same
+confidence count at their average (a threshold cannot pick the right one out of a tie); this was corrected after
+review and changes no number above.
 
 ### When a signal misleads (about 1 scene in 10)
 
-| | Wrong move (% of those scenes) |
-|---|---|
-| D, never asking | 64.1 |
-| D, clear-winner rule | 17.6 ± 2.8 |
-| Full policy | 15.5 ± 2.5 |
-| E logistic regression | 37.9 ± 3.1 |
-| F small neural net | 40.4 ± 3.0 |
+| | Wrong move (% of those scenes), shared 0.70 rule | Same, at D's overall share of wrong moves |
+|---|---|---|
+| D, never asking | 64.1 | – |
+| D, clear-winner rule | 17.6 ± 2.8 | 17.6 ± 2.8 |
+| Full policy | 15.5 ± 2.5 | – |
+| E logistic regression | 37.9 ± 3.1 | 18.0 ± 3.1 |
+| F small neural net | 40.4 ± 3.0 | 18.0 ± 3.1 |
 
 - Asking helps far less here than overall. About half of the full policy's wrong moves (0.85 of 1.7 points of all
   scenes) happen with no usable pointing, so nothing can contradict the words.
-- The learned models, having learned that signals are usually right, act on a misleading one more than twice as often.
+- With the shared 0.70 rule the learned models make more than twice as many wrong moves on misleading scenes, but
+  that is their different operating point (they move more everywhere), not a sign that they trust signals more.
+  *Added after an independent review:* with each model's threshold set so that its overall share of wrong moves
+  equals D's on the same seed (right column), E and F are within half a point of D (+0.44 ± 0.35 points each).
+  This column barely separates models: nearly all wrong moves happen on misleading scenes, so equal overall risk
+  means almost the same number there. On this evidence neither the rules nor the learned models are safer when a
+  signal misleads.
 - The robot's extra rules prevent a few wrong moves (−0.22 points) for many more questions (+8.1 points). Most of
   those extra questions replace "no evidence": a confirmation instead of a shrug.
 
@@ -171,3 +180,85 @@ Small gains, and these models were trained on exactly the kind of scenes they we
 - Answers to the robot's questions are not simulated, so we do not know how often a question ends in the right place.
 - Learned models get training scenes from the same generator as the test scenes, the best case for them.
   No hyperparameter search.
+
+## R1: Reinforcement learning for local navigation (Phase 5)
+
+**Question (RQ3):** does a learned policy move among walking people better than simple hand-written ones?
+
+**Answer, in this small 2D world: no.** A tuned "gap follower" collided less than the learned policy (PPO) in all four
+test conditions and reached the goal more often in three of them (in the fourth the two cannot be told apart).
+PPO reached the goal more often than the second baseline, a dynamic window, but did not collide less.
+
+**World** (`reinforcement_learning/nav_env.py`). An 8 × 6 m room with 2 to 5 boxes. The robot has Cuecordia's size
+(0.2 m radius, up to 0.5 m/s forward) and must reach a goal at least 3 m away within 40 s. People walk back and forth
+at 0.3 to 0.6 m/s; one who "gives way" stops while the robot is close in front. It is kinematic: no Gazebo, no wheel
+slip, no sensor noise. A collision is true contact.
+
+**Drivers.** All see the same things: 36 range readings around the robot (10° apart, up to 5 m), the goal's distance
+and bearing, and the robot's own speed.
+- *Stand still:* never moves; shows how often people walk into the robot.
+- *Gap follower:* heads for the free direction closest to the goal and slows as the way ahead closes.
+- *Dynamic window:* tries 120 speed and turn-rate pairs against the scanned points and takes the best safe arc.
+- *PPO* (Stable-Baselines3, two layers of 128, 8 parallel worlds, CPU): also sees the previous scan. Reward: progress
+  toward the goal, a small cost per step and for coming within 0.2 m of anything, +10 for arriving, −10 for a collision.
+
+The two baselines treat the latest scan as standing still: they do not predict where people are going.
+
+**How settings were chosen.** Test episodes were never used to choose anything.
+- Baselines: 64 settings each on 300 validation episodes (`tune_baselines.py`, `baseline_tuning.json`). A first,
+  narrower search had left the gap follower under-tuned (about 80% success instead of 88%).
+- PPO, first try: 5 training seeds of 8 million steps. Success in training stopped improving after about 1 million.
+  It was behind the gap follower (`first_round.json`).
+- PPO, one bounded round of changes: a larger collision penalty (30), four scans of history, or both; 3 seeds of
+  4 million steps each. The larger penalty scored best on 1,000 validation episodes (`selection.json`: 85.1% success
+  against 83.0% for the first try) and got 2 more seeds. We stopped there.
+- Because the first try had already been seen on its test episodes, the table below uses 1,000 **new** ones.
+
+**Reproduce** (the evaluation takes minutes; training one 8-million-step seed took about half an hour on an M2).
+```bash
+uv pip install -r reinforcement_learning/requirements.txt
+.venv/bin/python -m pytest reinforcement_learning
+.venv/bin/python reinforcement_learning/train.py --seed 0                                    # first try, seeds 0-4
+.venv/bin/python reinforcement_learning/train.py --variant penalty --seed 0 --steps 4000000  # chosen, seeds 0-4
+.venv/bin/python reinforcement_learning/evaluate.py
+```
+Trained models are not in the repository; the recorded learning curves and results are. The variant choice
+(`evaluate.py --select`) also needs seeds 0 to 2 of `history` and `both`.
+
+### Results (1,000 test episodes per condition; % reached / collided / ran out of time)
+
+| Driver | No people | Everyone gives way | Half give way | Nobody gives way |
+|---|---|---|---|---|
+| Stand still | 0 / 0 / 100 | 0 / 0 / 100 | 0 / 6 / 94 | 0 / 12 / 88 |
+| **Gap follower** | 99.0 / 0.1 / 0.9 | 93.6 / 1.0 / 5.4 | 85.5 / 12.2 / 2.3 | 78.2 / 21.2 / 0.6 |
+| Dynamic window | 86.2 / 0.0 / 13.8 | 80.6 / 0.1 / 19.3 | 72.3 / 12.5 / 15.2 | 65.7 / 22.6 / 11.7 |
+| PPO, first try | 97.9 / 1.9 / 0.2 | 92.3 / 7.6 / 0.2 | 82.4 / 17.4 / 0.1 | 73.1 / 26.7 / 0.1 |
+| PPO, chosen | 98.1 / 1.6 / 0.3 | 93.0 / 6.8 / 0.1 | 83.0 / 16.9 / 0.1 | 74.8 / 25.1 / 0.1 |
+
+Conditions with people have 2 to 4 of them. PPO values are means over 5 training seeds; the spread between seeds
+(95% interval) is up to ±1.7 points. Successful runs took 9 to 11 s for every driver.
+
+Chosen PPO minus each baseline, same episodes, percentage points with 95% intervals over episodes:
+
+| | No people | Everyone gives way | Half give way | Nobody gives way |
+|---|---|---|---|---|
+| Reached, vs gap follower | −0.9 ± 0.7 | −0.6 ± 1.5 | −2.5 ± 2.1 | −3.4 ± 2.4 |
+| Collided, vs gap follower | +1.5 ± 0.5 | +5.8 ± 1.1 | +4.7 ± 2.0 | +3.9 ± 2.4 |
+| Reached, vs dynamic window | +11.9 ± 2.1 | +12.4 ± 2.3 | +10.7 ± 2.6 | +9.1 ± 2.9 |
+| Collided, vs dynamic window | +1.6 ± 0.4 | +6.7 ± 1.0 | +4.4 ± 2.0 | +2.5 ± 2.7 |
+
+### Observations
+1. **PPO almost never gives up; the baselines sometimes do.** That is why it beats the dynamic window on success
+   while colliding more.
+2. **The validation gain mostly did not carry over.** The chosen variant led the first try by 2.1 points of success
+   on validation and by 0.6 on the matching test condition.
+3. **The hand-written driver stays.** Nav2 drives the robot; no learned policy is on its path.
+
+### Limitations
+- One small world, kinematic, with people on straight lines. Nothing here was tried in Gazebo.
+- One algorithm and network size, no systematic hyperparameter search. A better learned policy may well exist; this
+  says what this effort produced. We did not establish *why* PPO collides more.
+- A person is only 0.4 m wide and rays are 10° apart, so beyond about 2.3 m a person can fall between two rays.
+- The goal distance is capped at 8 m in what the drivers see (the room's diagonal is 10 m).
+- The paired intervals cover which episodes were drawn, not retraining; the spread between seeds is given above.
+- Baselines were tuned on the "half give way" mix only.

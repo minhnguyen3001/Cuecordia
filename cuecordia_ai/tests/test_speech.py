@@ -21,6 +21,13 @@ CASES = [
     ('back up a bit', 'move_backward', '', ''),
     ('go to the kitchn', 'go_to', 'kitchen', ''),                              # typo -> fuzzy match
     ('make me a sandwich', 'unknown', '', ''),
+    ("don't go to the kitchen", 'unknown', '', ''),                           # a negated command is not a command
+    ('do not go to the west table', 'unknown', '', ''),
+    ('never come here', 'unknown', '', ''),
+    ("dont go back", 'unknown', '', ''),
+    ("you can't move forward", 'unknown', '', ''),
+    ("don't move", 'stop', '', ''),                                            # stop words still win
+    ("don't go, stop", 'stop', '', ''),
 ]
 
 
@@ -43,3 +50,9 @@ def test_empty_input_is_a_missing_modality(locs, cfg):
     for text in ('', '   ', '?!'):
         obs = parse(text, locs, cfg)
         assert not obs.available and obs.confidence == 0
+
+
+@pytest.mark.parametrize('text', ['avoid the kitchen', 'except the kitchen', 'anywhere but the kitchen',
+                                  'cant go home', 'we wont go to the kitchen'])
+def test_a_place_to_keep_away_from_is_not_a_destination(text, locs, cfg):
+    assert parse(text, locs, cfg).action == 'unknown'

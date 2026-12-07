@@ -94,3 +94,22 @@ def test_metrics_on_a_hand_worked_case(cfg):
     # acting on the most confident first: only the first fits a 2% budget, all three fit 40%
     assert st.correct_within(probs, [0, 1, 1, 2], 0.02) == pytest.approx(1 / 4)
     assert st.correct_within(probs, [0, 1, 1, 2], 0.40) == pytest.approx(1.5 / 4)
+
+
+def test_tied_confidences_are_acted_on_together(cfg):
+    """A confidence threshold cannot pick the right scene out of a tie: each tied scene counts at the group's average."""
+    st = _study()
+    probs = [np.array([0.9, 0.1]), np.array([0.9, 0.1])]       # same confidence, one right, one wrong
+    assert st.correct_within(probs, [0, 1], 0.25) == pytest.approx(0.25)
+    assert st.correct_within(probs[::-1], [1, 0], 0.25) == pytest.approx(0.25)   # order of the scenes does not matter
+    assert st.correct_within(probs, [0, 1], 0.5) == pytest.approx(0.5)
+
+
+def test_misleading_wrong_moves_at_equal_risk(cfg):
+    st = _study()
+    probs = [np.array([0.95, 0.05]), np.array([0.9, 0.1]), np.array([0.8, 0.2]), np.array([0.6, 0.4])]
+    targets = [0, 1, 1, 0]
+    misleading = np.array([False, True, True, False])
+    # budget of one wrong move in four: acts on the first two scenes only
+    assert list(st.acted_at_budget(probs, targets, 0.25)) == [1.0, 1.0, 0.0, 0.0]
+    assert st.misleading_wrong_at_budget(probs, targets, misleading, 0.25) == pytest.approx(1 / 2)

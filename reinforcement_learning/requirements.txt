@@ -1,0 +1,4 @@
+# Phase 5 only (large: PyTorch). Install on top of cuecordia_ai[dev]:
+#   uv pip install -r reinforcement_learning/requirements.txt
+gymnasium>=1.0
+stable-baselines3>=2.4

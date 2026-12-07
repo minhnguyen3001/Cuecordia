@@ -1,0 +1,991 @@
+{
+ "test_episodes": 1000,
+ "results": {
+  "stand still": {
+   "no people": {
+    "success": 0.0,
+    "collision": 0.0,
+    "timeout": 1.0,
+    "time_s": null,
+    "min_clearance_m": 0.7091503258059751
+   },
+   "everyone gives way": {
+    "success": 0.0,
+    "collision": 0.0,
+    "timeout": 1.0,
+    "time_s": null,
+    "min_clearance_m": 0.5710506652340304
+   },
+   "half give way": {
+    "success": 0.0,
+    "collision": 0.061,
+    "timeout": 0.939,
+    "time_s": null,
+    "min_clearance_m": 0.5256945194641685
+   },
+   "nobody gives way": {
+    "success": 0.0,
+    "collision": 0.118,
+    "timeout": 0.882,
+    "time_s": null,
+    "min_clearance_m": 0.4892983655772426
+   }
+  },
+  "gap follower": {
+   "no people": {
+    "success": 0.99,
+    "collision": 0.001,
+    "timeout": 0.009,
+    "time_s": 9.40868686868687,
+    "min_clearance_m": 0.25431764637346677
+   },
+   "everyone gives way": {
+    "success": 0.936,
+    "collision": 0.01,
+    "timeout": 0.054,
+    "time_s": 9.58183760683761,
+    "min_clearance_m": 0.19036374197828884
+   },
+   "half give way": {
+    "success": 0.855,
+    "collision": 0.122,
+    "timeout": 0.023,
+    "time_s": 9.572865497076025,
+    "min_clearance_m": 0.17293900662308728
+   },
+   "nobody gives way": {
+    "success": 0.782,
+    "collision": 0.212,
+    "timeout": 0.006,
+    "time_s": 9.502557544757034,
+    "min_clearance_m": 0.16127816203426742
+   }
+  },
+  "dynamic window": {
+   "no people": {
+    "success": 0.862,
+    "collision": 0.0,
+    "timeout": 0.138,
+    "time_s": 10.44524361948956,
+    "min_clearance_m": 0.2364397735231235
+   },
+   "everyone gives way": {
+    "success": 0.806,
+    "collision": 0.001,
+    "timeout": 0.193,
+    "time_s": 10.461538461538463,
+    "min_clearance_m": 0.16358227768540853
+   },
+   "half give way": {
+    "success": 0.723,
+    "collision": 0.125,
+    "timeout": 0.152,
+    "time_s": 10.512309820193638,
+    "min_clearance_m": 0.14941162001225194
+   },
+   "nobody gives way": {
+    "success": 0.657,
+    "collision": 0.226,
+    "timeout": 0.117,
+    "time_s": 10.497716894977168,
+    "min_clearance_m": 0.13713280573502412
+   }
+  },
+  "PPO first try": {
+   "no people": {
+    "success": 0.9794,
+    "collision": 0.0186,
+    "timeout": 0.002,
+    "time_s": 9.807317775449224,
+    "min_clearance_m": 0.331288842910598
+   },
+   "everyone gives way": {
+    "success": 0.9226000000000001,
+    "collision": 0.0756,
+    "timeout": 0.0018,
+    "time_s": 9.905707329093937,
+    "min_clearance_m": 0.23778283673648315
+   },
+   "half give way": {
+    "success": 0.8244,
+    "collision": 0.1742,
+    "timeout": 0.0014,
+    "time_s": 9.826270128322411,
+    "min_clearance_m": 0.21506910760594922
+   },
+   "nobody gives way": {
+    "success": 0.7314,
+    "collision": 0.2674,
+    "timeout": 0.0012000000000000001,
+    "time_s": 9.673118802716106,
+    "min_clearance_m": 0.19725990941416288
+   }
+  },
+  "PPO chosen (penalty)": {
+   "no people": {
+    "success": 0.9809999999999999,
+    "collision": 0.0158,
+    "timeout": 0.0032,
+    "time_s": 10.151130399591162,
+    "min_clearance_m": 0.3542895095738795
+   },
+   "everyone gives way": {
+    "success": 0.9302000000000001,
+    "collision": 0.0684,
+    "timeout": 0.0014,
+    "time_s": 10.368804621970643,
+    "min_clearance_m": 0.2545868474801296
+   },
+   "half give way": {
+    "success": 0.8301999999999999,
+    "collision": 0.1688,
+    "timeout": 0.001,
+    "time_s": 10.231066106392799,
+    "min_clearance_m": 0.2287264923654532
+   },
+   "nobody gives way": {
+    "success": 0.7476,
+    "collision": 0.25120000000000003,
+    "timeout": 0.0012000000000000001,
+    "time_s": 10.101842070934438,
+    "min_clearance_m": 0.20875494434337805
+   }
+  }
+ },
+ "ci95_over_training_seeds": {
+  "PPO first try": {
+   "no people": {
+    "success": 0.009233506402731054,
+    "collision": 0.007931113601819266,
+    "timeout": 0.003620041521543715
+   },
+   "everyone gives way": {
+    "success": 0.016603048871127284,
+    "collision": 0.015963955768454274,
+    "timeout": 0.004997601189356027
+   },
+   "half give way": {
+    "success": 0.013871115299698611,
+    "collision": 0.012083119720338294,
+    "timeout": 0.0038870231472769106
+   },
+   "nobody gives way": {
+    "success": 0.010557795306060661,
+    "collision": 0.009149639938535289,
+    "timeout": 0.0033317341262373524
+   }
+  },
+  "PPO chosen (penalty)": {
+   "no people": {
+    "success": 0.007852972645910235,
+    "collision": 0.00522385029212226,
+    "timeout": 0.006044748860053489
+   },
+   "everyone gives way": {
+    "success": 0.016505259764684883,
+    "collision": 0.015272971911028629,
+    "timeout": 0.0027203495226330223
+   },
+   "half give way": {
+    "success": 0.014936139273513642,
+    "collision": 0.014464186497618105,
+    "timeout": 0.0017559780661701653
+   },
+   "nobody gives way": {
+    "success": 0.010373654997809985,
+    "collision": 0.009390789450823746,
+    "timeout": 0.002221156084158235
+   }
+  }
+ },
+ "paired_difference_from_baseline": {
+  "PPO first try": {
+   "gap follower": {
+    "no people": {
+     "success": [
+      -0.010599999999999998,
+      0.007586649001177467
+     ],
+     "collision": [
+      0.0176,
+      0.005236310622273372
+     ],
+     "timeout": [
+      -0.007,
+      0.005996562378593285
+     ]
+    },
+    "everyone gives way": {
+     "success": [
+      -0.013399999999999995,
+      0.013946480653793152
+     ],
+     "collision": [
+      0.0656,
+      0.011396763858677182
+     ],
+     "timeout": [
+      -0.0522,
+      0.014036452994566278
+     ]
+    },
+    "half give way": {
+     "success": [
+      -0.030599999999999995,
+      0.01927591596683178
+     ],
+     "collision": [
+      0.052199999999999996,
+      0.01841601684220375
+     ],
+     "timeout": [
+      -0.021599999999999998,
+      0.009366314053187783
+     ]
+    },
+    "nobody gives way": {
+     "success": [
+      -0.05059999999999999,
+      0.022375781832969246
+     ],
+     "collision": [
+      0.055400000000000005,
+      0.022089631113867584
+     ],
+     "timeout": [
+      -0.0048,
+      0.004889476507410227
+     ]
+    }
+   },
+   "dynamic window": {
+    "no people": {
+     "success": [
+      0.11739999999999999,
+      0.02131047849480808
+     ],
+     "collision": [
+      0.018600000000000002,
+      0.004997246896095943
+     ],
+     "timeout": [
+      -0.136,
+      0.02136515284654327
+     ]
+    },
+    "everyone gives way": {
+     "success": [
+      0.11660000000000001,
+      0.023561527503162486
+     ],
+     "collision": [
+      0.0746,
+      0.011078211774475162
+     ],
+     "timeout": [
+      -0.19119999999999998,
+      0.02446142178311906
+     ]
+    },
+    "half give way": {
+     "success": [
+      0.1014,
+      0.025991543216646113
+     ],
+     "collision": [
+      0.0492,
+      0.01979516177771239
+     ],
+     "timeout": [
+      -0.1506,
+      0.02225515645896503
+     ]
+    },
+    "nobody gives way": {
+     "success": [
+      0.07440000000000001,
+      0.028405443250022176
+     ],
+     "collision": [
+      0.041400000000000006,
+      0.026033527071754912
+     ],
+     "timeout": [
+      -0.11580000000000001,
+      0.019904713728275635
+     ]
+    }
+   }
+  },
+  "PPO chosen (penalty)": {
+   "gap follower": {
+    "no people": {
+     "success": [
+      -0.008999999999999998,
+      0.007178100272601624
+     ],
+     "collision": [
+      0.0148,
+      0.0045488666856838235
+     ],
+     "timeout": [
+      -0.0058000000000000005,
+      0.006077888885896919
+     ]
+    },
+    "everyone gives way": {
+     "success": [
+      -0.0057999999999999935,
+      0.014738222952303029
+     ],
+     "collision": [
+      0.05840000000000001,
+      0.01107032939423651
+     ],
+     "timeout": [
+      -0.0526,
+      0.01401974236425049
+     ]
+    },
+    "half give way": {
+     "success": [
+      -0.024799999999999992,
+      0.02102048417832213
+     ],
+     "collision": [
+      0.0468,
+      0.0201866522966773
+     ],
+     "timeout": [
+      -0.022,
+      0.00934629010563757
+     ]
+    },
+    "nobody gives way": {
+     "success": [
+      -0.03439999999999999,
+      0.024114214471211034
+     ],
+     "collision": [
+      0.039200000000000006,
+      0.023893675973519175
+     ],
+     "timeout": [
+      -0.0048000000000000004,
+      0.004889476507410228
+     ]
+    }
+   },
+   "dynamic window": {
+    "no people": {
+     "success": [
+      0.119,
+      0.021203906150425115
+     ],
+     "collision": [
+      0.0158,
+      0.004090118830553466
+     ],
+     "timeout": [
+      -0.1348,
+      0.021271802140446452
+     ]
+    },
+    "everyone gives way": {
+     "success": [
+      0.12420000000000002,
+      0.023293146288984663
+     ],
+     "collision": [
+      0.0674,
+      0.010401933541674136
+     ],
+     "timeout": [
+      -0.1916,
+      0.024474535411067304
+     ]
+    },
+    "half give way": {
+     "success": [
+      0.10720000000000002,
+      0.0264571230260362
+     ],
+     "collision": [
+      0.0438,
+      0.02042072728868879
+     ],
+     "timeout": [
+      -0.151,
+      0.022272373403322263
+     ]
+    },
+    "nobody gives way": {
+     "success": [
+      0.09060000000000001,
+      0.028979529626295894
+     ],
+     "collision": [
+      0.025200000000000004,
+      0.02675606842444408
+     ],
+     "timeout": [
+      -0.11580000000000001,
+      0.019904713728275635
+     ]
+    }
+   }
+  }
+ },
+ "training": {
+  "PPO first try": [
+   {
+    "variant": "default",
+    "env": {},
+    "seed": 0,
+    "steps": 8003584,
+    "minutes": 32.6,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "default",
+    "env": {},
+    "seed": 1,
+    "steps": 8003584,
+    "minutes": 32.3,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "default",
+    "env": {},
+    "seed": 2,
+    "steps": 8003584,
+    "minutes": 32.3,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "default",
+    "env": {},
+    "seed": 3,
+    "steps": 8003584,
+    "minutes": 32.3,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "default",
+    "env": {},
+    "seed": 4,
+    "steps": 8003584,
+    "minutes": 32.3,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   }
+  ],
+  "PPO chosen (penalty)": [
+   {
+    "variant": "penalty",
+    "env": {
+     "collision_penalty": 30.0
+    },
+    "seed": 0,
+    "steps": 4005888,
+    "minutes": 26.5,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "penalty",
+    "env": {
+     "collision_penalty": 30.0
+    },
+    "seed": 1,
+    "steps": 4005888,
+    "minutes": 26.3,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "penalty",
+    "env": {
+     "collision_penalty": 30.0
+    },
+    "seed": 2,
+    "steps": 4005888,
+    "minutes": 27.1,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "penalty",
+    "env": {
+     "collision_penalty": 30.0
+    },
+    "seed": 3,
+    "steps": 4005888,
+    "minutes": 11.0,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   },
+   {
+    "variant": "penalty",
+    "env": {
+     "collision_penalty": 30.0
+    },
+    "seed": 4,
+    "steps": 4005888,
+    "minutes": 11.1,
+    "envs": 8,
+    "settings": {
+     "n_steps": 1024,
+     "batch_size": 256,
+     "n_epochs": 10,
+     "gamma": 0.99,
+     "learning_rate": 0.0003,
+     "policy_kwargs": {
+      "net_arch": [
+       128,
+       128
+      ]
+     }
+    },
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0"
+   }
+  ]
+ },
+ "per_seed": {
+  "PPO first try": [
+   {
+    "no people": {
+     "success": 0.972,
+     "collision": 0.027,
+     "timeout": 0.001,
+     "time_s": 9.805555555555555,
+     "min_clearance_m": 0.32795300511878944
+    },
+    "everyone gives way": {
+     "success": 0.904,
+     "collision": 0.096,
+     "timeout": 0.0,
+     "time_s": 9.904424778761062,
+     "min_clearance_m": 0.23631500358732757
+    },
+    "half give way": {
+     "success": 0.816,
+     "collision": 0.184,
+     "timeout": 0.0,
+     "time_s": 9.862254901960785,
+     "min_clearance_m": 0.21397300138971848
+    },
+    "nobody gives way": {
+     "success": 0.723,
+     "collision": 0.277,
+     "timeout": 0.0,
+     "time_s": 9.674688796680499,
+     "min_clearance_m": 0.19695139542058662
+    }
+   },
+   {
+    "no people": {
+     "success": 0.991,
+     "collision": 0.009,
+     "timeout": 0.0,
+     "time_s": 9.795358224016146,
+     "min_clearance_m": 0.3398880005662272
+    },
+    "everyone gives way": {
+     "success": 0.939,
+     "collision": 0.061,
+     "timeout": 0.0,
+     "time_s": 9.962087326943559,
+     "min_clearance_m": 0.24588055781165102
+    },
+    "half give way": {
+     "success": 0.841,
+     "collision": 0.159,
+     "timeout": 0.0,
+     "time_s": 9.875386444708681,
+     "min_clearance_m": 0.21992117852792115
+    },
+    "nobody gives way": {
+     "success": 0.743,
+     "collision": 0.257,
+     "timeout": 0.0,
+     "time_s": 9.710901749663527,
+     "min_clearance_m": 0.20058971767392036
+    }
+   },
+   {
+    "no people": {
+     "success": 0.979,
+     "collision": 0.019,
+     "timeout": 0.002,
+     "time_s": 9.70582226762002,
+     "min_clearance_m": 0.3404284589992534
+    },
+    "everyone gives way": {
+     "success": 0.924,
+     "collision": 0.076,
+     "timeout": 0.0,
+     "time_s": 9.769480519480519,
+     "min_clearance_m": 0.24411852953401347
+    },
+    "half give way": {
+     "success": 0.829,
+     "collision": 0.171,
+     "timeout": 0.0,
+     "time_s": 9.675995174909529,
+     "min_clearance_m": 0.22297525375567268
+    },
+    "nobody gives way": {
+     "success": 0.734,
+     "collision": 0.266,
+     "timeout": 0.0,
+     "time_s": 9.529155313351499,
+     "min_clearance_m": 0.20415117916593556
+    }
+   },
+   {
+    "no people": {
+     "success": 0.981,
+     "collision": 0.019,
+     "timeout": 0.0,
+     "time_s": 9.53190621814475,
+     "min_clearance_m": 0.3140117243945804
+    },
+    "everyone gives way": {
+     "success": 0.93,
+     "collision": 0.07,
+     "timeout": 0.0,
+     "time_s": 9.573548387096773,
+     "min_clearance_m": 0.22527243231929578
+    },
+    "half give way": {
+     "success": 0.823,
+     "collision": 0.177,
+     "timeout": 0.0,
+     "time_s": 9.509842041312274,
+     "min_clearance_m": 0.20237614613679974
+    },
+    "nobody gives way": {
+     "success": 0.734,
+     "collision": 0.266,
+     "timeout": 0.0,
+     "time_s": 9.421525885558586,
+     "min_clearance_m": 0.18719307497381374
+    }
+   },
+   {
+    "no people": {
+     "success": 0.974,
+     "collision": 0.019,
+     "timeout": 0.007,
+     "time_s": 10.19794661190965,
+     "min_clearance_m": 0.33416302547413956
+    },
+    "everyone gives way": {
+     "success": 0.916,
+     "collision": 0.075,
+     "timeout": 0.009,
+     "time_s": 10.318995633187773,
+     "min_clearance_m": 0.2373276604301279
+    },
+    "half give way": {
+     "success": 0.813,
+     "collision": 0.18,
+     "timeout": 0.007,
+     "time_s": 10.207872078720786,
+     "min_clearance_m": 0.21609995821963396
+    },
+    "nobody gives way": {
+     "success": 0.723,
+     "collision": 0.271,
+     "timeout": 0.006,
+     "time_s": 10.02932226832642,
+     "min_clearance_m": 0.19741417983655804
+    }
+   }
+  ],
+  "PPO chosen (penalty)": [
+   {
+    "no people": {
+     "success": 0.991,
+     "collision": 0.009,
+     "timeout": 0.0,
+     "time_s": 10.245206861755802,
+     "min_clearance_m": 0.3669594415500724
+    },
+    "everyone gives way": {
+     "success": 0.947,
+     "collision": 0.053,
+     "timeout": 0.0,
+     "time_s": 10.409714889123547,
+     "min_clearance_m": 0.2668013973871753
+    },
+    "half give way": {
+     "success": 0.846,
+     "collision": 0.154,
+     "timeout": 0.0,
+     "time_s": 10.299290780141845,
+     "min_clearance_m": 0.2393917896858216
+    },
+    "nobody gives way": {
+     "success": 0.762,
+     "collision": 0.238,
+     "timeout": 0.0,
+     "time_s": 10.156430446194227,
+     "min_clearance_m": 0.21708230265566272
+    }
+   },
+   {
+    "no people": {
+     "success": 0.978,
+     "collision": 0.017,
+     "timeout": 0.005,
+     "time_s": 10.144989775051126,
+     "min_clearance_m": 0.34878804551701303
+    },
+    "everyone gives way": {
+     "success": 0.923,
+     "collision": 0.075,
+     "timeout": 0.002,
+     "time_s": 10.242036836403035,
+     "min_clearance_m": 0.24773103126615578
+    },
+    "half give way": {
+     "success": 0.827,
+     "collision": 0.171,
+     "timeout": 0.002,
+     "time_s": 10.127932285368802,
+     "min_clearance_m": 0.22383598862582318
+    },
+    "nobody gives way": {
+     "success": 0.741,
+     "collision": 0.257,
+     "timeout": 0.002,
+     "time_s": 10.08124156545209,
+     "min_clearance_m": 0.20483339727261726
+    }
+   },
+   {
+    "no people": {
+     "success": 0.974,
+     "collision": 0.015,
+     "timeout": 0.011,
+     "time_s": 10.183778234086244,
+     "min_clearance_m": 0.36349977758912394
+    },
+    "everyone gives way": {
+     "success": 0.921,
+     "collision": 0.074,
+     "timeout": 0.005,
+     "time_s": 10.504234527687297,
+     "min_clearance_m": 0.2592672429739079
+    },
+    "half give way": {
+     "success": 0.825,
+     "collision": 0.172,
+     "timeout": 0.003,
+     "time_s": 10.35418181818182,
+     "min_clearance_m": 0.2336510628159732
+    },
+    "nobody gives way": {
+     "success": 0.743,
+     "collision": 0.253,
+     "timeout": 0.004,
+     "time_s": 10.170121130551816,
+     "min_clearance_m": 0.21269158842841185
+    }
+   },
+   {
+    "no people": {
+     "success": 0.98,
+     "collision": 0.02,
+     "timeout": 0.0,
+     "time_s": 10.103469387755103,
+     "min_clearance_m": 0.33148756074877256
+    },
+    "everyone gives way": {
+     "success": 0.918,
+     "collision": 0.082,
+     "timeout": 0.0,
+     "time_s": 10.238779956427017,
+     "min_clearance_m": 0.23737752753657332
+    },
+    "half give way": {
+     "success": 0.815,
+     "collision": 0.185,
+     "timeout": 0.0,
+     "time_s": 10.076073619631902,
+     "min_clearance_m": 0.2124016318378885
+    },
+    "nobody gives way": {
+     "success": 0.745,
+     "collision": 0.255,
+     "timeout": 0.0,
+     "time_s": 9.979328859060404,
+     "min_clearance_m": 0.19497259603813222
+    }
+   },
+   {
+    "no people": {
+     "success": 0.982,
+     "collision": 0.018,
+     "timeout": 0.0,
+     "time_s": 10.078207739307537,
+     "min_clearance_m": 0.3607127224644155
+    },
+    "everyone gives way": {
+     "success": 0.942,
+     "collision": 0.058,
+     "timeout": 0.0,
+     "time_s": 10.449256900212315,
+     "min_clearance_m": 0.26175703823683566
+    },
+    "half give way": {
+     "success": 0.838,
+     "collision": 0.162,
+     "timeout": 0.0,
+     "time_s": 10.297852028639616,
+     "min_clearance_m": 0.2343519888617595
+    },
+    "nobody gives way": {
+     "success": 0.747,
+     "collision": 0.253,
+     "timeout": 0.0,
+     "time_s": 10.122088353413655,
+     "min_clearance_m": 0.21419483732206612
+    }
+   }
+  ]
+ }
+}

@@ -98,17 +98,24 @@ Automatic check of the whole system (Gazebo, Nav2, fusion, task manager), no win
 scripts/cuecordia.sh e2e
 ```
 It gives the robot conflicting words and pointing, answers its question, stops it mid-drive, and checks on the
-simulator's true position where it ends up. Records: `experiments/results/e2e/dialogue.json`.
+simulator's true position where it ends up. Records: `experiments/results/e2e/dialogue.json`. Its stop is sent as an
+answer (`/cuecordia/answer`), not through the speech topic or fusion (those paths have their own node tests), and how
+long or how far the robot takes to stop is not measured.
 
 By hand, with the same system inside the container:
 ```bash
 scripts/cuecordia.sh shell
 ros2 launch cuecordia_bringup cuecordia.launch.py scenario:=speech_gesture_conflict > /tmp/system.log 2>&1 &
 ros2 topic echo /cuecordia/robot_say &         # what the robot says
-# wait for the question (the scenario is replayed every 60 s), then:
+# wait for the question (the scenario is played once, 60 s after start), then:
 ros2 topic pub --once /cuecordia/answer std_msgs/msg/String "{data: 'east table'}"
 ros2 service call /cuecordia/cancel std_srvs/srv/Trigger      # stop at any time
 ```
+The scenario plays once (`period:=<seconds>` sets when). To instruct again, play it once more from a second shell:
+`ros2 run cuecordia_perception scenario_player --ros-args -p scenario:=speech_gesture_conflict -p repeat:=false -p use_sim_time:=true`.
+
+Answers are read cautiously: a place name or "yes" (when one place was offered) is acted on; "no", "not the
+kitchen", two places at once or anything unclear make the robot stay or ask again; "stop" always stops.
 
 ## Troubleshooting
 

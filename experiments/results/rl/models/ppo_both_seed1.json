@@ -1,0 +1,228 @@
+{
+ "variant": "both",
+ "env": {
+  "collision_penalty": 30.0,
+  "frames": 4
+ },
+ "seed": 1,
+ "steps": 4005888,
+ "minutes": 26.9,
+ "envs": 8,
+ "settings": {
+  "n_steps": 1024,
+  "batch_size": 256,
+  "n_epochs": 10,
+  "gamma": 0.99,
+  "learning_rate": 0.0003,
+  "policy_kwargs": {
+   "net_arch": [
+    128,
+    128
+   ]
+  }
+ },
+ "stable_baselines3": "2.9.2",
+ "torch": "2.15.0",
+ "curve": [
+  {
+   "steps": 100000,
+   "success": 0.028,
+   "collision": 0.302
+  },
+  {
+   "steps": 200000,
+   "success": 0.106,
+   "collision": 0.249
+  },
+  {
+   "steps": 300000,
+   "success": 0.327,
+   "collision": 0.319
+  },
+  {
+   "steps": 400000,
+   "success": 0.588,
+   "collision": 0.283
+  },
+  {
+   "steps": 500000,
+   "success": 0.732,
+   "collision": 0.254
+  },
+  {
+   "steps": 600000,
+   "success": 0.771,
+   "collision": 0.222
+  },
+  {
+   "steps": 700000,
+   "success": 0.814,
+   "collision": 0.184
+  },
+  {
+   "steps": 800000,
+   "success": 0.814,
+   "collision": 0.18
+  },
+  {
+   "steps": 900000,
+   "success": 0.831,
+   "collision": 0.167
+  },
+  {
+   "steps": 1000000,
+   "success": 0.838,
+   "collision": 0.152
+  },
+  {
+   "steps": 1100000,
+   "success": 0.834,
+   "collision": 0.161
+  },
+  {
+   "steps": 1200000,
+   "success": 0.822,
+   "collision": 0.178
+  },
+  {
+   "steps": 1300000,
+   "success": 0.859,
+   "collision": 0.14
+  },
+  {
+   "steps": 1400000,
+   "success": 0.829,
+   "collision": 0.171
+  },
+  {
+   "steps": 1500000,
+   "success": 0.856,
+   "collision": 0.144
+  },
+  {
+   "steps": 1600000,
+   "success": 0.882,
+   "collision": 0.118
+  },
+  {
+   "steps": 1700000,
+   "success": 0.853,
+   "collision": 0.147
+  },
+  {
+   "steps": 1800000,
+   "success": 0.879,
+   "collision": 0.121
+  },
+  {
+   "steps": 1900000,
+   "success": 0.857,
+   "collision": 0.143
+  },
+  {
+   "steps": 2000000,
+   "success": 0.879,
+   "collision": 0.121
+  },
+  {
+   "steps": 2100000,
+   "success": 0.873,
+   "collision": 0.127
+  },
+  {
+   "steps": 2200000,
+   "success": 0.882,
+   "collision": 0.118
+  },
+  {
+   "steps": 2300000,
+   "success": 0.848,
+   "collision": 0.151
+  },
+  {
+   "steps": 2400000,
+   "success": 0.865,
+   "collision": 0.134
+  },
+  {
+   "steps": 2500000,
+   "success": 0.853,
+   "collision": 0.146
+  },
+  {
+   "steps": 2600000,
+   "success": 0.874,
+   "collision": 0.125
+  },
+  {
+   "steps": 2700000,
+   "success": 0.871,
+   "collision": 0.129
+  },
+  {
+   "steps": 2800000,
+   "success": 0.893,
+   "collision": 0.107
+  },
+  {
+   "steps": 2900000,
+   "success": 0.867,
+   "collision": 0.133
+  },
+  {
+   "steps": 3000000,
+   "success": 0.884,
+   "collision": 0.116
+  },
+  {
+   "steps": 3100000,
+   "success": 0.863,
+   "collision": 0.137
+  },
+  {
+   "steps": 3200000,
+   "success": 0.857,
+   "collision": 0.143
+  },
+  {
+   "steps": 3300000,
+   "success": 0.886,
+   "collision": 0.114
+  },
+  {
+   "steps": 3400000,
+   "success": 0.882,
+   "collision": 0.118
+  },
+  {
+   "steps": 3500000,
+   "success": 0.895,
+   "collision": 0.105
+  },
+  {
+   "steps": 3600000,
+   "success": 0.881,
+   "collision": 0.119
+  },
+  {
+   "steps": 3700000,
+   "success": 0.874,
+   "collision": 0.125
+  },
+  {
+   "steps": 3800000,
+   "success": 0.87,
+   "collision": 0.13
+  },
+  {
+   "steps": 3900000,
+   "success": 0.883,
+   "collision": 0.115
+  },
+  {
+   "steps": 4000000,
+   "success": 0.875,
+   "collision": 0.123
+  }
+ ]
+}

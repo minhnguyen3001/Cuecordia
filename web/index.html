@@ -138,7 +138,7 @@
         <li><strong>Nothing usable means no action.</strong> It says it did not understand and suggests what to say.</li>
       </ol>
       <p class="fine">This page runs the same decision logic as the robot software, translated to JavaScript and checked
-        against 682 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
+        against 708 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
         Gazebo Harmonic and the Nav2 navigation stack.</p>
     </section>
 
@@ -165,8 +165,11 @@
         </table>
       </div>
       <p id="fusion-robot"></p>
-      <p>Still to do: a reinforcement-learning experiment for crowded corridors. The navigation runs are few, so treat
-        them as early numbers.</p>
+      <p>We also let a computer learn, by trial and error, to move among walking people (reinforcement learning, in a
+        separate, simpler 2D world). It did not beat a tuned hand-written rule: with half the people stepping aside, it
+        reached the goal in 83% of runs and collided in 17%, against 86% and 12% for the rule. So the robot does not
+        use it.</p>
+      <p>The navigation runs are few, so treat them as early numbers.</p>
     </section>
   </main>
 

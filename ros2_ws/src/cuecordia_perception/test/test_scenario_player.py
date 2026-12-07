@@ -1,5 +1,6 @@
 """The ROS wrapper publishes exactly what cuecordia_ai computes."""
 import math
+import time
 
 import pytest
 import rclpy
@@ -67,3 +68,22 @@ def test_player_publishes_conflict_scenario(ros):
 def test_unknown_scenario_is_rejected(ros):
     with pytest.raises(ValueError, match='unknown scenario'):
         ScenarioPlayer(parameter_overrides=[Parameter('scenario', value='nope')])
+
+
+def test_player_can_publish_once(ros):
+    player = ScenarioPlayer(parameter_overrides=[
+        Parameter('scenario', value='speech_gesture_conflict'), Parameter('rate_hz', value=20.0),
+        Parameter('repeat', value=False)])
+    listener = Node('listener_once')
+    got = []
+    listener.create_subscription(SpeechObservation, '/cuecordia/speech', got.append, 10)
+    ex = SingleThreadedExecutor()
+    ex.add_node(player)
+    ex.add_node(listener)
+    end = time.time() + 1.5                    # 30 ticks at 20 Hz
+    while time.time() < end:
+        ex.spin_once(timeout_sec=0.05)
+    ex.shutdown()
+    player.destroy_node()
+    listener.destroy_node()
+    assert len(got) == 1

@@ -19,6 +19,7 @@ GO_VERBS = ['go', 'move', 'head', 'drive', 'navigate', 'take me', 'bring me', 's
 QUALIFIERS = {'nearest': ['nearest', 'closest', 'nearby'], 'left': ['left'], 'right': ['right'],
               'deictic': ['that', 'this', 'there', 'over there', 'yonder', 'those']}
 CATEGORIES = {'table': ['table', 'tables', 'desk'], 'room': ['room', 'rooms']}
+NEGATION = re.compile(r"\b(not|dont|never|cant|wont|avoid|except|anywhere but)\b|n't\b")   # also "don't", "isn't", ...
 
 
 def normalize(text: str) -> str:
@@ -59,6 +60,8 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
     # Safety first: any stop word wins, even inside a longer sentence ("no, stop!").
     if _has(s, STOP):
         return done('stop', q['specific'])
+    if NEGATION.search(s):                              # "don't go to the kitchen" is not a command to go there
+        return done('unknown', q['unknown'])
     if _has(s, COME_HERE):
         return done('come_here', q['specific'])
     if _has(s, COME_BACK):

@@ -12,7 +12,7 @@ from rclpy.node import Node
 from rclpy.parameter import Parameter
 
 from cuecordia_ai.world import load_locations
-from cuecordia_interfaces.msg import IntentEstimate, SpeechObservation
+from cuecordia_interfaces.msg import GestureObservation, IntentEstimate, SpeechObservation
 from cuecordia_task_manager.task_manager import TaskManager
 from geometry_msgs.msg import Point, PoseStamped
 from nav2_msgs.action import NavigateToPose
@@ -59,13 +59,16 @@ class Harness:
         self.answer = self.node.create_publisher(String, '/cuecordia/answer', 10)
         self.human = self.node.create_publisher(PoseStamped, '/cuecordia/human_pose', 10)
         self.cancel = self.node.create_client(Trigger, '/cuecordia/cancel')
+        self.speech = self.node.create_publisher(SpeechObservation, '/cuecordia/speech', 10)
+        self.gesture = self.node.create_publisher(GestureObservation, '/cuecordia/gesture', 10)
         self.ex = MultiThreadedExecutor(num_threads=4)
         for n in (self.nav, self.manager, self.node):
             self.ex.add_node(n)
         self.thread = threading.Thread(target=self.ex.spin, daemon=True)
         self.thread.start()
         self.until(lambda: self.intent.get_subscription_count() and self.answer.get_subscription_count()
-                   and self.manager.nav.server_is_ready() and self.human.get_subscription_count())
+                   and self.manager.nav.server_is_ready() and self.human.get_subscription_count()
+                   and self.speech.get_subscription_count() > 1 and self.gesture.get_subscription_count())
 
     def until(self, condition, seconds=5.0):
         end = time.time() + seconds
@@ -149,8 +152,7 @@ def test_asking_stops_the_drive_but_not_understanding_does_not(h):
     time.sleep(0.2)
     assert h.nav.cancelled == 0
     h.intent.publish(ask())
-    h.until(lambda: h.nav.cancelled == 1)
-    assert 'Do you want me to go to the west table?' in h.said
+    h.until(lambda: h.nav.cancelled == 1 and 'Do you want me to go to the west table?' in h.said)   # separate messages
 
 
 def test_the_answer_goes_back_through_fusion(h):
@@ -192,3 +194,46 @@ def test_an_old_question_expires():
         assert not h.heard
     finally:
         h.close()
+
+
+@pytest.mark.parametrize('how', ['speech', 'gesture'])
+def test_a_seen_or_heard_stop_needs_neither_fusion_nor_the_robot_pose(h, how):
+    """Stop goes straight from the sensor topics to the task manager, without TF or the synchroniser."""
+    h.intent.publish(go_to('kitchen'))
+    h.until(lambda: h.nav.goals)
+    if how == 'speech':
+        h.speech.publish(SpeechObservation(available=True, transcript='stop', action='stop', confidence=0.9))
+    else:
+        h.gesture.publish(GestureObservation(available=True, gesture='stop', confidence=0.9))
+    h.until(lambda: h.nav.cancelled == 1 and 'Stopping.' in h.said)                                 # separate messages
+
+
+def test_an_unsure_stop_is_left_to_fusion(h):
+    h.intent.publish(go_to('kitchen'))
+    h.until(lambda: h.nav.goals)
+    h.speech.publish(SpeechObservation(available=True, transcript='stop', action='stop', confidence=0.1))
+    time.sleep(0.3)
+    assert h.nav.cancelled == 0
+
+
+def test_an_instruction_from_before_the_stop_is_ignored(h):
+    before = h.manager.get_clock().now().to_msg()
+    h.cancel.call_async(Trigger.Request())
+    h.until(lambda: 'stopped' in h.status)
+    late = go_to('kitchen')
+    late.header.stamp = before
+    h.intent.publish(late)
+    time.sleep(0.3)
+    assert not h.nav.goals
+    h.intent.publish(go_to('kitchen'))                        # an unstamped instruction is not older
+    h.until(lambda: h.nav.goals)
+
+
+def test_a_failed_goal_request_is_reported_and_forgotten(h):
+    from rclpy.task import Future
+    h.manager.goal_key = ('go_to', 'kitchen', 1.5, 2.5)
+    failed = Future()
+    failed.set_exception(RuntimeError('navigate_to_pose went away'))
+    h.manager.on_goal_response(failed, h.manager.generation)
+    assert h.manager.goal_key is None
+    h.until(lambda: 'I cannot drive there.' in h.said and 'failed' in h.status)

@@ -219,7 +219,7 @@ How the website stays identical to the Python code:
 flowchart LR
     py["cuecordia_ai<br/>(Python)"] --> b["scripts/build_web_data.py"]
     b --> d["web/data/*.json<br/>world, config, scenarios, results"]
-    b --> fx["web/tests/fixtures.json<br/>682 input → expected output cases"]
+    b --> fx["web/tests/fixtures.json<br/>708 input → expected output cases"]
     js["web/js/cuecordia.js<br/>(JavaScript port)"] --> t{"node --test<br/>parity tests"}
     fx --> t
     t -->|pass| pages["GitHub Pages<br/>deploy"]
@@ -264,14 +264,14 @@ flowchart LR
 | `cuecordia_intent_fusion` | ✅ | ROS wrapper around `cuecordia_ai.fusion` |
 | `cuecordia_task_manager` | ✅ | clarification dialogue and Nav2 goals |
 | `cuecordia_bringup` | ✅ | one launch file for the whole system |
-| `reinforcement_learning/` | ⬜ | Gymnasium environment, PPO training and evaluation |
+| `reinforcement_learning/` | ✅ | 2D Gymnasium environment, two baselines, PPO training and evaluation |
 
 ### Topics
 
 | Topic | Type | Direction | Rate |
 |---|---|---|---|
-| `/cuecordia/speech` | cuecordia_interfaces/SpeechObservation | perception → fusion | per instruction |
-| `/cuecordia/gesture` | cuecordia_interfaces/GestureObservation | perception → fusion | per instruction |
+| `/cuecordia/speech` | cuecordia_interfaces/SpeechObservation | perception → fusion, task manager (stop) | per instruction |
+| `/cuecordia/gesture` | cuecordia_interfaces/GestureObservation | perception → fusion, task manager (stop) | per instruction |
 | `/cuecordia/head_pose` | cuecordia_interfaces/HeadPoseObservation | perception → fusion | per instruction |
 | `/cuecordia/human_pose` | geometry_msgs/PoseStamped (map) | perception → fusion | per instruction |
 | `/cuecordia/scenario` | std_msgs/String | replay only | per instruction |
@@ -306,7 +306,8 @@ head yaw is relative to facing the robot.
 | `HeadPoseObservation` | available, yaw, pitch, confidence |
 | `IntentEstimate` | action, target, confidence, decision, candidates[], probs[], conflicts[], explanation, question, options[], has_goal, goal |
 
-The fusion node takes the robot's pose from TF (`map → base_footprint`) and publishes nothing while it is unknown.
+The fusion node takes the robot's pose from TF (`map → base_footprint`) and publishes nothing while it is unknown;
+a stop still works then, because the task manager reads it from the speech and gesture topics itself (D22).
 The four observation messages of one instruction must carry the same stamp.
 
 ## 6. Robot and world
@@ -367,12 +368,15 @@ See [installation.md](installation.md).
 | D10 | SLAM map frame = robot start pose; tour converts goals, `compare_maps --offset` converts the map | slam_toolbox ignores `map_start_pose` when mapping from scratch (observed). |
 | D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cuecordia.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |
 | D12 | `cuecordia_ai` is ROS-free and all thresholds live in one JSON file shared with the website | Testable on the host in < 1 s; the website and ROS nodes cannot drift from the reference. |
-| D13 | Website runs fusion client-side from a JS port, checked against 682 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
+| D13 | Website runs fusion client-side from a JS port, checked against 708 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
 | D14 | Website driving uses a 0.1 m grid A* with 0.32 m inflation, not Nav2 | Nav2 cannot run in a browser; the page says so. Nav2 numbers come only from the Gazebo runs. |
 | D15 | Head pose is closed-form from five face landmarks, not solvePnP | No camera calibration needed and exact on the synthetic face model; ignores roll and lens distortion. |
 | D16 | ROS nodes import `cuecordia_ai` via `PYTHONPATH=/cuecordia/cuecordia_ai` in the image instead of a colcon package | Keeps one copy of the code, usable both on the host (venv) and in the container. |
 | D17 | Website deployed by GitHub Actions to Pages, gated on the parity tests | Free static hosting; a logic mismatch can never reach the public site. |
 | D18 | The fusion study uses synthetic scenes run through the real perception code, with every assumption listed in `dataset.py` | No dataset of people giving this house instructions exists; this tests the decision logic, not human behaviour ([experiments.md](experiments.md#f1-fusion-study-phase-4)). |
-| D19 | The robot keeps the rule-based fusion; the learned models stay in the study | Same accuracy, small gains at equal risk, and they were more than twice as likely to follow a misleading signal. |
-| D20 | An answer to a question is republished as ordinary observations (confidence 1.0) instead of being acted on directly | One decision path: the answer is fused and checked like any command. |
+| D19 | The robot keeps the rule-based fusion; the learned models stay in the study | Same accuracy; at equal risk the learned models make 1.9 and 2.8 points more correct moves at 2% wrong moves (0.4 and 1.0 at 5%), and as many wrong moves when a signal misleads (corrected after review: the earlier "twice as likely to follow a misleading signal" came from comparing at one shared threshold). The evidence no longer favours the rules on accuracy or safety. They stay because the learned gain is small and measured only on scenes from the generator they were trained on, and the rules are readable, explain each decision and are the exact code the website runs. |
+| D20 | An answer to a question is republished as ordinary observations (the parser's confidence: 1.0 for an exact name, less for a fuzzy one) instead of being acted on directly | One decision path: the answer is fused and checked like any command. |
 | D21 | The task manager stops driving when it asks, but keeps driving when it does not understand; a question expires after 30 s | Asking means the goal is in doubt; stray noise is not a reason to stop (there is "stop" for that); a late "yes" must not move the robot. |
+| D22 | Stop is read by the task manager straight from `/cuecordia/speech` and `/cuecordia/gesture` (at or above `decision.stop_min_confidence`), besides `/cuecordia/answer` and `/cuecordia/cancel`; an instruction stamped before the last stop is ignored | Stop must not wait for the robot's pose (TF) or for the other sensors' messages with the same stamp, which fusion needs for everything else. What stop still depends on: the task manager running, its message arriving, and Nav2 honouring the cancel (the task manager reports "stopped" without waiting for Nav2's confirmation). The age of the robot pose taken from TF is not checked, so a goal relative to the robot ("come here", "move forward") uses the latest pose however old. |
+| D23 | The reinforcement-learning experiment uses its own small 2D kinematic world, not Gazebo | Training needs millions of steps; Gazebo here runs at about real time. The price: the result says nothing direct about the simulated robot. |
+| D24 | No learned policy on the robot | The tuned gap follower collided less than PPO in every test condition ([R1](experiments.md#r1-reinforcement-learning-for-local-navigation-phase-5)). |

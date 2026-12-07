@@ -2,7 +2,7 @@
 
 Each tick publishes one scenario: /cuecordia/speech, /cuecordia/gesture, /cuecordia/head_pose and /cuecordia/human_pose
 (map frame), all with the same stamp, plus /cuecordia/scenario (the scenario id). With scenario:=all it cycles
-through every scenario in cuecordia_ai/scenarios.yaml.
+through every scenario in cuecordia_ai/scenarios.yaml. With repeat:=false it publishes once and stops.
 
   ros2 run cuecordia_perception scenario_player --ros-args -p scenario:=speech_gesture_conflict -p rate_hz:=1.0
 """
@@ -23,6 +23,7 @@ class ScenarioPlayer(Node):
         super().__init__('scenario_player', **node_kwargs)
         which = self.declare_parameter('scenario', 'all').value
         rate = self.declare_parameter('rate_hz', 1.0).value
+        self.repeat = self.declare_parameter('repeat', True).value
         scenarios = load_scenarios()
         self.scenarios = scenarios if which == 'all' else [s for s in scenarios if s['id'] == which]
         if not self.scenarios:
@@ -36,7 +37,7 @@ class ScenarioPlayer(Node):
             'id': self.create_publisher(String, '/cuecordia/scenario', 10),
         }
         self.index = 0
-        self.create_timer(1.0 / rate, self.tick)
+        self.timer = self.create_timer(1.0 / rate, self.tick)
         self.get_logger().info(f'playing {len(self.scenarios)} scenario(s) at {rate} Hz')
 
     def tick(self):
@@ -49,6 +50,8 @@ class ScenarioPlayer(Node):
         self.pubs['gesture'].publish(gesture_msg(ge, header))
         self.pubs['head'].publish(head_msg(hp, header))
         self.pubs['human'].publish(pose_msg(human, header))
+        if not self.repeat and self.index >= len(self.scenarios):
+            self.timer.cancel()
 
 
 def main():

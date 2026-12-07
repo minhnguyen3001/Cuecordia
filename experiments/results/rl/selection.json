@@ -1,0 +1,31 @@
+{
+ "validation_episodes": 1000,
+ "condition": "half give way",
+ "chosen": "penalty",
+ "variants": {
+  "default": {
+   "success": 0.8295999999999999,
+   "collision": 0.16959999999999997,
+   "timeout": 0.0008,
+   "seeds": 5
+  },
+  "penalty": {
+   "success": 0.8506666666666667,
+   "collision": 0.14733333333333334,
+   "timeout": 0.002,
+   "seeds": 3
+  },
+  "history": {
+   "success": 0.8336666666666667,
+   "collision": 0.16633333333333333,
+   "timeout": 0.0,
+   "seeds": 3
+  },
+  "both": {
+   "success": 0.8250000000000001,
+   "collision": 0.17333333333333334,
+   "timeout": 0.0016666666666666668,
+   "seeds": 3
+  }
+ }
+}

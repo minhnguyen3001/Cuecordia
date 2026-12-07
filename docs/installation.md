@@ -8,6 +8,7 @@ What you need depends on what you want to run:
 | `cuecordia_ai` library + tests | Python ≥ 3.10, [uv](https://docs.astral.sh/uv/) or pip | `uv venv && uv pip install -e 'cuecordia_ai[dev]'` |
 | Website logic tests | Node.js ≥ 18 | – |
 | ROS 2 simulation | Docker Desktop | steps below |
+| Reinforcement-learning experiment (optional; pulls in PyTorch, the environment grows to about 900 MB) | the `cuecordia_ai` environment | `uv pip install -r reinforcement_learning/requirements.txt` |
 
 ## Tested host
 
@@ -38,7 +39,7 @@ are fully functional.
 3. Build and test the ROS workspace:
    ```bash
    scripts/cuecordia.sh build
-   scripts/cuecordia.sh test      # 33 tests incl. headless simulation + Nav2 (~1–2 min)
+   scripts/cuecordia.sh test      # 63 tests incl. headless simulation + Nav2 (a few minutes)
    ```
 4. Run the simulation:
    ```bash

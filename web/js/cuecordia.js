@@ -51,6 +51,7 @@ const GO_VERBS = ['go', 'move', 'head', 'drive', 'navigate', 'take me', 'bring m
 const QUALIFIERS = [['nearest', ['nearest', 'closest', 'nearby']], ['left', ['left']], ['right', ['right']],
   ['deictic', ['that', 'this', 'there', 'over there', 'yonder', 'those']]];
 const CATEGORIES = [['table', ['table', 'tables', 'desk']], ['room', ['room', 'rooms']]];
+const NEGATION = /\b(not|dont|never|cant|wont|avoid|except|anywhere but)\b|n't\b/;    // also "don't", "isn't", ...
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRe = new Map();
@@ -132,6 +133,7 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0) {
     return obs;
   };
   if (has(s, STOP)) return done('stop', q.specific);
+  if (NEGATION.test(s)) return done('unknown', q.unknown);   // "don't go to the kitchen" is not a command to go there
   if (has(s, COME_HERE)) return done('come_here', q.specific);
   if (has(s, COME_BACK)) return done('come_back', q.specific, 'home');
 
