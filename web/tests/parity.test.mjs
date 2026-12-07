@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { classifyGesture, estimateHead, fuse, indexLocations, parseSpeech, seqRatio } from '../js/cuecordia.js';
+import { classifyGesture, detectLanguage, estimateHead, fuse, indexLocations, parseSpeech, seqRatio } from '../js/cuecordia.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const fx = read('./fixtures.json');
@@ -29,12 +29,16 @@ test('difflib ratio matches Python on known values', () => {
 
 test(`speech parser: ${fx.speech.length} cases`, () => {
   for (const c of fx.speech) {
-    const got = parseSpeech(c.text, locs, cfg, c.asr);
+    const got = parseSpeech(c.text, locs, cfg, c.asr, c.lang);
     const exp = c.expected;
-    const msg = JSON.stringify(c.text);
+    const msg = `${c.lang || 'en'} ${JSON.stringify(c.text)}`;
     for (const k of ['available', 'transcript', 'action', 'target', 'qualifier']) assert.equal(got[k], exp[k], `${msg} ${k}`);
     close(got.confidence, exp.confidence, 1e-9, `${msg} confidence`);
   }
+});
+
+test(`language detection: ${fx.detect.length} cases`, () => {
+  for (const c of fx.detect) assert.equal(detectLanguage(c.text, locs, cfg, c.preferred), c.expected, `${c.preferred} ${JSON.stringify(c.text)}`);
 });
 
 test(`gesture classifier: ${fx.gesture.length} cases`, () => {

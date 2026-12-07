@@ -219,7 +219,7 @@ How the website stays identical to the Python code:
 flowchart LR
     py["cuecordia_ai<br/>(Python)"] --> b["scripts/build_web_data.py"]
     b --> d["web/data/*.json<br/>world, config, scenarios, results"]
-    b --> fx["web/tests/fixtures.json<br/>708 input → expected output cases"]
+    b --> fx["web/tests/fixtures.json<br/>2,620 input → expected output cases"]
     js["web/js/cuecordia.js<br/>(JavaScript port)"] --> t{"node --test<br/>parity tests"}
     fx --> t
     t -->|pass| pages["GitHub Pages<br/>deploy"]
@@ -368,7 +368,7 @@ See [installation.md](installation.md).
 | D10 | SLAM map frame = robot start pose; tour converts goals, `compare_maps --offset` converts the map | slam_toolbox ignores `map_start_pose` when mapping from scratch (observed). |
 | D11 | Browser viewer via TigerVNC + noVNC inside the container (`scripts/cuecordia.sh view`) | No X server or GPU on macOS Docker; works in any browser with zero host installs. |
 | D12 | `cuecordia_ai` is ROS-free and all thresholds live in one JSON file shared with the website | Testable on the host in < 1 s; the website and ROS nodes cannot drift from the reference. |
-| D13 | Website runs fusion client-side from a JS port, checked against 708 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
+| D13 | Website runs fusion client-side from a JS port, checked against 2,620 Python-generated fixtures | Zero latency, static hosting, no server to run; parity tests make the port trustworthy. |
 | D14 | Website driving uses a 0.1 m grid A* with 0.32 m inflation, not Nav2 | Nav2 cannot run in a browser; the page says so. Nav2 numbers come only from the Gazebo runs. |
 | D15 | Head pose is closed-form from five face landmarks, not solvePnP | No camera calibration needed and exact on the synthetic face model; ignores roll and lens distortion. |
 | D16 | ROS nodes import `cuecordia_ai` via `PYTHONPATH=/cuecordia/cuecordia_ai` in the image instead of a colcon package | Keeps one copy of the code, usable both on the host (venv) and in the container. |
@@ -381,3 +381,5 @@ See [installation.md](installation.md).
 | D23 | The reinforcement-learning experiment uses its own small 2D kinematic world, not Gazebo | Training needs millions of steps; Gazebo here runs at about real time. The price: the result says nothing direct about the simulated robot. |
 | D24 | No learned policy on the robot | The tuned gap follower collided less than PPO in every test condition ([R1](experiments.md#r1-reinforcement-learning-for-local-navigation-phase-5)). |
 | D25 | On the website, someone who has not moved for 3 s is driven around; if there is no way round, the robot backs off (a walker may be waiting for the robot) or says someone is in the only way | Mutual yielding froze both for good: the walker waited for the robot, the robot for the walker. The user is an obstacle too. This is the website's planner; Nav2 in the simulator is unchanged. |
+| D26 | Six languages (English, Vietnamese, Mandarin, Spanish, French, Hindi), as word lists in `languages.json` read by Python and the website; the person picks the language and accent | The browser recogniser needs the language set in advance. Lists are small, readable and testable. They were written without native-speaker review. "stop" is understood in every language. |
+| D27 | Hearing stays with the browser's recogniser; the website only picks the accent and, when the best guess is not a command, takes the next guess that is (with less confidence, never skipping past a "don't") | No download and quick replies. How well quiet, loud, noisy or accented speech is heard is the recogniser's; it has not been measured here. Whisper in the browser is the fallback if it proves too weak. |

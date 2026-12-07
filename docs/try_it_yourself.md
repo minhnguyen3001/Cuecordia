@@ -21,7 +21,9 @@ python3 -m http.server 8000 --directory web     # then open http://localhost:800
 ```
 Type or say an instruction (or click an example), pick what your hand and gaze do, or turn on your camera.
 The robot responds by itself as soon as your signals settle: it drives, or asks which place you meant.
-Enter or **Send again** repeats an instruction. The moon/sun button switches between light and dark themes.
+Enter or **Send again** repeats an instruction (Enter also skips the short wait after typing).
+Questions ("where is the kitchen?"), "later" and "don't" never start a move, and typing "don't" while the robot is
+driving stops it. The moon/sun button switches between light and dark themes.
 Things to try:
 - "Go to the nearest table" with your hand down, then drag yourself or the robot: the guess changes.
 - Choose **Point**, drag the teal handle at the other table: the robot asks instead of guessing.
@@ -116,6 +118,26 @@ The scenario plays once (`period:=<seconds>` sets when). To instruct again, play
 
 Answers are read cautiously: a place name or "yes" (when one place was offered) is acted on; "no", "not the
 kitchen", two places at once or anything unclear make the robot stay or ask again; "stop" always stops.
+
+## 7. Talking to the website in other languages
+
+Pick the language and accent above the text box, then press the microphone (Chrome, Edge or Safari) or type.
+
+| Language | To the kitchen | Stop |
+|---|---|---|
+| English | Go to the kitchen | stop |
+| Tiếng Việt | Đi đến nhà bếp | dừng lại |
+| 中文 | 去厨房 | 停下 |
+| Español | Ve a la cocina | detente |
+| Français | Va à la cuisine | arrête |
+| हिन्दी | रसोई में जाओ | रुको |
+
+- The robot **answers in English**, and its questions are answered by clicking.
+- The word lists are in `cuecordia_ai/cuecordia_ai/languages.json`. Add a phrase there, then run
+  `.venv/bin/python scripts/build_web_data.py` and both test commands.
+- How well it hears depends on your browser's recogniser and microphone. **This has not been measured.** To check it,
+  say the two sentences above at a quiet, normal and loud voice, then again with music or talk in the room, and note
+  which ones appear correctly in the text box.
 
 ## Troubleshooting
 

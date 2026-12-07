@@ -1,35 +1,44 @@
 """Turn a transcript into a structured command (offline, grammar-based).
 
-Works on typed text or any ASR transcript. The ASR's own confidence (if any) is multiplied by a
+Works on typed text or any ASR transcript, in the languages listed in languages.json. The ASR's own confidence (if any) is multiplied by a
 parse-quality factor: a fully resolved command keeps it, a vague or unparsed one is discounted.
 """
 import difflib
+import json
+import pathlib
 import re
+import unicodedata
 from typing import Dict, List, Optional, Tuple
 
 from cuecordia_ai.types import SpeechObservation
 from cuecordia_ai.world import Location
 
-STOP = ['stop', 'halt', 'freeze', 'wait', 'hold on', "don't move", 'dont move', 'stay']
-COME_HERE = ['come here', 'come to me', 'over here', 'come closer', 'here please']
-COME_BACK = ['come back', 'go back', 'return', 'go home', 'back to base', 'back to the dock']
-FORWARD = ['move forward', 'go forward', 'forward', 'go ahead', 'straight ahead']
-BACKWARD = ['move backward', 'move backwards', 'go backward', 'go backwards', 'back up', 'reverse', 'backward', 'backwards']
-GO_VERBS = ['go', 'move', 'head', 'drive', 'navigate', 'take me', 'bring me', 'show me', 'find', 'visit']
-QUALIFIERS = {'nearest': ['nearest', 'closest', 'nearby'], 'left': ['left'], 'right': ['right'],
-              'deictic': ['that', 'this', 'there', 'over there', 'yonder', 'those']}
-CATEGORIES = {'table': ['table', 'tables', 'desk'], 'room': ['room', 'rooms']}
-NEGATION = re.compile(r"\b(not|dont|never|cant|wont|avoid|except|anywhere but)\b|n't\b")   # also "don't", "isn't", ...
+# Command words per language (languages.json). English place names stay in locations.yaml.
+LANGUAGES = json.loads(pathlib.Path(__file__).with_name('languages.json').read_text(encoding='utf-8'))
+CATEGORIES = LANGUAGES['en']['categories']                # also used to build study scenes (dataset.py)
+NEGATION = re.compile(r"\b(%s)\b|n't\b" % '|'.join(LANGUAGES['en']['negation']))     # also "don't", "isn't", ...
 
 
-def normalize(text: str) -> str:
-    text = text.lower().replace('’', "'")
-    text = re.sub(r"[^a-z' ]+", ' ', text)
-    return re.sub(r'\s+', ' ', text).strip()
+def normalize(text: str, lang: str = 'en') -> str:
+    if lang == 'en':
+        text = text.lower().replace('’', "'")
+        text = re.sub(r"[^a-z' ]+", ' ', text)
+    else:
+        text = unicodedata.normalize('NFC', text).lower()
+        # letters and combining marks only: Vietnamese, Hindi and Chinese need both, apostrophes split ("l'ouest")
+        text = ''.join(c if unicodedata.category(c)[0] in 'LM' else ' ' for c in text)
+        text = text.replace('\u093c', '')           # Hindi dot below: written or left out freely
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text.replace(' ', '') if lang == 'zh' else text      # Chinese is written without spaces
 
 
-def _has(text: str, phrases: List[str]) -> bool:
-    return any(re.search(rf'\b{re.escape(p)}\b', text) for p in phrases)
+def _has(text: str, phrases: List[str], lang: str = 'en') -> bool:
+    if lang == 'en':
+        return any(re.search(rf'\b{re.escape(p)}\b', text) for p in phrases)
+    if lang == 'zh':
+        return any(p in text for p in phrases)
+    padded = f' {text} '                              # \b is unreliable next to Hindi vowel signs
+    return any(f' {normalize(p, lang)} ' in padded for p in phrases)
 
 
 def _fuzzy_alias(text: str, aliases: Dict[str, str], ratio: float) -> Optional[str]:
@@ -44,48 +53,103 @@ def _fuzzy_alias(text: str, aliases: Dict[str, str], ratio: float) -> Optional[s
     return best
 
 
-def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: float = 1.0) -> SpeechObservation:
-    s = normalize(text)
+_VIETNAMESE = re.compile('[\u0103\u0111\u01a1\u01b0\u1ea0-\u1ef9]')      # letters Spanish, French and English never use
+
+
+def blocks_action(text: str, lang: str = 'en') -> bool:
+    """Says what not to do, asks a question, or means some other time."""
+    s = normalize(text, lang)
+    if NEGATION.search(s) if lang == 'en' else _has(s, LANGUAGES[lang]['negation'], lang):
+        return True
+    return ('\u00bf' in text and lang == 'es') or _has(s, LANGUAGES[lang]['not_a_request'], lang)
+
+
+def detect_language(text: str, locations: Dict[str, Location], preferred: str = 'en') -> str:
+    """Which language the words are in, so that nobody has to pick it before typing.
+
+    Scripts settle Hindi, Chinese and most Vietnamese. Otherwise the language whose listed words cover most of the
+    sentence wins; a tie, or no known word at all, keeps `preferred`.
+    """
+    low = unicodedata.normalize('NFC', text).lower()
+    if re.search('[\u0900-\u097f]', low):
+        return 'hi'
+    if re.search('[\u4e00-\u9fff]', low):
+        return 'zh'
+    if _VIETNAMESE.search(low):
+        return 'vi'
+
+    def covered(lang: str) -> int:
+        words = LANGUAGES[lang]
+        phrases = [p for k, v in words.items() if isinstance(v, list) for p in v]
+        phrases += [p for group in ('qualifiers', 'categories', 'places') for ps in words[group].values() for p in ps]
+        if lang == 'en':
+            phrases += [a for loc in locations.values() for a in loc.aliases]
+        s = normalize(text, lang)
+        return sum(len(p) for p in set(phrases) if _has(s, [p], lang))
+
+    scores = {lang: covered(lang) for lang in ('en', 'vi', 'es', 'fr')}
+    best = max(scores, key=scores.get)
+    return preferred if scores.get(preferred, 0) == scores[best] else best
+
+
+def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: float = 1.0,
+          lang: str = 'en') -> SpeechObservation:
+    s = normalize(text, lang)
+    words = LANGUAGES[lang]
     sc = cfg['speech']
     q = sc['quality']
     obs = SpeechObservation(available=bool(s), transcript=text)
     if not s:
         return obs
 
+    def has(phrases: List[str]) -> bool:
+        return _has(s, phrases, lang)
+
+    def is_all(phrases: List[str]) -> bool:            # words that count only when they are the whole sentence
+        return s in [normalize(p, lang) for p in phrases]
+
     def done(action: str, quality: float, target: str = '', qualifier: str = '') -> SpeechObservation:
         obs.action, obs.target, obs.qualifier = action, target, qualifier
         obs.confidence = round(max(0.0, min(1.0, asr_confidence * quality)), 4)
         return obs
 
-    # Safety first: any stop word wins, even inside a longer sentence ("no, stop!").
-    if _has(s, STOP):
+    # Safety first: any stop word wins, even inside a longer sentence ("no, stop!"). "stop" counts in every language.
+    if has(words['stop']) or is_all(words['stop_alone']) or re.search(r'(?<![a-z])stop(?![a-z])', text.lower()):
         return done('stop', q['specific'])
-    if NEGATION.search(s):                              # "don't go to the kitchen" is not a command to go there
+    # "don't go to the kitchen", "where is the kitchen?" and "go later" are not commands to go there now
+    if blocks_action(text, lang):
         return done('unknown', q['unknown'])
-    if _has(s, COME_HERE):
+    if has(words['come_here']) or is_all(words['come_here_alone']):
         return done('come_here', q['specific'])
-    if _has(s, COME_BACK):
-        return done('come_back', q['specific'], target='home')
 
     # Specific places: longest alias first so "kitchen table" beats "kitchen".
-    aliases = {a: loc.key for loc in locations.values() for a in loc.aliases}
-    for alias in sorted(aliases, key=len, reverse=True):
-        if re.search(rf'\b{re.escape(alias)}\b', s):
-            return done('go_to', q['specific'], target=aliases[alias])
+    if lang == 'en':
+        aliases = {a: loc.key for loc in locations.values() for a in loc.aliases}
+    else:
+        aliases = {a: key for key, names in words['places'].items() for a in names if key in locations}
+    place = next((aliases[a] for a in sorted(aliases, key=len, reverse=True) if has([a])), '')
+    # "go back to the kitchen" names where; "go back" and "go back to base" mean the dock
+    if has(words['come_back']) or is_all(words['come_back_alone']):
+        if place in ('', 'home'):
+            return done('come_back', q['specific'], target='home')
+    if place:
+        return done('go_to', q['specific'], target=place)
 
-    qualifier = next((name for name, words in QUALIFIERS.items() if _has(s, words)), '')
-    category = next((name for name, words in CATEGORIES.items() if _has(s, words)), '')
-    wants_to_go = _has(s, GO_VERBS)
+    qualifier = next((name for name, w in words['qualifiers'].items() if has(w)), '')
+    category = next((name for name, w in words['categories'].items() if has(w)), '')
+    wants_to_go = has(words['go_verbs'])
 
-    if category:
+    # outside English a bare "table" is too easily another word (Vietnamese "bàn" also means "discuss")
+    if category and (lang == 'en' or wants_to_go or qualifier in ('nearest', 'left', 'right')):
         quality = q['qualified'] if qualifier in ('nearest', 'left', 'right') else q['vague']
         return done('go_to', quality, target=category, qualifier=qualifier)
-    if _has(s, FORWARD):
+    if has(words['forward']):
         return done('move_forward', q['specific'])
-    if _has(s, BACKWARD):
+    if has(words['backward']):
         return done('move_backward', q['specific'])
 
-    fuzzy = _fuzzy_alias(s, aliases, sc['fuzzy_ratio'])
+    # shortcut: misspellings are forgiven in English only; the other lists need exact words
+    fuzzy = _fuzzy_alias(s, aliases, sc['fuzzy_ratio']) if lang == 'en' else None
     if fuzzy:
         return done('go_to', q['specific'] * sc['fuzzy_penalty'], target=fuzzy)
     if wants_to_go and qualifier == 'deictic':          # "go over there"

@@ -48,7 +48,7 @@ test('someone standing in the only doorway: the robot says so, keeps its distanc
   const run = drive([-3.0, -1.5], place('living_room'), [blocker], { seconds: 20 });
   assert.ok(!run.arrived);
   assert.ok(run.closest >= 0.4, `came within ${run.closest.toFixed(2)} m`);
-  assert.match(run.statuses.at(-1), /only way/);
+  assert.match(run.statuses.at(-1), /^Someone is standing in the only way/);
   const after = drive([run.env.robot.x, run.env.robot.y], place('living_room'), []);
   assert.ok(after.arrived);
 });
@@ -74,7 +74,7 @@ test('the user standing in a doorway or on the destination is reported as standi
   for (const [user, goal] of [[{ x: 3.45, y: -1.15 }, 'meeting_room'], [{ x: -2.25, y: 2.15 }, 'table_right']]) {
     const run = drive([-0.45, -1.45], place(goal), [], { person: user, seconds: 30 });
     assert.ok(!run.arrived);
-    assert.match(run.statuses.at(-1), /only way/, goal);
+    assert.match(run.statuses.at(-1), /^You are standing in the only way/, goal);
     assert.ok(run.closest >= 0.4, `came within ${run.closest.toFixed(2)} m`);
   }
 });

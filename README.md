@@ -37,6 +37,9 @@
 
 ## How it works
 
+You can instruct the [live demo](https://minhnguyen3001.github.io/Cuecordia/) in English, Vietnamese, Mandarin,
+Spanish, French or Hindi ([how](docs/try_it_yourself.md#7-talking-to-the-website-in-other-languages)).
+
 Each signal (🗣️ speech, 👉 pointing, 👀 gaze) becomes a probability for every place in the house, weighted by
 how reliably it was sensed. The robot combines them and makes one of three decisions:
 
@@ -59,7 +62,7 @@ flowchart LR
 ```
 
 The decision logic is plain Python (`cuecordia_ai/`); ROS 2 nodes wrap it, and the website runs a JavaScript port
-checked against the Python on 708 shared test cases. Diagrams, UML and design decisions: [docs/architecture.md](docs/architecture.md).
+checked against the Python on 2,620 shared test cases. Diagrams, UML and design decisions: [docs/architecture.md](docs/architecture.md).
 
 ## Quick start
 
@@ -116,7 +119,9 @@ docs/            guides, system design, experiments
 ## Limitations
 
 Simulation only: pedestrians are moving boxes and gesture/gaze data is synthetic. Speech is typed or uses the
-browser's recognizer. The website drives with a simplified planner; Nav2 runs only in the simulation.
+browser's recognizer, whose accuracy with noise or accents has not been measured. The non-English word lists have not
+been checked by native speakers, and the robot replies in English. The website drives with a simplified planner;
+Nav2 runs only in the simulation.
 
 ## License
 

@@ -111,8 +111,10 @@ function reroute(nav, { robot: r, grid, world }, obstacles) {
     }
   }
   nav.waiting = true;
-  return toGoal(discs.filter((_, i) => obstacles[i].still))
-    ? `Waiting for someone to pass on the way to ${nav.name}.`
+  const without = (gone) => toGoal(discs.filter((_, i) => obstacles[i].still && !gone(obstacles[i])));
+  if (without(() => false)) return `Waiting for someone to pass on the way to ${nav.name}.`;
+  return without((o) => !o.walker)          // the user is the one obstacle that is not a walker
+    ? `You are standing in the only way to ${nav.name}. Move yourself on the map and the robot will go on.`
     : `Someone is standing in the only way to ${nav.name}. Waiting for them to move.`;
 }
 

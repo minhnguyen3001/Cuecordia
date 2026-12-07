@@ -42,20 +42,11 @@ export function indexLocations(world) {
 }
 
 // ---------- speech ----------
-const STOP = ['stop', 'halt', 'freeze', 'wait', 'hold on', "don't move", 'dont move', 'stay'];
-const COME_HERE = ['come here', 'come to me', 'over here', 'come closer', 'here please'];
-const COME_BACK = ['come back', 'go back', 'return', 'go home', 'back to base', 'back to the dock'];
-const FORWARD = ['move forward', 'go forward', 'forward', 'go ahead', 'straight ahead'];
-const BACKWARD = ['move backward', 'move backwards', 'go backward', 'go backwards', 'back up', 'reverse', 'backward', 'backwards'];
-const GO_VERBS = ['go', 'move', 'head', 'drive', 'navigate', 'take me', 'bring me', 'show me', 'find', 'visit'];
-const QUALIFIERS = [['nearest', ['nearest', 'closest', 'nearby']], ['left', ['left']], ['right', ['right']],
-  ['deictic', ['that', 'this', 'there', 'over there', 'yonder', 'those']]];
-const CATEGORIES = [['table', ['table', 'tables', 'desk']], ['room', ['room', 'rooms']]];
-const NEGATION = /\b(not|dont|never|cant|wont|avoid|except|anywhere but)\b|n't\b/;    // also "don't", "isn't", ...
-
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRe = new Map();
-function has(text, phrases) {
+function has(text, phrases, lang = 'en') {
+  if (lang === 'zh') return phrases.some((p) => text.includes(p));
+  if (lang !== 'en') return phrases.some((p) => ` ${text} `.includes(` ${normalize(p, lang)} `));   // \b is ASCII-only
   return phrases.some((p) => {
     let re = wordRe.get(p);
     if (!re) { re = new RegExp(`\\b${esc(p)}\\b`); wordRe.set(p, re); }
@@ -63,8 +54,14 @@ function has(text, phrases) {
   });
 }
 
-export function normalize(text) {
-  return text.toLowerCase().replace(/’/g, "'").replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+export function normalize(text, lang = 'en') {
+  const t = lang === 'en'
+    ? text.toLowerCase().replace(/’/g, "'").replace(/[^a-z' ]+/g, ' ')
+    // letters and combining marks only: Vietnamese, Hindi and Chinese need both, apostrophes split ("l'ouest")
+    : text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}]+/gu, ' ');
+  // the Hindi dot below (nukta) is written or left out freely
+  const out = (lang === 'en' ? t : t.replace(/\u093c/g, '')).replace(/\s+/g, ' ').trim();
+  return lang === 'zh' ? out.replace(/ /g, '') : out;      // Chinese is written without spaces
 }
 
 /** difflib.SequenceMatcher(None, a, b).ratio() for short strings (no autojunk). */
@@ -123,37 +120,84 @@ function fuzzyAlias(text, aliases, ratio) {
   return best;
 }
 
-export function parseSpeech(text, locs, cfg, asrConfidence = 1.0) {
-  const s = normalize(text);
+export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
+  const s = normalize(text, lang);
+  const words = cfg.languages[lang];
   const sc = cfg.speech, q = sc.quality;
   const obs = { available: s.length > 0, transcript: text, action: 'unknown', target: '', qualifier: '', confidence: 0 };
   if (!s) return obs;
+  const hears = (phrases) => has(s, phrases, lang);
+  const isAll = (phrases) => phrases.some((p) => normalize(p, lang) === s);   // only as the whole sentence
   const done = (action, quality, target = '', qualifier = '') => {
     Object.assign(obs, { action, target, qualifier, confidence: round(Math.max(0, Math.min(1, asrConfidence * quality)), 4) });
     return obs;
   };
-  if (has(s, STOP)) return done('stop', q.specific);
-  if (NEGATION.test(s)) return done('unknown', q.unknown);   // "don't go to the kitchen" is not a command to go there
-  if (has(s, COME_HERE)) return done('come_here', q.specific);
-  if (has(s, COME_BACK)) return done('come_back', q.specific, 'home');
+  // Safety first: any stop word wins. "stop" counts in every language.
+  if (hears(words.stop) || isAll(words.stop_alone)
+    || /(?<![a-z])stop(?![a-z])/.test(text.toLowerCase())) return done('stop', q.specific);
+  // "don't go to the kitchen", "where is the kitchen?" and "go later" are not commands to go there now
+  if (blocksAction(text, cfg, lang)) return done('unknown', q.unknown);
+  if (hears(words.come_here) || isAll(words.come_here_alone)) return done('come_here', q.specific);
 
-  const aliases = aliasMap(locs);
-  const byLength = [...aliases.keys()].sort((a, b) => b.length - a.length);
-  for (const alias of byLength) if (has(s, [alias])) return done('go_to', q.specific, aliases.get(alias));
+  const aliases = lang === 'en' ? aliasMap(locs)
+    : new Map(Object.entries(words.places).flatMap(([key, names]) => (locs.has(key) ? names.map((n) => [n, key]) : [])));
+  const found = [...aliases.keys()].sort((a, b) => b.length - a.length).find((a) => hears([a]));
+  const place = found ? aliases.get(found) : '';
+  // "go back to the kitchen" names where; "go back" and "go back to base" mean the dock
+  if ((hears(words.come_back) || isAll(words.come_back_alone)) && (place === '' || place === 'home')) {
+    return done('come_back', q.specific, 'home');
+  }
+  if (place) return done('go_to', q.specific, place);
 
-  const qualifier = (QUALIFIERS.find(([, w]) => has(s, w)) || [''])[0];
-  const category = (CATEGORIES.find(([, w]) => has(s, w)) || [''])[0];
-  const wantsToGo = has(s, GO_VERBS);
-  if (category) {
-    const quality = ['nearest', 'left', 'right'].includes(qualifier) ? q.qualified : q.vague;
+  const qualifier = (Object.entries(words.qualifiers).find(([, w]) => hears(w)) || [''])[0];
+  const category = (Object.entries(words.categories).find(([, w]) => hears(w)) || [''])[0];
+  const wantsToGo = hears(words.go_verbs);
+  // outside English a bare "table" is too easily another word (Vietnamese "bàn" also means "discuss")
+  const sided = ['nearest', 'left', 'right'].includes(qualifier);
+  if (category && (lang === 'en' || wantsToGo || sided)) {
+    const quality = sided ? q.qualified : q.vague;
     return done('go_to', quality, category, qualifier);
   }
-  if (has(s, FORWARD)) return done('move_forward', q.specific);
-  if (has(s, BACKWARD)) return done('move_backward', q.specific);
-  const fuzzy = fuzzyAlias(s, aliases, sc.fuzzy_ratio);
+  if (hears(words.forward)) return done('move_forward', q.specific);
+  if (hears(words.backward)) return done('move_backward', q.specific);
+  const fuzzy = lang === 'en' ? fuzzyAlias(s, aliases, sc.fuzzy_ratio) : null;   // misspellings: English only
   if (fuzzy) return done('go_to', q.specific * sc.fuzzy_penalty, fuzzy);
   if (wantsToGo && qualifier === 'deictic') return done('go_to', q.vague, '', 'deictic');
   return done('unknown', q.unknown);
+}
+
+const VIETNAMESE = /[\u0103\u0111\u01a1\u01b0\u1ea0-\u1ef9]/;   // letters Spanish, French and English never use
+
+/** Which language the words are in, so that nobody has to pick it before typing. Mirrors detect_language. */
+export function detectLanguage(text, locs, cfg, preferred = 'en') {
+  const low = text.normalize('NFC').toLowerCase();
+  if (/[\u0900-\u097f]/.test(low)) return 'hi';
+  if (/[\u4e00-\u9fff]/.test(low)) return 'zh';
+  if (VIETNAMESE.test(low)) return 'vi';
+  const covered = (lang) => {
+    const w = cfg.languages[lang];
+    const phrases = new Set(Object.values(w).filter(Array.isArray).flat()
+      .concat(['qualifiers', 'categories', 'places'].flatMap((g) => Object.values(w[g]).flat()))
+      .concat(lang === 'en' ? [...aliasMap(locs).keys()] : []));
+    const s = normalize(text, lang);
+    return [...phrases].reduce((n, p) => n + (has(s, [p], lang) ? p.length : 0), 0);
+  };
+  const scores = Object.fromEntries(['en', 'vi', 'es', 'fr'].map((l) => [l, covered(l)]));
+  const best = Object.keys(scores).reduce((a, b) => (scores[b] > scores[a] ? b : a));
+  return (scores[preferred] ?? 0) === scores[best] ? preferred : best;
+}
+
+/** Does the sentence say what not to do? */
+export function negates(text, cfg, lang = 'en') {
+  const n = normalize(text, lang), words = cfg.languages[lang].negation;
+  return lang === 'en' ? has(n, words) || /n't\b/.test(n) : has(n, words, lang);
+}
+
+/** Says what not to do, asks a question, or means some other time. Mirrors blocks_action. */
+export function blocksAction(text, cfg, lang = 'en') {
+  const n = normalize(text, lang), words = cfg.languages[lang];
+  if (negates(text, cfg, lang)) return true;
+  return (lang === 'es' && text.includes('\u00bf')) || has(n, words.not_a_request, lang);
 }
 
 // ---------- gesture (21 hand landmarks, unmirrored camera, x right, y down, z away) ----------

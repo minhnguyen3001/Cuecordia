@@ -14,9 +14,21 @@
   <link rel="modulepreload" href="js/cuecordia.js">
   <link rel="modulepreload" href="js/planner.js">
   <link rel="modulepreload" href="js/drive.js">
+  <link rel="modulepreload" href="js/phrases.js">
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="hand-none" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><g transform="rotate(180 24 24)"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15 36 6 27"/><path d="M15.200 30v-9M21.800 30V18M28.400 30V19M34 30v-8"/></g></g></symbol>
+    <symbol id="hand-point" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><g transform="rotate(-90 24 24)"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15.500 30V5"/><path d="M21.800 29v-5M28 29v-4M34 29.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></g></symbol>
+    <symbol id="hand-stop" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15 36 6 27"/><path d="M15.200 30V11M21.800 30V5M28.400 30V7M34.500 30V13"/></g></symbol>
+    <symbol id="hand-come_here" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M18 30 10 7M25 30 30 6M30.500 30v-4M35 30.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></symbol>
+    <symbol id="hand-move_forward" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15.500 30V5"/><path d="M21.800 29v-5M28 29v-4M34 29.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></symbol>
+    <symbol id="hand-move_backward" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="4.600" stroke-linecap="round" fill="none"><g transform="rotate(180 24 24)"><path d="M13 28h23v7c0 6-5 10-11.500 10S13 41 13 35z" fill="currentColor" stroke="none"/><path d="M15.500 30V5"/><path d="M21.800 29v-5M28 29v-4M34 29.500v-3"/><path d="M15.500 36 24 32" stroke="var(--sheet)" stroke-width="7"/><path d="M15.500 36 24 32"/></g></g></symbol>
+    <symbol id="gaze-robot" viewBox="0 0 48 48"><g stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="24" cy="24" r="18" stroke-width="3"/><g fill="currentColor" stroke="none"><circle cx="17.5" cy="20" r="3"/><circle cx="30.5" cy="20" r="3"/></g><path d="M24 22v8M18 35h12" stroke-width="3"/></g></symbol>
+    <symbol id="gaze-away" viewBox="0 0 48 48"><g stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="18" cy="24" r="15" stroke-width="3"/><g fill="currentColor" stroke="none"><circle cx="21" cy="19" r="2.8"/><circle cx="29" cy="19" r="2.2"/></g><path d="M28 23l3 6h-4M21 33h8" stroke-width="2.500"/><path d="M36 24h10m-4-4.500 4.500 4.500-4.500 4.500" stroke-width="3"/></g></symbol>
+    <symbol id="gaze-hidden" viewBox="0 0 48 48"><g stroke="currentColor" stroke-linecap="round" fill="none"><circle cx="24" cy="24" r="18" stroke-width="3" stroke-dasharray="5 5"/><path d="M10 38 38 10" stroke-width="3.500"/></g></symbol>
+  </svg>
   <a class="skip" href="#say">Skip to the controls</a>
   <header class="masthead">
     <a class="wordmark" href="#top" aria-label="Cuecordia, back to the top">
@@ -53,38 +65,62 @@
       <div class="console">
         <form id="say-form" class="block" autocomplete="off">
           <label for="say" class="block-title">Say something</label>
+          <label class="lang"><span>Microphone language and accent</span>
+            <select id="lang">
+              <optgroup label="English">
+                <option value="en-US">English (United States)</option>
+                <option value="en-GB">English (United Kingdom)</option>
+                <option value="en-IN">English (India)</option>
+                <option value="en-AU">English (Australia)</option>
+                <option value="en-SG">English (Singapore)</option>
+                <option value="en-PH">English (Philippines)</option>
+                <option value="en-NG">English (Nigeria)</option>
+                <option value="en-ZA">English (South Africa)</option>
+              </optgroup>
+              <option value="vi-VN">Tiếng Việt</option>
+              <option value="zh-CN">中文（普通话）</option>
+              <optgroup label="Español">
+                <option value="es-ES">Español (España)</option>
+                <option value="es-MX">Español (México)</option>
+                <option value="es-US">Español (Estados Unidos)</option>
+                <option value="es-AR">Español (Argentina)</option>
+              </optgroup>
+              <optgroup label="Français">
+                <option value="fr-FR">Français (France)</option>
+                <option value="fr-CA">Français (Canada)</option>
+              </optgroup>
+              <option value="hi-IN">हिन्दी</option>
+            </select>
+          </label>
           <div class="say-row">
             <input id="say" name="say" type="text" placeholder="Go to the nearest table" spellcheck="false">
             <button type="button" id="mic" class="icon-btn" aria-label="Speak instead of typing" aria-pressed="false" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
             </button>
           </div>
-          <div class="examples" aria-label="Example phrases">
-            <button type="button" data-say="Go to the kitchen">Go to the kitchen</button>
-            <button type="button" data-say="Go to the nearest table">Go to the nearest table</button>
-            <button type="button" data-say="Go over there">Go over there</button>
-            <button type="button" data-say="Come here">Come here</button>
-          </div>
+          <div class="examples" id="examples" aria-label="Example phrases"></div>
+          <p class="fine" id="lang-note"></p>
+          <p class="fine mic-tip" hidden>Speak normally, close to the microphone. In a noisy room come closer or use a headset.</p>
         </form>
 
         <fieldset class="block seg" id="hand">
           <legend class="block-title">Your hand</legend>
           <div class="seg-row">
-            <label><input type="radio" name="hand" value="none" checked><span>Down</span></label>
-            <label><input type="radio" name="hand" value="point"><span>Point</span></label>
-            <label><input type="radio" name="hand" value="stop"><span>Palm up</span></label>
-            <label><input type="radio" name="hand" value="come_here"><span>Beckon</span></label>
-            <label><input type="radio" name="hand" value="move_forward"><span>Finger up</span></label>
-            <label><input type="radio" name="hand" value="move_backward"><span>Finger down</span></label>
+            <label><input type="radio" name="hand" value="none" checked><span><svg aria-hidden="true"><use href="#hand-none"/></svg><b>Down</b><small>no signal</small></span></label>
+            <label><input type="radio" name="hand" value="point"><span><svg aria-hidden="true"><use href="#hand-point"/></svg><b>Point</b><small>index finger, sideways</small></span></label>
+            <label><input type="radio" name="hand" value="stop"><span><svg aria-hidden="true"><use href="#hand-stop"/></svg><b>Stop</b><small>open palm, fingers up</small></span></label>
+            <label><input type="radio" name="hand" value="come_here"><span><svg aria-hidden="true"><use href="#hand-come_here"/></svg><b>Come here</b><small>two fingers, V shape</small></span></label>
+            <label><input type="radio" name="hand" value="move_forward"><span><svg aria-hidden="true"><use href="#hand-move_forward"/></svg><b>Forward</b><small>index finger up</small></span></label>
+            <label><input type="radio" name="hand" value="move_backward"><span><svg aria-hidden="true"><use href="#hand-move_backward"/></svg><b>Back</b><small>index finger down</small></span></label>
           </div>
         </fieldset>
 
         <fieldset class="block seg" id="gaze">
           <legend class="block-title">Your gaze</legend>
           <div class="seg-row">
-            <label><input type="radio" name="gaze" value="robot" checked><span>At the robot</span></label>
-            <label><input type="radio" name="gaze" value="away"><span>Looking away</span></label>
-            <label><input type="radio" name="gaze" value="hidden"><span>Face not visible</span></label>
+            <label><input type="radio" name="gaze" value="robot" checked><span><svg aria-hidden="true"><use href="#gaze-robot"/></svg><b>At the robot</b><small>face the camera</small></span></label>
+            <label><input type="radio" name="gaze" value="away"><span><svg aria-hidden="true"><use href="#gaze-away"/></svg><b>At a place</b><small>turn your head to it</small></span></label>
+            <label><input type="radio" name="gaze" value="hidden"><span><svg aria-hidden="true"><use href="#gaze-hidden"/></svg><b>No face</b><small>gaze is ignored</small></span></label>
           </div>
         </fieldset>
 
@@ -132,14 +168,17 @@
       <p>It then applies these rules, in order:</p>
       <ol class="rules">
         <li><strong>Stop always wins.</strong> A spoken "stop" or a raised palm halts the robot, even if it is not very sure it heard right.</li>
+        <li><strong>"Don't" never moves it.</strong> "Don't go to the kitchen" is not read as an instruction to go there.</li>
         <li><strong>Simple moves need no destination.</strong> "Come here", "come back", forward and backward run straight away, unless a gesture says the opposite.</li>
         <li><strong>Disagreement means asking.</strong> If your words and your pointing lead to different places, the robot asks which one you meant.</li>
         <li><strong>Going needs a clear winner.</strong> The robot acts only if one place is at least 70% likely and 30 points ahead of the next. Otherwise it offers the likely options.</li>
         <li><strong>Pointing alone gets confirmed.</strong> Without a spoken instruction the robot checks before moving.</li>
         <li><strong>Nothing usable means no action.</strong> It says it did not understand and suggests what to say.</li>
       </ol>
+      <p>While driving, the robot walks round anyone who has stood still for three seconds. If they are in the only way,
+        it backs off to let them pass, or tells you it is waiting.</p>
       <p class="fine">This page runs the same decision logic as the robot software, translated to JavaScript and checked
-        against 708 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
+        against 2,620 shared test cases. Driving on this page uses a simplified planner; the full robot runs ROS 2 Jazzy,
         Gazebo Harmonic and the Nav2 navigation stack.</p>
     </section>
 

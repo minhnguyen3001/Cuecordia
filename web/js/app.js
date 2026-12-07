@@ -1,10 +1,11 @@
 // Cuecordia web demo: floor plan, controls, live intent preview, and a simple driving robot.
 import {
   ACTION_TEXT, CLARIFY, EXECUTE, REJECT, classifyGesture, estimateHead, facing, fuse, headFromYaw,
-  indexLocations, noGesture, noHead, noSpeech, parseSpeech, pyFixed, relativeBearing,
+  blocksAction, detectLanguage, indexLocations, negates, noGesture, noHead, noSpeech, parseSpeech, pyFixed, relativeBearing,
 } from './cuecordia.js';
 import { buildGrid, nearestFree, pathLength, plan } from './planner.js';
 import { pedestrianDiscs, stepPedestrians, stepRobot } from './drive.js';
+import { chooseAlternative, EXAMPLES, languageNote } from './phrases.js';
 
 const $ = (s, root = document) => root.querySelector(s);
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -133,7 +134,7 @@ const human = () => ({ x: state.person.x, y: state.person.y, heading: facing([st
 
 function observations() {
   const text = $('#say').value;
-  const speech = text.trim() ? parseSpeech(text, locs, cfg, state.conf.speech) : noSpeech();
+  const speech = text.trim() ? parseSpeech(text, locs, cfg, state.conf.speech, languageOf(text)) : noSpeech();
   if (state.camera) return { speech, gesture: state.camera.gesture, head: state.camera.head };
   const h = human();
   let gesture;
@@ -261,7 +262,7 @@ function renderHalos(obs, est) {
 // ---------------------------------------------------------------- acting on a decision
 // The robot acts once a signal has held still: long enough not to act on half-typed words or a
 // gesture caught mid-motion, short enough to feel immediate. Stop is (almost) instant.
-const SETTLE_MS = { typing: 900, camera: 600, case: 700, click: 450, aim: 450 };
+const SETTLE_MS = { typing: 900, camera: 350, case: 300, click: 80, aim: 200 };
 const auto = { key: '', done: '', timer: 0 };
 // "Won't act" is never announced by itself (it would nag while someone is typing), except for research cases.
 const intentKey = (obs, est, allowReject = false) => (idle(obs) || (est.decision === REJECT && !allowReject) ? ''
@@ -279,7 +280,7 @@ function autoAct(obs, est, kind) {
     if (intentKey(now.obs, now.est, kind === 'case') !== key) return;
     auto.done = key;
     act(now.est);
-  }, stop ? (kind === 'camera' ? 200 : 0) : SETTLE_MS[kind]);
+  }, stop ? (kind === 'camera' ? 100 : 0) : SETTLE_MS[kind]);
 }
 
 function send() {
@@ -446,10 +447,18 @@ function positionBubble() {
 // ---------------------------------------------------------------- controls
 function bindControls() {
   $('#say-form').addEventListener('submit', (e) => { e.preventDefault(); send(); });
-  $('#say').addEventListener('input', () => { leaveCase(); signal('typing'); });
-  for (const b of document.querySelectorAll('[data-say]')) {
-    b.addEventListener('click', () => { $('#say').value = b.dataset.say; leaveCase(); signal('click'); $('#say').focus(); });
-  }
+  // while an input method is still composing a word (Chinese, Hindi, Vietnamese), wait for the finished word
+  $('#say').addEventListener('input', (e) => { if (!e.isComposing) typed(); });
+  $('#say').addEventListener('compositionend', typed);
+  let saved = null;
+  try { saved = localStorage.getItem('cuecordia-lang'); } catch { /* storage unavailable */ }
+  if (saved && $(`#lang option[value="${saved}"]`)) $('#lang').value = saved;
+  showLanguage();
+  $('#lang').addEventListener('change', () => {
+    try { localStorage.setItem('cuecordia-lang', $('#lang').value); } catch { /* the choice lasts this visit */ }
+    $('#say').value = '';
+    leaveCase(); showLanguage(); update();
+  });
   for (const r of document.querySelectorAll('input[name="hand"]')) r.addEventListener('change', () => { setHand(r.value); leaveCase(); signal('click'); });
   for (const r of document.querySelectorAll('input[name="gaze"]')) r.addEventListener('change', () => { setGaze(r.value); leaveCase(); signal('click'); });
   for (const k of ['speech', 'hand', 'face']) {
@@ -549,13 +558,50 @@ function setConf(k, v) {
   update();
 }
 
+function typed() {
+  leaveCase();
+  const text = $('#say').value;
+  // some languages put "don't" after the place, so the robot may have set off already: stop it
+  if (state.nav && negates(text, cfg, languageOf(text))) {
+    halt('Stopped: you said not to. Waiting for the next instruction.');
+    auto.done = '';
+  }
+  signal('typing');
+}
+
+// ---------------------------------------------------------------- language
+const language = () => $('#lang').value.slice(0, 2);            // picked: for the microphone and the examples
+const languageOf = (text) => detectLanguage(text, locs, cfg, language());   // of the words themselves
+
+function showLanguage() {
+  const lang = language(), box = $('#examples');
+  box.replaceChildren(...EXAMPLES[lang].go.map((text) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.lang = $('#lang').value;
+    b.addEventListener('click', () => { $('#say').value = text; leaveCase(); signal('click'); $('#say').focus(); });
+    return b;
+  }));
+  $('#say').placeholder = EXAMPLES[lang].go[1];
+  $('#lang-note').textContent = languageNote(lang);
+}
+
 // ---------------------------------------------------------------- voice and camera (optional)
 async function setupVoice() {
   const { attachVoice } = await import('./voice.js');
-  attachVoice($('#mic'), {
-    interim: (text) => { $('#say').value = text; update(); },
-    final: (text, confidence) => {
+  $('.mic-tip').hidden = !attachVoice($('#mic'), {
+    language: () => $('#lang').value,
+    interim: (text) => {
       $('#say').value = text;
+      // a stop does not wait for the end of the sentence
+      if (state.nav && parseSpeech(text, locs, cfg, 1, languageOf(text)).action === 'stop') {
+        halt('Stopped. Waiting for the next instruction.'); say('Stopping.', [], 1800);
+      }
+      update();
+    },
+    final: (guesses) => {
+      const { transcript, confidence } = chooseAlternative(guesses,
+        (t) => parseSpeech(t, locs, cfg, 1, languageOf(t)), (t) => blocksAction(t, cfg, languageOf(t)));
+      $('#say').value = transcript;
       if (confidence > 0) setConf('speech', Math.round(confidence * 100) / 100);
       leaveCase(); refreshPreview(); send();
     },
@@ -569,6 +615,7 @@ async function toggleCamera() {
     state.cameraStop(); state.cameraStop = null; state.camera = null;
     btn.setAttribute('aria-pressed', 'false'); btn.textContent = 'Use my camera for hand and gaze';
     $('#hand').disabled = false; $('#gaze').disabled = false; msg.textContent = '';
+    setHand(state.hand); setGaze(state.gaze);          // back to the pictures chosen by hand
     update();
     return;
   }
@@ -580,6 +627,13 @@ async function toggleCamera() {
       const gesture = frame.hand ? classifyGesture(frame.hand, cfg, frame.handScore * state.conf.hand) : noGesture();
       const head = frame.face ? estimateHead(frame.face, cfg, state.conf.face) : noHead();
       state.camera = { gesture, head };
+      // show at once which picture the camera sees
+      const seen = !gesture.available ? 'none' : gesture.gesture.startsWith('point_') ? 'point' : gesture.gesture;
+      const gazing = !head.available ? 'hidden' : Math.abs(head.yaw / DEG) < cfg.head.looking_at_robot_deg ? 'robot' : 'away';
+      for (const [name, value] of [['hand', seen], ['gaze', gazing]]) {
+        const input = $(`input[name="${name}"][value="${value}"]`);
+        if (input) input.checked = true;
+      }
       const tipAt = (a) => [h.x + 2.4 * Math.cos(h.heading + a), h.y + 2.4 * Math.sin(h.heading + a)];
       state.cameraRays.hand = gesture.pointing_angle !== null && gesture.available ? tipAt(gesture.pointing_angle) : null;
       state.cameraRays.gaze = head.available && Math.abs(head.yaw / DEG) >= cfg.head.looking_at_robot_deg ? tipAt(head.yaw) : null;
@@ -587,7 +641,7 @@ async function toggleCamera() {
     });
     btn.setAttribute('aria-pressed', 'true'); btn.textContent = 'Stop using the camera';
     $('#hand').disabled = true; $('#gaze').disabled = true; leaveCase();
-    msg.textContent = 'Face the screen as if it were the robot. Point to your left or right, raise a palm to stop, or show two fingers to call it. Hold the gesture for a moment and the robot responds.';
+    msg.textContent = 'Face the screen as if it were the robot. Point to your left or right, raise a palm to stop, or show two fingers to call it, as in the pictures above. The picture the camera sees lights up.';
   } catch (err) {
     state.camera = null;
     msg.textContent = err && err.name === 'NotAllowedError'
@@ -619,6 +673,7 @@ function loadCase(sc) {
   if (state.cameraStop) toggleCamera();
   state.person = { x: sc.human[0], y: sc.human[1] };
   state.robot = { x: sc.robot[0], y: sc.robot[1], heading: sc.robot[2] * DEG };
+  $('#lang').value = 'en-US'; showLanguage();          // the research cases are written in English
   $('#say').value = sc.speech ? sc.speech.text : '';
   setConf('speech', sc.speech ? sc.speech.confidence : 0.95);
   const h = human();

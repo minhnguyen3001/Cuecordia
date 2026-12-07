@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+import { blocksAction, indexLocations, negates, parseSpeech } from '../js/cuecordia.js';
+import { chooseAlternative, EXAMPLES } from '../js/phrases.js';
+
+const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
+const cfg = read('../data/config.json');
+const locs = indexLocations(read('../data/world.json'));
+const pick = (transcripts, lang = 'en') => chooseAlternative(
+  transcripts.map((transcript, i) => ({ transcript, confidence: i ? 0 : 0.9 })),
+  (t) => parseSpeech(t, locs, cfg, 1, lang), (t) => blocksAction(t, cfg, lang));
+
+test('every example sentence on the page is understood in its language', () => {
+  assert.deepEqual(Object.keys(EXAMPLES).sort(), Object.keys(cfg.languages).sort());
+  for (const [lang, { go, stop }] of Object.entries(EXAMPLES)) {
+    for (const text of go) assert.notEqual(parseSpeech(text, locs, cfg, 1, lang).action, 'unknown', `${lang}: ${text}`);
+    assert.equal(parseSpeech(stop, locs, cfg, 1, lang).action, 'stop', lang);
+  }
+});
+
+test('the page can tell "don\'t" apart from a question, in the word order each language uses', () => {
+  assert.ok(negates('रसोई में मत जाओ', cfg, 'hi'));
+  assert.ok(negates("don't go there", cfg, 'en'));
+  assert.ok(!negates('रसोई में जाओ', cfg, 'hi'));
+  assert.ok(!negates('where is the kitchen', cfg, 'en'));
+});
+
+test('a later guess is used only when the best one is not a command, and with less confidence', () => {
+  assert.equal(pick(['go to the kitchn', 'go to the kitchen']).transcript, 'go to the kitchn');      // already a command
+  const second = pick(['gold to the key chin', 'go to the kitchen']);
+  assert.equal(second.transcript, 'go to the kitchen');
+  assert.ok(Math.abs(second.confidence - 0.72) < 1e-9);
+  assert.equal(pick(['go home', 'go to the kitchen']).transcript, 'go home');
+  assert.equal(pick(['purple monkey', 'green elephant']).transcript, 'purple monkey');
+});
+
+test('a guess that says "don\'t" is never skipped in favour of one that drops it', () => {
+  assert.equal(pick(['is anyone in the kitchen', 'go in the kitchen']).transcript, 'is anyone in the kitchen');
+  assert.equal(pick(['purple monkey later', 'go home']).transcript, 'purple monkey later');
+  assert.equal(pick(["don't go to the kitchen", 'go to the kitchen']).transcript, "don't go to the kitchen");
+  assert.equal(pick(['go to the kitchen not', 'go to the kitchen']).transcript, 'go to the kitchen not');
+  assert.equal(pick(['purple monkey', "don't go home", 'go home']).transcript, 'purple monkey');
+  assert.equal(pick(['đừng đi đến nhà bếp', 'đi đến nhà bếp'], 'vi').transcript, 'đừng đi đến nhà bếp');
+});

@@ -1,0 +1,178 @@
+{
+  "en": {
+    "stop": ["stop", "halt", "freeze", "wait", "hold on", "don't move", "dont move", "stay"],
+    "stop_alone": [],
+    "negation": ["not", "dont", "never", "cant", "wont", "avoid", "except", "anywhere but"],
+    "not_a_request": ["where is", "where are", "where's", "what is", "what's", "who is", "who's", "why", "is there", "is anyone", "is the", "are there", "did you", "later", "tomorrow", "afterwards"],
+    "come_here": ["come here", "come to me", "over here", "come closer", "here please"],
+    "come_here_alone": [],
+    "come_back": ["come back", "go back", "return", "go home", "back to base", "back to the dock"],
+    "come_back_alone": [],
+    "forward": ["move forward", "go forward", "forward", "go ahead", "straight ahead"],
+    "backward": ["move backward", "move backwards", "go backward", "go backwards", "back up", "reverse", "backward", "backwards"],
+    "go_verbs": ["go", "move", "head", "drive", "navigate", "take me", "bring me", "show me", "find", "visit"],
+    "qualifiers": {
+      "nearest": ["nearest", "closest", "nearby"],
+      "left": ["left"],
+      "right": ["right"],
+      "deictic": ["that", "this", "there", "over there", "yonder", "those"]
+    },
+    "categories": {"table": ["table", "tables", "desk"], "room": ["room", "rooms"]},
+    "places": {}
+  },
+  "vi": {
+    "stop": ["dừng", "dừng lại", "ngừng", "ngừng lại", "đứng lại", "đứng yên", "đứng im", "khoan đã", "chờ đã", "đợi đã", "đợi chút", "đừng di chuyển", "đừng động đậy", "thôi đi", "thôi nào", "đợi tôi", "đợi mình", "chờ tôi", "chờ chút", "chờ một chút", "ở yên", "đứng đó", "dung lai"],
+    "stop_alone": ["khoan", "thôi", "chờ", "đợi"],
+    "negation": ["không", "đừng", "chớ", "chẳng", "chưa", "tránh", "ngoại trừ", "trừ"],
+    "not_a_request": ["ở đâu", "gì", "tại sao", "khi nào", "lát nữa", "sau này", "để sau", "đó sau", "lại sau", "sẽ"],
+    "come_here": ["lại đây", "đến đây", "tới đây", "đến chỗ tôi", "tới chỗ tôi", "lại chỗ tôi"],
+    "come_here_alone": [],
+    "come_back": ["quay lại", "quay về", "trở lại", "trở về", "về nhà"],
+    "come_back_alone": [],
+    "forward": ["tiến lên", "tiến tới", "đi thẳng", "tiến về phía trước", "đi tới trước"],
+    "backward": ["lùi lại", "đi lùi", "lùi về sau", "lùi ra", "lùi đi"],
+    "go_verbs": ["đi", "đến", "tới", "dẫn tôi", "đưa tôi"],
+    "qualifiers": {
+      "nearest": ["gần nhất"],
+      "left": ["bên trái", "phía bên trái"],
+      "right": ["bên phải", "phía bên phải"],
+      "deictic": ["đó", "kia", "đấy", "đằng kia", "đằng đó", "chỗ đó"]
+    },
+    "categories": {"table": ["bàn", "cái bàn"], "room": ["phòng", "căn phòng"]},
+    "places": {
+      "home": ["trạm sạc", "sảnh", "đế sạc"],
+      "corridor": ["hành lang"],
+      "living_room": ["phòng khách"],
+      "kitchen": ["bếp", "nhà bếp", "phòng bếp"],
+      "meeting_room": ["phòng họp", "văn phòng"],
+      "table_left": ["bàn phía tây", "bàn bên tây", "bàn ghế sofa"],
+      "table_right": ["bàn phía đông", "bàn bên đông", "bàn cà phê", "bàn trà"],
+      "kitchen_table": ["bàn ăn", "bàn bếp", "bàn trong bếp"],
+      "meeting_table": ["bàn họp"]
+    }
+  },
+  "zh": {
+    "stop": ["停", "停下", "停止", "站住", "别动", "不要动", "不许动", "等等", "等一下", "打住", "慢着", "够了", "住手", "别走了", "停一停"],
+    "stop_alone": [],
+    "negation": ["不", "别", "勿", "除了", "避开", "没"],
+    "not_a_request": ["吗", "哪里", "哪儿", "在哪", "什么", "谁", "为什么", "等会", "待会", "以后", "稍后"],
+    "come_here": ["到我这里", "到我这儿", "来这里", "来这儿", "到这里来", "到这儿来", "过来这里", "过来这边", "到我身边", "你过来", "快过来", "请过来"],
+    "come_here_alone": ["过来", "过来吧", "过来啊"],
+    "come_back": ["回来", "回去", "回家", "返回"],
+    "come_back_alone": [],
+    "forward": ["前进", "往前走", "向前走", "向前移动", "往前开"],
+    "backward": ["后退", "倒退", "往后退", "向后退", "向后走", "往后走"],
+    "go_verbs": ["去", "到", "带我"],
+    "qualifiers": {
+      "nearest": ["最近"],
+      "left": ["左边", "左面", "左侧"],
+      "right": ["右边", "右面", "右侧"],
+      "deictic": ["那里", "那边", "那儿", "那个", "那张"]
+    },
+    "categories": {"table": ["桌子", "桌"], "room": ["房间", "屋子"]},
+    "places": {
+      "home": ["充电站", "大厅", "基地"],
+      "corridor": ["走廊", "过道"],
+      "living_room": ["客厅", "起居室"],
+      "kitchen": ["厨房"],
+      "meeting_room": ["会议室", "办公室"],
+      "table_left": ["西边的桌子", "西侧的桌子", "西桌", "沙发桌"],
+      "table_right": ["东边的桌子", "东侧的桌子", "东桌", "茶几"],
+      "kitchen_table": ["餐桌", "厨房的桌子", "厨房桌子"],
+      "meeting_table": ["会议桌"]
+    }
+  },
+  "es": {
+    "stop": ["detente", "deténgase", "detenerse", "detén", "quieto", "quieta", "espera", "espere", "no te muevas", "no se mueva", "detenga", "quédate ahí", "quédate quieto", "alto ahí", "basta", "para ahí", "para el robot", "para para"],
+    "stop_alone": ["para", "pare", "alto", "para ya", "no para"],
+    "negation": ["no", "nunca", "jamás", "tampoco", "evita", "evite", "excepto", "salvo", "menos a", "sin"],
+    "not_a_request": ["dónde", "qué", "quién", "por qué", "luego", "más tarde", "después", "intentarlo"],
+    "come_here": ["ven aquí", "ven acá", "venga aquí", "ven hacia mí", "ven conmigo", "acércate"],
+    "come_here_alone": [],
+    "come_back": ["vuelve a casa", "vuelve a la base", "vuelve aquí", "regresa a casa", "regresa a la base"],
+    "come_back_alone": ["vuelve", "regresa", "vuelva", "regrese"],
+    "forward": ["avanza", "avance", "adelante", "sigue recto", "todo recto"],
+    "backward": ["retrocede", "retroceda", "atrás", "hacia atrás", "marcha atrás"],
+    "go_verbs": ["ve", "vete", "vaya", "ir", "anda", "llévame", "lléveme"],
+    "qualifiers": {
+      "nearest": ["más cercana", "más cercano", "más próxima", "más próximo"],
+      "left": ["izquierda"],
+      "right": ["derecha"],
+      "deictic": ["allí", "allá", "ahí", "esa", "ese", "aquella", "aquel"]
+    },
+    "categories": {"table": ["mesa", "mesas", "escritorio"], "room": ["habitación", "cuarto"]},
+    "places": {
+      "home": ["base", "estación de carga", "recepción", "vestíbulo"],
+      "corridor": ["pasillo", "corredor"],
+      "living_room": ["sala de estar", "salón"],
+      "kitchen": ["cocina"],
+      "meeting_room": ["sala de reuniones", "sala de juntas", "oficina", "despacho"],
+      "table_left": ["mesa oeste", "mesa del oeste", "mesa del sofá"],
+      "table_right": ["mesa del este", "mesa de centro", "mesa de café"],
+      "kitchen_table": ["mesa de la cocina", "mesa de cocina", "mesa del comedor"],
+      "meeting_table": ["mesa de reuniones", "mesa de juntas"]
+    }
+  },
+  "fr": {
+    "stop": ["arrête", "arrêtez", "arrête toi", "arrêtez vous", "halte", "attends", "attendez", "ne bouge pas", "bouge pas", "ne bougez pas", "ça suffit", "pause", "une seconde", "reste là", "reste ici", "restez là", "arrete", "arretez", "arrêtes", "stoppe"],
+    "stop_alone": [],
+    "negation": ["ne", "n", "pas", "jamais", "évite", "évitez", "sauf", "excepté", "aucun", "aucune"],
+    "not_a_request": ["où", "qui est", "pourquoi", "quand", "qu est ce", "est ce que", "ça va", "plus tard", "tout à l heure", "après", "la table est", "est fermée"],
+    "come_here": ["viens ici", "viens là", "venez ici", "viens me voir", "viens à moi", "viens vers moi", "approche toi", "approchez vous"],
+    "come_here_alone": [],
+    "come_back": ["reviens", "revenez", "retourne", "retournez", "rentre", "rentrez"],
+    "come_back_alone": [],
+    "forward": ["avance", "avancez", "tout droit", "en avant"],
+    "backward": ["recule", "reculez", "en arrière", "marche arrière"],
+    "go_verbs": ["va", "vas", "allez", "aller", "emmène moi", "emmenez moi"],
+    "qualifiers": {
+      "nearest": ["plus proche"],
+      "left": ["gauche"],
+      "right": ["droite"],
+      "deictic": ["là", "là bas", "cette", "celle là", "ça"]
+    },
+    "categories": {"table": ["table", "tables", "bureau"], "room": ["pièce", "salle", "chambre"]},
+    "places": {
+      "home": ["base", "station de charge", "accueil", "entrée"],
+      "corridor": ["couloir"],
+      "living_room": ["salon", "séjour", "salle de séjour"],
+      "kitchen": ["cuisine"],
+      "meeting_room": ["salle de réunion", "salle de conférence"],
+      "table_left": ["table ouest", "table de l ouest", "table du canapé"],
+      "table_right": ["table de l est", "table à l est", "table basse"],
+      "kitchen_table": ["table de la cuisine", "table de cuisine", "table à manger"],
+      "meeting_table": ["table de réunion", "table de conférence"]
+    }
+  },
+  "hi": {
+    "stop": ["रुको", "रुकिए", "रुकें", "रुक", "रुक जाओ", "रुक जाइए", "ठहरो", "ठहरिए", "मत हिलो", "हिलना मत", "स्टॉप", "बस करो", "रुकना", "रुकिये", "रोको", "थम जाओ", "एक मिनट"],
+    "stop_alone": ["बस"],
+    "negation": ["मत", "नहीं", "नही", "ना", "न", "बिना", "छोड़कर", "छोड़ कर", "के अलावा"],
+    "not_a_request": ["कहाँ", "कहां", "क्या", "कौन", "क्यों", "बाद में"],
+    "come_here": ["यहाँ आओ", "यहां आओ", "इधर आओ", "मेरे पास आओ", "यहाँ आइए", "यहां आइए"],
+    "come_here_alone": [],
+    "come_back": ["वापस आओ", "वापस आइए", "वापस जाओ", "लौट आओ", "घर जाओ"],
+    "come_back_alone": [],
+    "forward": ["आगे बढ़ो", "आगे जाओ", "आगे चलो", "सीधे जाओ", "सीधे चलो"],
+    "backward": ["पीछे जाओ", "पीछे हटो", "पीछे चलो"],
+    "go_verbs": ["जाओ", "जाइए", "चलो", "चलिए", "ले चलो"],
+    "qualifiers": {
+      "nearest": ["सबसे पास", "सबसे करीब", "नज़दीकी", "नजदीकी", "पास वाली"],
+      "left": ["बाईं", "बाएं", "बायीं", "बाएँ"],
+      "right": ["दाईं", "दाएं", "दायीं", "दाएँ"],
+      "deictic": ["वहाँ", "वहां", "उधर", "उस", "वह"]
+    },
+    "categories": {"table": ["मेज़", "मेज", "टेबल"], "room": ["कमरा", "कमरे"]},
+    "places": {
+      "home": ["बेस", "डॉक", "चार्जिंग स्टेशन", "लॉबी"],
+      "corridor": ["गलियारा", "गलियारे", "कॉरिडोर"],
+      "living_room": ["लिविंग रूम", "बैठक कमरा", "ड्राइंग रूम"],
+      "kitchen": ["रसोई", "रसोईघर", "किचन"],
+      "meeting_room": ["मीटिंग रूम", "बैठक कक्ष", "सभा कक्ष", "दफ़्तर"],
+      "table_left": ["पश्चिमी मेज़", "पश्चिमी टेबल", "पश्चिम वाली मेज़", "सोफ़ा टेबल"],
+      "table_right": ["पूर्वी मेज़", "पूर्वी टेबल", "पूरब वाली मेज़", "कॉफ़ी टेबल"],
+      "kitchen_table": ["रसोई की मेज़", "खाने की मेज़", "डाइनिंग टेबल"],
+      "meeting_table": ["मीटिंग टेबल", "बैठक की मेज़"]
+    }
+  }
+}

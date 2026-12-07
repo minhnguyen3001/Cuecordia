@@ -119,6 +119,30 @@ def fixtures(locs, cfg) -> dict:
     for text in phrases + negated:
         for asr in (1.0, 0.62):
             out['speech'].append({'text': text, 'asr': asr, 'expected': speech.parse(text, locs, cfg, asr).to_dict()})
+    # every listed phrase of every other language, alone and inside a negated or place-naming sentence
+    for lang, words in speech.LANGUAGES.items():
+        if lang == 'en':
+            continue
+        listed = [p for v in words.values() if isinstance(v, list) for p in v]
+        listed += [p for group in ('qualifiers', 'categories', 'places') for ps in words[group].values() for p in ps]
+        kitchen, no = words['places']['kitchen'][0], words['negation'][0]
+        for text in listed + [f'{no} {kitchen}', f'{words["go_verbs"][0]} {words["categories"]["table"][0]} '
+                              f'{words["qualifiers"]["nearest"][0]}', 'stop', 'purple monkey', '']:
+            out['speech'].append({'text': text, 'lang': lang, 'asr': 0.8,
+                                  'expected': speech.parse(text, locs, cfg, 0.8, lang).to_dict()})
+    # sentences a review found misread, in the language the page would detect for them
+    spec = importlib.util.spec_from_file_location('talk', ROOT / 'cuecordia_ai/tests/test_everyday_talk.py')
+    talk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(talk)
+    for picked, text in talk.BACK_TO_A_PLACE + talk.NOT_A_REQUEST + talk.STOPS:
+        lang = speech.detect_language(text, locs, picked)
+        out['speech'].append({'text': text, 'lang': lang, 'asr': 0.8,
+                              'expected': speech.parse(text, locs, cfg, 0.8, lang).to_dict()})
+
+    samples = [c['text'] for c in out['speech'] if c['text']] + ['Đi tới bếp', 'no, go to the kitchen', 'va à la cuisine',
+                                                                've a la cocina', 'avance', 'purple monkey']
+    out['detect'] = [{'text': t, 'preferred': p, 'expected': speech.detect_language(t, locs, p)}
+                     for t in dict.fromkeys(samples) for p in ('en', 'fr')]
 
     kinds = ['stop', 'come_here', 'move_forward', 'move_backward', 'none', 'point_left', 'point_right']
     for i in range(140):
@@ -175,7 +199,9 @@ def main() -> None:
     (WEB / 'data').mkdir(parents=True, exist_ok=True)
     (WEB / 'tests').mkdir(parents=True, exist_ok=True)
     dump(world_json(), WEB / 'data' / 'world.json')
-    dump(cfg, WEB / 'data' / 'config.json')
+    # not sorted: the order of qualifiers and categories decides which wins
+    (WEB / 'data' / 'config.json').write_text(
+        json.dumps(cfg | {'languages': speech.LANGUAGES}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     dump(scenarios, WEB / 'data' / 'scenarios.json')
     dump(results_json(), WEB / 'data' / 'results.json')
     fx = fixtures(locs, cfg)

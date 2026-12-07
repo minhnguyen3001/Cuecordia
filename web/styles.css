@@ -178,7 +178,22 @@ h1 {
 #hand input:checked + span { background: var(--hand); border-color: var(--hand); color: var(--on-accent); }
 #gaze input:checked + span { background: var(--gaze); border-color: var(--gaze); color: var(--on-accent); }
 .seg-row input:focus-visible + span { outline: 2px solid var(--speech); outline-offset: 2px; }
-fieldset:disabled .seg-row span { opacity: 0.5; }
+fieldset:disabled .seg-row input:not(:checked) + span { opacity: 0.55; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* picture buttons for the hand and gaze */
+.seg-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.seg-row span {
+  display: flex; flex-direction: column; align-items: center; gap: 0.15rem; height: 100%;
+  padding: 0.5rem 0.35rem; border-radius: var(--radius); text-align: center; line-height: 1.2;
+}
+.seg-row svg { width: 3.6rem; height: 3.6rem; --sheet: transparent; }
+.seg-row b { font-weight: 600; font-size: 0.9rem; }
+.seg-row small { font-size: 0.75rem; opacity: 0.85; }
+.lang { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.6rem; margin-bottom: 0.55rem; font-size: 0.9rem; }
+.lang select {
+  font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--slate); border-radius: var(--radius);
+  background: var(--sheet); color: var(--ink); max-width: 100%;
+}
 
 .sensors summary { cursor: pointer; font-weight: 650; font-size: 0.98rem; }
 .slider { display: grid; grid-template-columns: 9.5rem 1fr 3rem; align-items: center; gap: 0.6rem; margin-top: 0.45rem; font-size: 0.93rem; }
