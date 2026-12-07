@@ -82,6 +82,34 @@ def _join_or(items: List[str]) -> str:
     return items[0] if len(items) == 1 else ', '.join(items[:-1]) + ' or ' + items[-1]
 
 
+def modality_likelihoods(speech: SpeechObservation, gesture: GestureObservation, head: HeadPoseObservation,
+                         locs: Dict[str, Location], human: Pose2D, cfg: dict
+                         ) -> Tuple[Dict[str, Tuple[np.ndarray, float]], List[str]]:
+    """{modality: (likelihood over destinations, confidence)} for the modalities that say where, plus notes."""
+    liks: Dict[str, Tuple[np.ndarray, float]] = {}
+    notes: List[str] = []
+    if _usable_speech(speech, cfg):
+        sl = speech_likelihood(speech, locs, human, cfg)
+        if sl is not None:
+            liks['speech'] = (sl, speech.confidence)
+    if gesture.available and gesture.gesture in ('point_left', 'point_right') and not math.isnan(gesture.pointing_angle):
+        liks['gesture'] = (direction_likelihood(gesture.pointing_angle, cfg['likelihood']['gesture_sigma_deg'],
+                                                locs, human, cfg), gesture.confidence)
+    if head.available and head.confidence > 0:
+        if abs(math.degrees(head.yaw)) < cfg['head']['looking_at_robot_deg']:
+            notes.append('Gaze is on the robot, so it says nothing about the destination.')
+        else:
+            liks['head'] = (direction_likelihood(head.yaw, cfg['likelihood']['head_sigma_deg'], locs, human, cfg),
+                            head.confidence)
+    return liks, notes
+
+
+def posterior(liks: Dict[str, Tuple[np.ndarray, float]], weights: dict) -> np.ndarray:
+    """Log-linear combination: log P(d) = sum_m w_m * c_m * log L_m(d), normalised. Needs at least one modality."""
+    logp = sum(weights[m] * c * np.log(lik) for m, (lik, c) in liks.items())
+    return _norm(np.exp(logp - logp.max()))
+
+
 def fuse(speech: SpeechObservation, gesture: GestureObservation, head: HeadPoseObservation,
          locs: Dict[str, Location], human: Pose2D, robot: Pose2D, cfg: dict) -> IntentEstimate:
     dc = cfg['decision']
@@ -112,21 +140,7 @@ def fuse(speech: SpeechObservation, gesture: GestureObservation, head: HeadPoseO
         return _motion(gesture_action, gesture.confidence, 'gesture', locs, human, robot, cfg)
 
     # 3. Where to go: collect informative modalities.
-    liks: Dict[str, Tuple[np.ndarray, float]] = {}
-    notes = []
-    if speech_ok:
-        sl = speech_likelihood(speech, locs, human, cfg)
-        if sl is not None:
-            liks['speech'] = (sl, speech.confidence)
-    if gesture.available and gesture.gesture in ('point_left', 'point_right') and not math.isnan(gesture.pointing_angle):
-        liks['gesture'] = (direction_likelihood(gesture.pointing_angle, cfg['likelihood']['gesture_sigma_deg'],
-                                                locs, human, cfg), gesture.confidence)
-    if head.available and head.confidence > 0:
-        if abs(math.degrees(head.yaw)) < cfg['head']['looking_at_robot_deg']:
-            notes.append('Gaze is on the robot, so it says nothing about the destination.')
-        else:
-            liks['head'] = (direction_likelihood(head.yaw, cfg['likelihood']['head_sigma_deg'], locs, human, cfg),
-                            head.confidence)
+    liks, notes = modality_likelihoods(speech, gesture, head, locs, human, cfg)
 
     has_target_evidence = 'speech' in liks or 'gesture' in liks
     if not has_target_evidence:
@@ -146,9 +160,7 @@ def fuse(speech: SpeechObservation, gesture: GestureObservation, head: HeadPoseO
                               + (' ' + ' '.join(notes) if notes else ''),
                               question='Try "go to the kitchen", or point while saying "go to that table".')
 
-    weights = cfg['weights']
-    logp = sum(weights[m] * c * np.log(lik) for m, (lik, c) in liks.items())
-    post = _norm(np.exp(logp - logp.max()))
+    post = posterior(liks, cfg['weights'])
     order = np.argsort(-post, kind="stable")   # ties keep locations.yaml order (the web port does the same)
     best, second = int(order[0]), int(order[1])
     p1, p2 = float(post[best]), float(post[second])

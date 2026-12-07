@@ -8,8 +8,7 @@ __pycache__/
 graphify-out/
 .DS_Store
 # generated data / weights / results (regenerate with scripts)
-datasets/processed/
-datasets/raw/*.csv
+datasets/
 experiments/results/**/*.pt
 experiments/results/**/*.zip
 *.egg-info/

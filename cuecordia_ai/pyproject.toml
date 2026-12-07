@@ -7,7 +7,7 @@ dependencies = ["numpy>=1.24", "pyyaml>=6"]
 
 [project.optional-dependencies]
 pnp = ["opencv-python-headless>=4.8"]   # head pose from 2D landmarks (solvePnP)
-dev = ["pytest>=8", "opencv-python-headless>=4.8"]
+dev = ["pytest>=8", "opencv-python-headless>=4.8", "scikit-learn>=1.4", "matplotlib>=3.8"]   # last two: experiments/fusion_study.py
 
 [build-system]
 requires = ["setuptools>=68"]
