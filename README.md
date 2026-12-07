@@ -82,14 +82,24 @@ Nav2 tour of all 9 places, judged on the simulator's true robot position ([detai
 | Live SLAM mapping | 9/9 and 7/9 | 0 |
 | Pedestrians don't step aside | 1/9 (boxed in) | ~1 |
 
-Intent-recognition accuracy (does fusion beat single signals? does asking prevent wrong moves?) is the next study,
-not measured yet. Runs are few, so treat these as early numbers.
+Understanding where you want it to go, on 20,000 synthetic test scenes (no real people; [details](docs/experiments.md#f1-fusion-study-phase-4)):
+
+| Signals | Picks the right place | Wrong moves if it never asks | Wrong moves when it may ask | Asks |
+|---|---|---|---|---|
+| Speech only | 52% | 15% | 2.1% | 33% |
+| Pointing only | 33% | 28% | 0.3% | 58% |
+| Speech + pointing | 68% | 21% | 1.9% | 45% |
+| Speech + pointing + gaze | 68% | 21% | 1.9% | 44% |
+
+Combining signals helps, and asking prevents most wrong moves but costs many questions. Runs are few and the data is
+synthetic, so treat these as early numbers.
 
 ## Repository
 
 ```
 cuecordia_ai/        perception + fusion library (Python, no ROS)
 web/             interactive website and its tests
+experiments/     fusion study script and measured results
 ros2_ws/src/     robot, world, navigation, messages, perception nodes (ROS 2 packages)
 docker/          container image          scripts/   build, test, run helpers
 docs/            guides, system design, experiments

@@ -92,11 +92,14 @@ def metrics(probs: list, targets: list, decision: dict) -> dict:
 
 def full_policy(scenes: list, locs: dict, cfg: dict) -> dict:
     """What the robot really does: fuse(), with its conflict question and "pointing alone -> confirm" rule."""
-    out = dict.fromkeys(('wrong_action', 'correct_action', 'asks', 'no_evidence'), 0.0)
+    out = dict.fromkeys(('wrong_action', 'correct_action', 'asks', 'no_evidence', 'wrong_without_pointing'), 0.0)
     for s in scenes:
         est = fusion.fuse(s.speech, s.gesture, s.head, locs, s.human, s.robot, cfg)
         if est.decision == EXECUTE:
             out['correct_action' if est.target == s.target else 'wrong_action'] += 1
+            if est.target != s.target:     # part of wrong_action: nothing could have contradicted the words
+                liks, _ = fusion.modality_likelihoods(s.speech, s.gesture, s.head, locs, s.human, cfg)
+                out['wrong_without_pointing'] += 'gesture' not in liks
         else:
             out['asks' if est.decision == CLARIFY else 'no_evidence'] += 1
     return {k: v / len(scenes) for k, v in out.items()}

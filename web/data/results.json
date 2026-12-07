@@ -1,4 +1,41 @@
 {
+ "fusion": {
+  "robot": {
+   "asks": 0.5258,
+   "wrong_action": 0.0166
+  },
+  "rows": [
+   {
+    "accuracy": 0.517,
+    "asks": 0.329,
+    "label": "Speech only",
+    "wrong_action": 0.0209,
+    "wrong_if_always_acting": 0.1474
+   },
+   {
+    "accuracy": 0.3334,
+    "asks": 0.5849,
+    "label": "Pointing only",
+    "wrong_action": 0.0032,
+    "wrong_if_always_acting": 0.2846
+   },
+   {
+    "accuracy": 0.6768,
+    "asks": 0.4509,
+    "label": "Speech and pointing",
+    "wrong_action": 0.0188,
+    "wrong_if_always_acting": 0.2118
+   },
+   {
+    "accuracy": 0.6833,
+    "asks": 0.4449,
+    "label": "Speech, pointing and gaze",
+    "wrong_action": 0.0187,
+    "wrong_if_always_acting": 0.2053
+   }
+  ],
+  "test_scenes": 20000
+ },
  "navigation": [
   {
    "collisions": 0,

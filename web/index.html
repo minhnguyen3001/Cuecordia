@@ -154,9 +154,19 @@
         </table>
       </div>
       <p id="slam-result"></p>
-      <p>Not measured yet: whether combining speech, pointing and gaze recognises intent better than any one alone,
-        and whether asking first prevents wrong moves. Those comparisons, and a reinforcement-learning experiment
-        for crowded corridors, are the next phases. The navigation runs are few, so treat them as early numbers.</p>
+      <p>Understanding where to go, tested on <span id="fusion-count"></span> made-up scenes: a computer generated what
+        a microphone and camera would report, including mistakes. No real people took part, and the numbers depend on
+        how often we assumed people are misheard or point the wrong way.</p>
+      <div class="table-wrap">
+        <table id="fusion-results">
+          <caption>Which signals the robot uses (share of all scenes)</caption>
+          <thead><tr><th scope="col">Signals</th><th scope="col">Picks the right place</th><th scope="col">Wrong moves if it never asks</th><th scope="col">Wrong moves if it may ask</th><th scope="col">Asks first</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="fusion-robot"></p>
+      <p>Still to do: a reinforcement-learning experiment for crowded corridors. The navigation runs are few, so treat
+        them as early numbers.</p>
     </section>
   </main>
 

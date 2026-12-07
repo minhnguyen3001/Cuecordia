@@ -82,7 +82,21 @@ def results_json() -> dict:
     spawn = yaml.safe_load(DEFAULT_LOCATIONS.read_text())['spawn']
     torigin = (torigin[0] + spawn['x'], torigin[1] + spawn['y'])
     slam = mm.compare(mm.resample(test, tres, torigin, truth.shape, res, origin), truth, res)
-    return {'navigation': runs, 'slam_map': {k: round(v, 3) for k, v in slam.items()}}
+    return {'navigation': runs, 'slam_map': {k: round(v, 3) for k, v in slam.items()}, 'fusion': fusion_json()}
+
+
+def fusion_json() -> dict:
+    """The rule-based rows of experiments/results/fusion, as fractions of all test scenes."""
+    data = json.loads((ROOT / 'experiments' / 'results' / 'fusion' / 'results.json').read_text())
+    s = {name: subsets['all'] for name, subsets in data['summary'].items()}
+    keys = ('accuracy', 'wrong_if_always_acting', 'wrong_action', 'asks')
+    rows = [{'label': label} | {k: s[name][k][0] for k in keys}
+            for name, label in (('A speech only', 'Speech only'), ('B pointing only', 'Pointing only'),
+                                ('C speech + pointing', 'Speech and pointing'),
+                                ('D all three, rules', 'Speech, pointing and gaze'))]
+    robot = s["robot's full policy (D + checks)"]
+    return {'test_scenes': data['setup']['seeds'] * data['setup']['test_scenes'], 'rows': rows,
+            'robot': {k: robot[k][0] for k in ('wrong_action', 'asks')}}
 
 
 def obs_from(d: dict, cls):

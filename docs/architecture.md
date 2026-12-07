@@ -250,7 +250,8 @@ flowchart LR
 
 | Package | Status | What it does |
 |---|---|---|
-| `cuecordia_ai/` (repo root, pip) | ✅ | speech parser, gesture classifier, head pose, fusion, 12 research scenarios |
+| `cuecordia_ai/` (repo root, pip) | ✅ | speech parser, gesture classifier, head pose, fusion, 12 research scenarios, synthetic scene sampler and features |
+| `experiments/` | ✅ | `fusion_study.py` (six models, 10 seeds) and the measured results |
 | `web/` | ✅ | interactive website: JS port of `cuecordia_ai`, floor-plan simulator, research cases |
 | `cuecordia_description` | ✅ | robot model: differential drive, LiDAR, RGB-D camera, IMU |
 | `cuecordia_simulation` | ✅ | home world (generated), named places, ROS–Gazebo bridge, pedestrians |
@@ -363,3 +364,5 @@ See [installation.md](installation.md).
 | D15 | Head pose is closed-form from five face landmarks, not solvePnP | No camera calibration needed and exact on the synthetic face model; ignores roll and lens distortion. |
 | D16 | ROS nodes import `cuecordia_ai` via `PYTHONPATH=/cuecordia/cuecordia_ai` in the image instead of a colcon package | Keeps one copy of the code, usable both on the host (venv) and in the container. |
 | D17 | Website deployed by GitHub Actions to Pages, gated on the parity tests | Free static hosting; a logic mismatch can never reach the public site. |
+| D18 | The fusion study uses synthetic scenes run through the real perception code, with every assumption listed in `dataset.py` | No dataset of people giving this house instructions exists; this tests the decision logic, not human behaviour ([experiments.md](experiments.md#f1-fusion-study-phase-4)). |
+| D19 | The robot keeps the rule-based fusion; the learned models stay in the study | Same accuracy, small gains at equal risk, and they were more than twice as likely to follow a misleading signal. |

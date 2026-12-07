@@ -727,15 +727,24 @@ function renderCaseCheck(est) {
 }
 
 // ---------------------------------------------------------------- results
+function addRow(body, cells) {
+  const tr = document.createElement('tr');
+  cells.forEach((c, i) => { const td = document.createElement(i ? 'td' : 'th'); if (!i) td.scope = 'row'; else td.className = 'num'; td.textContent = c; tr.append(td); });
+  body.append(tr);
+}
 function renderResults() {
-  const body = $('#nav-results tbody');
   for (const r of results.navigation) {
-    const tr = document.createElement('tr');
-    const cells = [r.label, `${r.reached} of ${r.goals}`, String(r.collisions), String(r.recoveries),
-      r.reached > 1 ? `${pyFixed(r.mean_path_ratio, 2)}×` : 'n/a (stuck)'];
-    cells.forEach((c, i) => { const td = document.createElement(i ? 'td' : 'th'); if (!i) td.scope = 'row'; else td.className = 'num'; td.textContent = c; tr.append(td); });
-    body.append(tr);
+    addRow($('#nav-results tbody'), [r.label, `${r.reached} of ${r.goals}`, String(r.collisions), String(r.recoveries),
+      r.reached > 1 ? `${pyFixed(r.mean_path_ratio, 2)}×` : 'n/a (stuck)']);
   }
+  const f = results.fusion, pct = (x, d = 0) => `${pyFixed(x * 100, d)}%`;
+  $('#fusion-count').textContent = f.test_scenes.toLocaleString('en-US');
+  for (const r of f.rows) {
+    addRow($('#fusion-results tbody'), [r.label, pct(r.accuracy), pct(r.wrong_if_always_acting), pct(r.wrong_action, 1), pct(r.asks)]);
+  }
+  $('#fusion-robot').textContent = `Combining signals helps, and asking prevents most wrong moves at the cost of many questions. `
+    + `The robot on this page also asks when words and pointing disagree: it then moves wrongly in ${pct(f.robot.wrong_action, 1)} `
+    + `of scenes and asks in ${pct(f.robot.asks)}.`;
   const s = results.slam_map;
   $('#slam-result').textContent = `The map the robot built while driving: ${pyFixed(s.precision * 100, 0)}% of the walls it drew are real, `
     + `it traced ${pyFixed(s.boundary_recall * 100, 0)}% of the real wall and furniture edges, and it explored ${pyFixed(s.free_coverage * 100, 0)}% of the floor.`;
