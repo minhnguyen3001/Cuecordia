@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { blocksAction, indexLocations, negates, parseSpeech } from '../js/cuecordia.js';
-import { chooseAlternative, EXAMPLES, isPlain } from '../js/phrases.js';
+import { chooseAlternative, EXAMPLES, isPlain, yesNo } from '../js/phrases.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const cfg = read('../data/config.json');
@@ -50,4 +50,14 @@ test('plain commands are short; remarks long enough to be about something else a
   for (const text of ['go to the meeting room please', 'kitchen', '请你去厨房']) assert.ok(isPlain(text), text);
   for (const text of ['We had the most amazing pasta in that kitchen last night', 'कल रसोई में बड़ा सा चूहा घुस आया था',
     '我们下周打算把会议室重新刷一遍']) assert.ok(!isPlain(text), text);
+});
+
+test('only a whole "yes" or "no" answers the robot\'s question', () => {
+  for (const t of ['yes', 'Yes, please.', 'ok', 'go ahead', "yes that's it"]) assert.equal(yesNo(t), true, t);
+  for (const t of ['no', 'No, thanks.', 'nope', 'cancel']) assert.equal(yesNo(t), false, t);
+  // anything with more to it is an instruction (or nothing), never a yes
+  for (const t of ['', 'go', 'thank you', 'ok stop', 'yes the kitchen', 'no, the kitchen', "don't go ahead", 'ok 不要']) {
+    assert.equal(yesNo(t), null, t);
+  }
+  assert.equal(pick(['yes', 'go to the kitchen']).transcript, 'yes');   // a yes is not traded for a later guess
 });

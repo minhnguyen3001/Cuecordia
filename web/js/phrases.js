@@ -19,13 +19,27 @@ export const isPlain = (text) => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text)
   ? text.replace(/[^\p{L}]/gu, '').length <= 8              // Chinese and Japanese do not space words
   : text.trim().split(/\s+/).length <= 7);
 
+// the same words as cuecordia_ai/dialogue.py, English only like the robot's questions
+const YES = new Set(['yes', 'yeah', 'yep', 'yup', 'ok', 'okay', 'sure', 'correct']);
+const NO = new Set(['no', 'nope', 'nah', 'cancel', 'nothing', 'neither', 'never']);
+const FILLER = new Set(['please', 'thanks', 'thank', 'you', 'go', 'ahead', 'do', 'it', "that's", "it's", 'is', 'that', 'fine']);
+
+/** true or false when the whole text is a yes or a no; null when it says anything else. */
+export function yesNo(text) {
+  const words = text.toLowerCase().replace(/’/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
+  const only = (set) => words.every((w) => set.has(w) || FILLER.has(w));
+  if (words.some((w) => NO.has(w))) return only(NO) ? false : null;
+  const agrees = words.some((w) => YES.has(w)) || (words.includes('go') && words.includes('ahead'));
+  return agrees && only(YES) ? true : null;
+}
+
 /**
  * Which of the recogniser's guesses to believe. An accent often puts the right words second, so if the best guess
  * is not a command, take the next one that is, with less confidence. Never skip past a "don't", a question or a "later".
  */
 export function chooseAlternative(guesses, read, blocks) {
   const [top] = guesses;
-  if (read(top.transcript).action !== 'unknown' || guesses.some((g) => blocks(g.transcript))) return top;
+  if (yesNo(top.transcript) !== null || read(top.transcript).action !== 'unknown' || guesses.some((g) => blocks(g.transcript))) return top;
   const other = guesses.find((g) => read(g.transcript).action !== 'unknown');
   return other ? { transcript: other.transcript, confidence: (top.confidence || 0.8) * 0.8 } : top;
 }

@@ -5,7 +5,7 @@ import {
 } from './cuecordia.js';
 import { buildGrid, nearestFree, pathLength, plan } from './planner.js';
 import { pedestrianDiscs, stepPedestrians, stepRobot } from './drive.js';
-import { chooseAlternative, EXAMPLES, isPlain, languageNote } from './phrases.js';
+import { chooseAlternative, EXAMPLES, isPlain, languageNote, yesNo } from './phrases.js';
 import { loadModel, MODEL, suggestionOf } from './llm.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -22,6 +22,7 @@ const state = {
   robot: { x: -4.5, y: -2.5, heading: 0 },
   hand: 'none', handTip: null,
   gaze: 'robot', gazeTip: null,
+  options: [],          // the choices of the question on screen
   conf: { speech: 0.95, hand: 0.9, face: 0.95 },
   camera: null, cameraStop: null, cameraRays: { hand: null, gaze: null },
   preview: null, previewKey: '',
@@ -272,6 +273,8 @@ const intentKey = (obs, est, allowReject = false) => (idle(obs) || (est.decision
 
 function autoAct(obs, est, kind) {
   const key = intentKey(obs, est, kind === 'case');
+  // "go ahead" said as a yes must not also drive forward: an answer waits for Enter or the end of speech
+  if (reply() !== null && est.action !== 'stop') { clearTimeout(auto.timer); auto.key = ''; return; }
   if (key === auto.key && kind !== 'typing') return;   // same intent still held: let the countdown run
   clearTimeout(auto.timer);
   auto.key = key;
@@ -289,6 +292,8 @@ function autoAct(obs, est, kind) {
 function send() {
   clearTimeout(auto.timer);
   ai.turn++;
+  const said = reply();
+  if (said !== null) { answerAloud(said); return; }
   const { obs, est } = compute();
   if (idle(obs)) { say('Tell me where to go, or show me with your hand.', [], 3500); return; }
   if (modelReads(obs)) { auto.done = ''; halt(null); askModel(obs.speech.transcript, est); return; }
@@ -386,6 +391,20 @@ function answer(option) {
   }
 }
 
+/** "yes" or "no" in the box while a question is on screen: true or false, otherwise null. */
+const reply = () => (!$('#bubble').hidden && $('#bubble button') ? yesNo($('#say').value) : null);
+
+function answerAloud(yes) {
+  const proposals = state.options.filter((o) => o !== 'no' && o !== 'something else');
+  $('#say').value = '';                    // used up: left there, "go ahead" would next read as "move forward"
+  const now = compute();
+  auto.done = intentKey(now.obs, now.est); // a hand still held up does not reopen the question
+  if (!yes) answer('no');
+  else if (proposals.length === 1) answer(proposals[0]);
+  else setStatus(`Say which one: ${proposals.join(' or ')}.`);
+  update();
+}
+
 function navigate(goal, goalYaw, name, action) {
   hideBubble();
   const start = [state.robot.x, state.robot.y];
@@ -474,6 +493,7 @@ function renderDynamic() {
 // ---------------------------------------------------------------- speech bubble
 function say(text, options = [], hideAfter = 0, focus = true) {
   const b = $('#bubble');
+  state.options = options;
   clearTimeout(state.bubbleTimer);
   b.innerHTML = '';
   const p = document.createElement('p'); p.textContent = text; b.append(p);

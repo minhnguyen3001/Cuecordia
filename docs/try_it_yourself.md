@@ -133,7 +133,8 @@ accent above the text box, then press it (Chrome, Edge or Safari).
 | Français | Va à la cuisine | arrête |
 | हिन्दी | रसोई में जाओ | रुको |
 
-- The robot **answers in English**, and its questions are answered by clicking.
+- The robot **answers in English**, and its questions are answered by clicking. You can also say "yes" or "no" in English
+  (or type it and press Enter); "yes" counts only when the robot offered a single choice.
 - The word lists are in `cuecordia_ai/cuecordia_ai/languages.json`. Add a phrase there, then run
   `.venv/bin/python scripts/build_web_data.py` and both test commands.
 - How well it hears depends on your browser's recogniser and microphone. **This has not been measured.** To check it,
