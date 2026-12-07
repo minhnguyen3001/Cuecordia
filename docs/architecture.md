@@ -49,8 +49,8 @@ flowchart TB
 
     classDef done fill:#e3efdf,stroke:#4f7a4a,color:#1d2a1b
     classDef planned fill:#f1f1f1,stroke:#999,stroke-dasharray:4 3,color:#666
-    class mic,rep,sp,ge,hp,fu,per,nav,sim,web done
-    class cam,fn,tm planned
+    class mic,rep,sp,ge,hp,fu,per,fn,tm,nav,sim,web done
+    class cam planned
 ```
 
 The design rule behind it: **all the thinking lives in `cuecordia_ai`, a plain Python package**. ROS nodes only
@@ -92,7 +92,7 @@ All thresholds live in one file, [`cuecordia_ai/cuecordia_ai/config.json`](../cu
 
 | Signal | How it becomes a probability per place |
 |---|---|
-| Speech | a named place gets 90%; "nearest table" prefers tables closer to the robot; "left/right" picks the side; a fuzzy (misheard) match counts 15% less |
+| Speech | a named place gets 90%; "nearest table" prefers tables closer to the person; "left/right" picks the side; a fuzzy (misheard) match counts 15% less |
 | Pointing | the closer a place lies to the pointing line, the higher (Gaussian, σ = 15°) |
 | Gaze | same as pointing but wider (σ = 30°), ignored when the head is turned more than 60° |
 | Combining | Σ weight × confidence × log-probability, then normalised; weights: speech 1, pointing 1, gaze 0.5 |
@@ -102,8 +102,8 @@ gives the other's favourite less than a quarter of its own favourite's probabili
 
 ## 3. One instruction, start to finish
 
-What happens when you say "go to the east table" while pointing at the west table. This is the planned ROS flow;
-the website already behaves this way.
+What happens when you say "go to the east table" while pointing at the west table. The ROS nodes and the website
+both behave this way. An answer goes back through the same fusion as any other instruction.
 
 ```mermaid
 sequenceDiagram
@@ -119,12 +119,14 @@ sequenceDiagram
     F->>F: east 59%, west 32% → conflict
     F->>T: decision CLARIFY, options [east, west]
     T->>U: "You said east but pointed west. Which one?"
-    U->>T: "West"
+    U->>T: "West table"
+    T->>F: speech: go_to table_left (1.0)
+    F->>T: decision EXECUTE
     T->>N: NavigateToPose(west table)
     N->>G: /cmd_vel
     G-->>N: /scan, /odom
     N-->>T: succeeded
-    T->>U: "Arrived at the west table"
+    T->>U: "I'm there."
 ```
 
 ## 4. Code structure (UML)
@@ -234,6 +236,8 @@ flowchart LR
     sp -->|/cuecordia/human_pose| fz
     fz -->|/cuecordia/intent| tm["task manager"]
     tm -->|/cuecordia/robot_say| you(["you"])
+    you -->|/cuecordia/answer| tm
+    tm -->|answer as observations| fz
     tm -->|navigate_to_pose| nav2["Nav2"]
     nav2 -->|/cmd_vel| gz["Gazebo + ros_gz_bridge"]
     gz -->|/scan /odom /tf /imu /camera| nav2
@@ -242,8 +246,7 @@ flowchart LR
 
     classDef done fill:#e3efdf,stroke:#4f7a4a
     classDef planned fill:#f1f1f1,stroke:#999,stroke-dasharray:4 3,color:#666
-    class sp,nav2,gz,ev done
-    class fz,tm planned
+    class sp,fz,tm,nav2,gz,ev done
 ```
 
 ### Packages
@@ -258,9 +261,9 @@ flowchart LR
 | `cuecordia_navigation` | ✅ | Nav2 + SLAM settings, map, `nav_tour` evaluator, `compare_maps` |
 | `cuecordia_interfaces` | ✅ | message definitions (below) |
 | `cuecordia_perception` | ✅ | `scenario_player`: replays scenarios as observation messages |
-| `cuecordia_intent_fusion` | ⬜ | ROS wrapper around `cuecordia_ai.fusion` |
-| `cuecordia_task_manager` | ⬜ | clarification dialogue and Nav2 goals |
-| `cuecordia_bringup` | ⬜ | one launch file for the whole system |
+| `cuecordia_intent_fusion` | ✅ | ROS wrapper around `cuecordia_ai.fusion` |
+| `cuecordia_task_manager` | ✅ | clarification dialogue and Nav2 goals |
+| `cuecordia_bringup` | ✅ | one launch file for the whole system |
 | `reinforcement_learning/` | ⬜ | Gymnasium environment, PPO training and evaluation |
 
 ### Topics
@@ -272,6 +275,11 @@ flowchart LR
 | `/cuecordia/head_pose` | cuecordia_interfaces/HeadPoseObservation | perception → fusion | per instruction |
 | `/cuecordia/human_pose` | geometry_msgs/PoseStamped (map) | perception → fusion | per instruction |
 | `/cuecordia/scenario` | std_msgs/String | replay only | per instruction |
+| `/cuecordia/intent` | cuecordia_interfaces/IntentEstimate | fusion → task manager | per instruction |
+| `/cuecordia/robot_say` | std_msgs/String | task manager → you | when it speaks |
+| `/cuecordia/answer` | std_msgs/String | you → task manager | per answer |
+| `/cuecordia/task_status` | std_msgs/String | task manager → anyone | on change |
+| `/cuecordia/cancel` | std_srvs/Trigger (service) | you → task manager | – |
 | `/clock` | rosgraph_msgs/Clock | gz→ROS | sim |
 | `/cmd_vel` | geometry_msgs/Twist | ROS→gz | – |
 | `/odom` | nav_msgs/Odometry | gz→ROS | 30 Hz |
@@ -298,8 +306,8 @@ head yaw is relative to facing the robot.
 | `HeadPoseObservation` | available, yaw, pitch, confidence |
 | `IntentEstimate` | action, target, confidence, decision, candidates[], probs[], conflicts[], explanation, question, options[], has_goal, goal |
 
-Planned: the task manager exposes `/cuecordia/cancel` (std_srvs/Trigger) and publishes `/cuecordia/task_status`
-and `/cuecordia/robot_say` (std_msgs/String).
+The fusion node takes the robot's pose from TF (`map → base_footprint`) and publishes nothing while it is unknown.
+The four observation messages of one instruction must carry the same stamp.
 
 ## 6. Robot and world
 
@@ -366,3 +374,5 @@ See [installation.md](installation.md).
 | D17 | Website deployed by GitHub Actions to Pages, gated on the parity tests | Free static hosting; a logic mismatch can never reach the public site. |
 | D18 | The fusion study uses synthetic scenes run through the real perception code, with every assumption listed in `dataset.py` | No dataset of people giving this house instructions exists; this tests the decision logic, not human behaviour ([experiments.md](experiments.md#f1-fusion-study-phase-4)). |
 | D19 | The robot keeps the rule-based fusion; the learned models stay in the study | Same accuracy, small gains at equal risk, and they were more than twice as likely to follow a misleading signal. |
+| D20 | An answer to a question is republished as ordinary observations (confidence 1.0) instead of being acted on directly | One decision path: the answer is fused and checked like any command. |
+| D21 | The task manager stops driving when it asks, but keeps driving when it does not understand; a question expires after 30 s | Asking means the goal is in doubt; stray noise is not a reason to stop (there is "stop" for that); a late "yes" must not move the robot. |

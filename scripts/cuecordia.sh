@@ -8,6 +8,7 @@
 #   scripts/cuecordia.sh view [args]    sim + Nav2 + RViz + Gazebo GUI in your browser: http://localhost:6080/vnc.html
 #   scripts/cuecordia.sh tour [goals]   (second terminal, while `view` runs) drive to destinations, print metrics
 #   scripts/cuecordia.sh attach         (second terminal, while `view` runs) shell inside the viewer container
+#   scripts/cuecordia.sh e2e            full system headless: instruct, answer the question, check where it ends up
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 IMAGE=cuecordia:jazzy
@@ -27,5 +28,7 @@ case "${1:-}" in
   tour)  shift; docker exec -it cuecordia_view bash -c "source /opt/ros/jazzy/setup.bash && source ros2_ws/install/setup.bash && \
            ros2 run cuecordia_navigation nav_tour ${*:+--goals $*}" ;;
   attach) docker exec -it cuecordia_view bash -c "source /opt/ros/jazzy/setup.bash; source ros2_ws/install/setup.bash; exec bash" ;;
-  *) sed -n '2,11p' "$0"; exit 1 ;;
+  e2e)   run "cd ros2_ws && colcon build --symlink-install && source install/setup.bash && cd .. && \
+           (ros2 launch cuecordia_bringup cuecordia.launch.py >ros2_ws/log/e2e_system.log 2>&1 &) && python3 scripts/e2e_dialogue.py" ;;
+  *) sed -n '2,12p' "$0"; exit 1 ;;
 esac

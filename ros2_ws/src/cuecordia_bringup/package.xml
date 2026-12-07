@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>cuecordia_bringup</name>
+  <version>0.1.0</version>
+  <description>One launch file for the whole system: simulation, Nav2, intent fusion and task manager.</description>
+  <maintainer email="cuecordia@example.com">Cuecordia developers</maintainer>
+  <license>MIT</license>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>cuecordia_navigation</exec_depend>
+  <exec_depend>cuecordia_perception</exec_depend>
+  <exec_depend>cuecordia_intent_fusion</exec_depend>
+  <exec_depend>cuecordia_task_manager</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

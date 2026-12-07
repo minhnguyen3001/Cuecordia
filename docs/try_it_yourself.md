@@ -8,6 +8,7 @@ Pick the path that fits how much time you have:
 | 5 minutes | [1. Automated tests](#1-run-the-automated-tests-2-minutes-no-window): see everything pass | Docker |
 | 15 minutes | [2. Drive the real simulation](#2-watch-and-drive-the-robot-in-your-browser) and [3. a measured tour](#3-send-the-robot-on-a-measured-tour) | Docker |
 | 5 minutes | [5. Replay perception scenarios in ROS](#5-replay-perception-scenarios-in-ros) | Docker |
+| 5 minutes | [6. Instruct the robot in ROS](#6-instruct-the-robot-in-ros): it asks, you answer, it drives | Docker |
 
 Docker paths: start Docker Desktop (`open -a Docker` on macOS). First time only:
 `scripts/cuecordia.sh image && scripts/cuecordia.sh build` (about 5 GB, a few minutes).
@@ -81,8 +82,7 @@ ros2 topic echo /cuecordia/ground_truth_pose --once
 
 ## 5. Replay perception scenarios in ROS
 
-The 12 research scenarios (the same ones as on the website) can be published as ROS messages, which is how the
-fusion and task-manager nodes will be tested:
+The 12 research scenarios (the same ones as on the website) can be published as ROS messages:
 ```bash
 scripts/cuecordia.sh shell
 ros2 run cuecordia_perception scenario_player --ros-args -p scenario:=speech_gesture_conflict &
@@ -90,6 +90,25 @@ ros2 topic echo /cuecordia/gesture --once      # gesture: point_right, pointing_
 ```
 Leave out `-p scenario:=...` to cycle through all 12 (one per second). Topics: `/cuecordia/speech`, `/cuecordia/gesture`,
 `/cuecordia/head_pose`, `/cuecordia/human_pose`, `/cuecordia/scenario`. Scenario definitions: `cuecordia_ai/cuecordia_ai/scenarios.yaml`.
+
+## 6. Instruct the robot in ROS
+
+Automatic check of the whole system (Gazebo, Nav2, fusion, task manager), no window:
+```bash
+scripts/cuecordia.sh e2e
+```
+It gives the robot conflicting words and pointing, answers its question, stops it mid-drive, and checks on the
+simulator's true position where it ends up. Records: `experiments/results/e2e/dialogue.json`.
+
+By hand, with the same system inside the container:
+```bash
+scripts/cuecordia.sh shell
+ros2 launch cuecordia_bringup cuecordia.launch.py scenario:=speech_gesture_conflict > /tmp/system.log 2>&1 &
+ros2 topic echo /cuecordia/robot_say &         # what the robot says
+# wait for the question (the scenario is replayed every 60 s), then:
+ros2 topic pub --once /cuecordia/answer std_msgs/msg/String "{data: 'east table'}"
+ros2 service call /cuecordia/cancel std_srvs/srv/Trigger      # stop at any time
+```
 
 ## Troubleshooting
 

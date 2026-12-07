@@ -68,6 +68,7 @@ checked against the Python on 682 shared test cases. Diagrams, UML and design de
 | Try it, nothing to install | open the [live demo](https://minhnguyen3001.github.io/Cuecordia/) |
 | Website locally | `python3 -m http.server 8000 --directory web` |
 | Full simulation in your browser | `scripts/cuecordia.sh image` (once), then `scripts/cuecordia.sh view` → http://localhost:6080/vnc.html |
+| Instruct the simulated robot, end to end | `scripts/cuecordia.sh e2e` ([what it does](docs/try_it_yourself.md#6-instruct-the-robot-in-ros)) |
 | All tests | `scripts/cuecordia.sh test` · `.venv/bin/python -m pytest cuecordia_ai/tests` · `node --test web/tests/*.test.mjs` |
 
 The simulation needs only Docker. Setup: [docs/installation.md](docs/installation.md).
@@ -100,7 +101,7 @@ synthetic, so treat these as early numbers.
 cuecordia_ai/        perception + fusion library (Python, no ROS)
 web/             interactive website and its tests
 experiments/     fusion study script and measured results
-ros2_ws/src/     robot, world, navigation, messages, perception nodes (ROS 2 packages)
+ros2_ws/src/     robot, world, navigation, messages, perception, fusion and task-manager nodes (ROS 2)
 docker/          container image          scripts/   build, test, run helpers
 docs/            guides, system design, experiments
 ```

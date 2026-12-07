@@ -1,0 +1,36 @@
+{
+ "cases": [
+  {
+   "case": "speech_gesture_conflict",
+   "asked": "You said \"Go to the east table\" but pointed toward the west table. Which one?",
+   "answered": "east table",
+   "target": "table_right",
+   "final_error_m": 0.097,
+   "seconds": 16.8,
+   "passed": true
+  },
+  {
+   "case": "stop while driving",
+   "drift_after_stop_m": 0.0,
+   "passed": true
+  },
+  {
+   "case": "pointing_only",
+   "asked": "Do you want me to go to the west table?",
+   "answered": "yes",
+   "target": "table_left",
+   "final_error_m": 0.102,
+   "seconds": 6.6,
+   "passed": true
+  },
+  {
+   "case": "clear_command",
+   "asked": "",
+   "answered": "",
+   "target": "kitchen",
+   "final_error_m": 0.05,
+   "seconds": 41.1,
+   "passed": true
+  }
+ ]
+}
