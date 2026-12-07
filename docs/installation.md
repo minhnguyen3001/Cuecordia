@@ -39,7 +39,7 @@ are fully functional.
 3. Build and test the ROS workspace:
    ```bash
    scripts/cuecordia.sh build
-   scripts/cuecordia.sh test      # 63 tests incl. headless simulation + Nav2 (a few minutes)
+   scripts/cuecordia.sh test      # 65 tests incl. headless simulation + Nav2 (a few minutes)
    ```
 4. Run the simulation:
    ```bash
