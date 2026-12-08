@@ -75,6 +75,43 @@ Nav2 had aborted a goal in one end-to-end run because its planner did not acknow
   there is unknown.
 - Tests, another study and a code review ran on the same laptop during parts of the rerun.
 
+### What "pinned" is (non-yielding pedestrians)
+
+3 known-map tours with `yield_to_robot:=false`, in the goal orders of seeds 0, 4 and 3, with the Fast DDS profile,
+recording at 5 Hz the true robot pose, AMCL, both pedestrians' poses, `/cmd_vel`, odometry, the nearest LiDAR return
+and the global costmap cost under the robot. Places reached: 9/9, 9/9, 7/9 (25/27). Records were kept outside
+`experiments/results/` and are not in the repository.
+
+**One push, in seed 3's kitchen-table goal, caused both misses.**
+- The robot was crossing the corridor along pedestrian 1's line (true y 0.31, pedestrian y 0.32) and met it head on.
+  The collision monitor's approach check set `/cmd_vel` to zero for 5.2 s (its "approach" and "continue" log
+  lines); the nearest LiDAR return was 0.17–0.19 m, inside the 0.20 m footprint, so any motion counts as a collision.
+- The box kept its commanded 0.5 m/s and pushed the stopped robot 2.26 m backwards in 5.2 s (true x 1.67 → −0.59)
+  while odometry read 0 m/s. The robot's wheels did not turn, so odometry did not see the motion, and AMCL (which
+  updates only after 0.25 m of odometry motion) stayed put: localisation error rose from 0.03 m to 2.19 m.
+- The error stayed at 2.0–3.1 m for about 42 s until AMCL re-converged by the west wall. In that time the planner
+  planned from the wrong pose ("Failed to create plan" from a believed (0.30, −0.69) and (−1.27, 0.18)) and both goals
+  failed. The following five goals succeeded.
+- The earlier failures fit this pattern: in the 1 s rerun's failed goals the localisation error was 1.9–8.9 m, and
+  in seed 0 the planner failed from believed poses next to the kitchen counter, where the robot was not.
+
+**So "pinned" is mostly not a robot held in place, but a robot pushed while it is (correctly) stopped, then lost.**
+The costmap did not trap it: the global cost under the true pose was 0–58 (of 100) during the push.
+
+**The pedestrian simulation does things a person would not.**
+- A VelocityControl box imposes its velocity regardless of contact, so it can shove a 5 kg robot at full walking
+  speed for 2 m.
+- The driver only controls position along its axis. After contact (seed 3) the box turned to 0.44 rad, walked off
+  diagonally, then stood still at (−1.04, −0.05) for the rest of the tour while still being sent −0.5 m/s. In seed 4,
+  after a light touch at walking speed (yaw then 0.005 rad), its yaw grew about 9 s later to 0.175 rad near its west end and it drifted to y 0.84, after
+  which it walked along the north wall through both doorways. There the robot's footprint and the box overlapped by up
+  to 0.27 m in x-y without either being pushed; height was not recorded, so why is unknown.
+- The corridor goal (0, 0) puts the 0.20 m robot 0.05 m inside pedestrian 1's sweep (box y 0.15–0.45).
+
+No fix was made: the push comes from the simulated pedestrian, and the robot-side change that would stop it (letting
+the robot move while a person is inside its footprint) relaxes the collision check. Three tours cannot rate how often
+this happens; one push in 27 goals here, more in the earlier tours.
+
 ### Single tours (Phase 2, fixed order)
 
 | Condition | Run | Success | Collisions | Mean time (s) | Mean path (m) | Path ratio | Recoveries | Min clearance (m) |
