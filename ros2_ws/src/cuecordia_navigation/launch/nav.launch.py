@@ -10,12 +10,19 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
+from nav2_common.launch import RewrittenYaml
 
 
 def generate_launch_description():
     nav_share = get_package_share_directory('cuecordia_navigation')
     sim_launch = os.path.join(get_package_share_directory('cuecordia_simulation'), 'launch', 'sim.launch.py')
     bringup = os.path.join(get_package_share_directory('nav2_bringup'), 'launch', 'bringup_launch.py')
+    # nav2_bringup evals this as Python, so normalise true/True/false/False to 'True'/'False'.
+    slam = PythonExpression(["'", LaunchConfiguration('slam'), "'.lower() == 'true'"])
+    # SLAM only: unknown cells count as free in the global costmap. The half-built map's specks of unknown among
+    # free cells trap NavFn's gradient trace ("Failed to create a plan from potential"; experiments.md N1).
+    params = RewrittenYaml(source_file=LaunchConfiguration('params_file'), convert_types=True, param_rewrites={
+        'global_costmap.global_costmap.ros__parameters.track_unknown_space': PythonExpression(['not ', slam])})
     return LaunchDescription([
         DeclareLaunchArgument('slam', default_value='False'),
         DeclareLaunchArgument('map', default_value=os.path.join(nav_share, 'maps', 'cuecordia_home.yaml')),
@@ -27,10 +34,9 @@ def generate_launch_description():
             'pedestrians': LaunchConfiguration('pedestrians'),
             'yield_to_robot': LaunchConfiguration('yield_to_robot'), 'gui': LaunchConfiguration('gui')}.items()),
         IncludeLaunchDescription(PythonLaunchDescriptionSource(bringup), launch_arguments={
-            # nav2_bringup evals this as Python, so normalise true/True/false/False to 'True'/'False'.
-            'slam': PythonExpression(["'", LaunchConfiguration('slam'), "'.lower() == 'true'"]),
+            'slam': slam,
             'map': LaunchConfiguration('map'),
-            'params_file': LaunchConfiguration('params_file'),
+            'params_file': params,
             'use_sim_time': 'True',
             'autostart': 'True',
         }.items()),

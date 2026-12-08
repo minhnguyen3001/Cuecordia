@@ -110,10 +110,46 @@ Without pedestrians (4-goal check during development): 4/4, 0 recoveries.
    among dynamic obstacles).
 3. **SLAM is less repeatable than the known map.** One SLAM run missed 2 goals (planning into
    unexplored space early, NavFn "Failed to create a plan from potential"); the next reached 9/9.
+   Cause found and fixed later (see below).
+
+### SLAM: the planner trapped by a half-built map (fixed)
+
+**Cause.** Far from the robot, the SLAM map is free cells speckled with single unknown cells (rays are
+sparse at range). NavFn treats unknown as cost 253 and free as 50, so the potential field gets a spike at
+each speck. NavFn finds a potential, then follows its gradient back to the robot; near a speck the trace
+can step back and forth between two points that differ by rounding, which its exact-equality
+oscillation check misses. It runs out of steps ("path too long" in NavFn's debug log) and the planner
+reports "Failed to create a plan from potential when a legal potential was found". While the robot does
+not move, the map does not change and every replan fails the same way.
+
+**Evidence.** A Python port of Jazzy NavFn, replayed on recorded `/global_costmap/costmap_raw` frames,
+reproduced Nav2's own search step counts on 50 of 82 logged plans (the rest were probably planned on a
+slightly different frame). Planning from the robot to all 9 goals on 61 frames: 3 of 549 plans failed
+this way. With the unknown specks set to free, all 3 succeeded; with every unknown cell free, 549/549.
+
+**Fix.** With `slam:=true`, `nav.launch.py` sets the global costmap's `track_unknown_space` to false, so
+unknown counts as free for planning. The known-map (AMCL) mode is unchanged. Swapping in Smac 2D
+instead was tried and was worse: 31/45, two tours lost all goals after the robot stopped in an inflated
+cell ("Start occupied", which NavFn tolerates).
+
+| SLAM, default goal order, yielding pedestrians | Reached | Tours with the NavFn failure | Its count | Near-collisions | Recoveries | Mean time (s) | Median path ratio |
+|---|---|---|---|---|---|---|---|
+| Before (5 tours) | 42/45 | 5/5 | 34 | 0/45 | 70 | 31.9 | 1.48 |
+| After (4 complete tours) | 36/36 | 0/4 | 0 | 1/36 | 22 | 34.0 | 1.46 |
+
+- Before: 2 of the 3 misses were this failure (kitchen, living room); the third was the controller
+  making no progress (meeting table). A further 3-goal run, made to record costmap frames, had no failure.
+- A 5th tour after the fix reached 8/8 places and then stopped answering on the way home: Nav2 logged
+  nothing more and the tour's cancel was never answered, so it has no record. Cause not found; it
+  counts as a miss, 44/45 in all, and the NavFn failure did not occur in it either.
+- The near-collision was 0.200 m (threshold 0.21 m). Five tours cannot tell whether planning through
+  unknown as free makes these more likely.
+- 4 of the 5 tours before had NavFn debug logging on; the tours after did not. Records are not kept in
+  `experiments/results/`.
 
 ### Limitations
 
-- SLAM was run only twice. Known-map conditions have 5 tours each: goal order is shuffled, but the spawn point and the
+- SLAM has few tours: the two single runs above, then 5 before and 5 after the fix, all in one goal order. Known-map conditions have 5 tours each: goal order is shuffled, but the spawn point and the
   pedestrians' paths are not varied.
 - Pedestrians are boxes on fixed lines; yielding makes the benchmark easier than real crowds.
 - Collision is a LiDAR-distance proxy.

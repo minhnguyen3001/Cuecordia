@@ -7,6 +7,7 @@
   <license>MIT</license>
   <exec_depend>cuecordia_simulation</exec_depend>
   <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>nav2_common</exec_depend>
   <exec_depend>nav2_simple_commander</exec_depend>
   <exec_depend>slam_toolbox</exec_depend>
   <exec_depend>rclpy</exec_depend>

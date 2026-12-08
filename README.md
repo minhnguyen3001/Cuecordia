@@ -86,7 +86,7 @@ Nav2 tours of all 9 places, judged on the simulator's true robot position ([deta
 |---|---|---|
 | Known map, pedestrians step aside (5 tours, shuffled order) | 45/45 | 0 |
 | Known map, pedestrians don't step aside (5 tours, shuffled order) | 23/45 | 13 |
-| Live SLAM mapping, pedestrians step aside (2 tours) | 9/9 and 7/9 | 0 |
+| Live SLAM mapping, pedestrians step aside (5 tours; one stopped responding on the way home) | 44/45 | 1 (in the 4 recorded tours) |
 
 Understanding where you want it to go, on 20,000 synthetic test scenes (no real people; [details](docs/experiments.md#f1-fusion-study-phase-4)):
 

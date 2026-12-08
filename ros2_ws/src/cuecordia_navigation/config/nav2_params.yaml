@@ -242,7 +242,7 @@ global_costmap:
       robot_base_frame: base_link
       robot_radius: 0.20  # Cuecordia: 0.20 m base
       resolution: 0.05
-      track_unknown_space: true
+      track_unknown_space: true  # Cuecordia: false with slam:=true (nav.launch.py)
       plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
       obstacle_layer:
         plugin: "nav2_costmap_2d::ObstacleLayer"
