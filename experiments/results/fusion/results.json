@@ -1058,16 +1058,16 @@
   "robot's full policy (D + checks)": {
    "all": {
     "wrong_action": [
-     0.0166,
-     0.0031
+     0.0163,
+     0.003
     ],
     "correct_action": [
      0.4092,
      0.0072
     ],
     "asks": [
-     0.5258,
-     0.0063
+     0.526,
+     0.0064
     ],
     "no_evidence": [
      0.0484,
@@ -1102,16 +1102,16 @@
    },
    "a signal misleads": {
     "wrong_action": [
-     0.1551,
-     0.0255
+     0.1532,
+     0.0252
     ],
     "correct_action": [
      0.0507,
      0.0133
     ],
     "asks": [
-     0.7697,
-     0.0196
+     0.7716,
+     0.0198
     ],
     "no_evidence": [
      0.0245,
@@ -1124,16 +1124,16 @@
    },
    "speech and pointing both say where": {
     "wrong_action": [
-     0.0203,
-     0.004
+     0.0198,
+     0.0039
     ],
     "correct_action": [
      0.6974,
      0.0106
     ],
     "asks": [
-     0.2823,
-     0.0102
+     0.2828,
+     0.01
     ],
     "no_evidence": [
      0.0,
@@ -1184,12 +1184,12 @@
    0.0071
   ],
   "wrong_action: full - D": [
-   -0.0022,
-   0.0005
+   -0.0024,
+   0.0006
   ],
   "asks: full - D": [
-   0.0809,
-   0.0032
+   0.0811,
+   0.0033
   ]
  },
  "misleading_wrong_at_equal_risk": {
@@ -4282,9 +4282,9 @@
   "robot's full policy (D + checks)": {
    "all": [
     {
-     "wrong_action": 0.0195,
+     "wrong_action": 0.019,
      "correct_action": 0.401,
-     "asks": 0.54,
+     "asks": 0.5405,
      "no_evidence": 0.0395,
      "wrong_without_pointing": 0.0105
     },
@@ -4296,16 +4296,16 @@
      "wrong_without_pointing": 0.0105
     },
     {
-     "wrong_action": 0.0245,
+     "wrong_action": 0.024,
      "correct_action": 0.3985,
-     "asks": 0.525,
+     "asks": 0.5255,
      "no_evidence": 0.052,
      "wrong_without_pointing": 0.0115
     },
     {
-     "wrong_action": 0.012,
+     "wrong_action": 0.0115,
      "correct_action": 0.4245,
-     "asks": 0.5145,
+     "asks": 0.515,
      "no_evidence": 0.049,
      "wrong_without_pointing": 0.0075
     },
@@ -4324,9 +4324,9 @@
      "wrong_without_pointing": 0.007
     },
     {
-     "wrong_action": 0.0145,
+     "wrong_action": 0.014,
      "correct_action": 0.399,
-     "asks": 0.5295,
+     "asks": 0.53,
      "no_evidence": 0.057,
      "wrong_without_pointing": 0.0065
     },
@@ -4426,9 +4426,9 @@
    ],
    "a signal misleads": [
     {
-     "wrong_action": 0.1784037558685446,
+     "wrong_action": 0.17370892018779344,
      "correct_action": 0.046948356807511735,
-     "asks": 0.755868544600939,
+     "asks": 0.7605633802816901,
      "no_evidence": 0.018779342723004695,
      "wrong_without_pointing": 0.09859154929577464
     },
@@ -4440,16 +4440,16 @@
      "wrong_without_pointing": 0.08974358974358974
     },
     {
-     "wrong_action": 0.22772277227722773,
+     "wrong_action": 0.22277227722772278,
      "correct_action": 0.024752475247524754,
-     "asks": 0.7326732673267327,
+     "asks": 0.7376237623762376,
      "no_evidence": 0.01485148514851485,
      "wrong_without_pointing": 0.10891089108910891
     },
     {
-     "wrong_action": 0.1188118811881188,
+     "wrong_action": 0.11386138613861387,
      "correct_action": 0.06435643564356436,
-     "asks": 0.7821782178217822,
+     "asks": 0.7871287128712872,
      "no_evidence": 0.034653465346534656,
      "wrong_without_pointing": 0.07425742574257425
     },
@@ -4468,9 +4468,9 @@
      "wrong_without_pointing": 0.07446808510638298
     },
     {
-     "wrong_action": 0.1278538812785388,
+     "wrong_action": 0.1232876712328767,
      "correct_action": 0.045662100456621,
-     "asks": 0.817351598173516,
+     "asks": 0.821917808219178,
      "no_evidence": 0.0091324200913242,
      "wrong_without_pointing": 0.0593607305936073
     },
@@ -4498,9 +4498,9 @@
    ],
    "speech and pointing both say where": [
     {
-     "wrong_action": 0.02346805736636245,
+     "wrong_action": 0.02216427640156454,
      "correct_action": 0.7157757496740548,
-     "asks": 0.2607561929595828,
+     "asks": 0.2620599739243807,
      "no_evidence": 0.0,
      "wrong_without_pointing": 0.0
     },
@@ -4512,16 +4512,16 @@
      "wrong_without_pointing": 0.0
     },
     {
-     "wrong_action": 0.030826140567200986,
+     "wrong_action": 0.029593094944512947,
      "correct_action": 0.6818742293464858,
-     "asks": 0.2872996300863132,
+     "asks": 0.2885326757090012,
      "no_evidence": 0.0,
      "wrong_without_pointing": 0.0
     },
     {
-     "wrong_action": 0.011278195488721804,
+     "wrong_action": 0.010025062656641603,
      "correct_action": 0.7167919799498746,
-     "asks": 0.2719298245614035,
+     "asks": 0.2731829573934837,
      "no_evidence": 0.0,
      "wrong_without_pointing": 0.0
     },
@@ -4540,9 +4540,9 @@
      "wrong_without_pointing": 0.0
     },
     {
-     "wrong_action": 0.020486555697823303,
+     "wrong_action": 0.019206145966709345,
      "correct_action": 0.6939820742637645,
-     "asks": 0.2855313700384123,
+     "asks": 0.28681177976952626,
      "no_evidence": 0.0,
      "wrong_without_pointing": 0.0
     },

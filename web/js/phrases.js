@@ -24,9 +24,21 @@ const YES = new Set(['yes', 'yeah', 'yep', 'yup', 'ok', 'okay', 'sure', 'correct
 const NO = new Set(['no', 'nope', 'nah', 'cancel', 'nothing', 'neither', 'never']);
 const FILLER = new Set(['please', 'thanks', 'thank', 'you', 'go', 'ahead', 'do', 'it', "that's", "it's", 'is', 'that', 'fine']);
 
+const wordsOf = (text) => text.toLowerCase().replace(/’/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
+
+/** A "no", possibly not typed to the end yet ("n", "no th"): not a reason to take the question away. */
+export function couldBeNo(text) {
+  const words = wordsOf(text);
+  if (!words.length) return false;
+  const last = words.pop();
+  if (!words.length) return [...NO].some((w) => w.startsWith(last));
+  return words.some((w) => NO.has(w)) && words.every((w) => NO.has(w) || FILLER.has(w))
+    && [...NO, ...FILLER].some((w) => w.startsWith(last));
+}
+
 /** true or false when the whole text is a yes or a no; null when it says anything else. */
 export function yesNo(text) {
-  const words = text.toLowerCase().replace(/’/g, "'").split(/[^\p{L}']+/u).filter(Boolean);
+  const words = wordsOf(text);
   const only = (set) => words.every((w) => set.has(w) || FILLER.has(w));
   if (words.some((w) => NO.has(w))) return only(NO) ? false : null;
   const agrees = words.some((w) => YES.has(w)) || (words.includes('go') && words.includes('ahead'));
@@ -39,7 +51,12 @@ export function yesNo(text) {
  */
 export function chooseAlternative(guesses, read, blocks) {
   const [top] = guesses;
-  if (yesNo(top.transcript) !== null || read(top.transcript).action !== 'unknown' || guesses.some((g) => blocks(g.transcript))) return top;
+  const lessSure = (g) => ({ transcript: g.transcript, confidence: (top.confidence || 0.8) * 0.8 });
+  if (yesNo(top.transcript) !== null) {
+    const stop = guesses.find((g) => read(g.transcript).action === 'stop');   // never confirm past a possible "stop"
+    return stop ? lessSure(stop) : top;
+  }
+  if (read(top.transcript).action !== 'unknown' || guesses.some((g) => blocks(g.transcript))) return top;
   const other = guesses.find((g) => read(g.transcript).action !== 'unknown');
-  return other ? { transcript: other.transcript, confidence: (top.confidence || 0.8) * 0.8 } : top;
+  return other ? lessSure(other) : top;
 }

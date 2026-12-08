@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { blocksAction, indexLocations, negates, parseSpeech } from '../js/cuecordia.js';
-import { chooseAlternative, EXAMPLES, isPlain, yesNo } from '../js/phrases.js';
+import { chooseAlternative, couldBeNo, EXAMPLES, isPlain, yesNo } from '../js/phrases.js';
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url)));
 const cfg = read('../data/config.json');
@@ -60,4 +60,14 @@ test('only a whole "yes" or "no" answers the robot\'s question', () => {
     assert.equal(yesNo(t), null, t);
   }
   assert.equal(pick(['yes', 'go to the kitchen']).transcript, 'yes');   // a yes is not traded for a later guess
+});
+
+test('a "stop" among the guesses beats a "yes" or "no" heard first', () => {
+  assert.equal(pick(['okay', 'stop']).transcript, 'stop');
+  assert.equal(pick(['no', 'go home', 'stop']).transcript, 'stop');
+});
+
+test('a "no" still being typed is not taken for an instruction that cancels the question', () => {
+  for (const t of ['n', 'no', 'nope', 'no th', 'no thanks', 'never', 'can']) assert.ok(couldBeNo(t), t);
+  for (const t of ['', "don't", 'not the', 'no kitchen', 'go', 'please']) assert.ok(!couldBeNo(t), t);
 });

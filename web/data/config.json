@@ -171,21 +171,10 @@
      "towards",
      "toward",
      "into",
-     "in",
-     "at",
      "over",
-     "up",
-     "down",
-     "near",
-     "next to",
-     "by",
-     "of",
      "the",
      "a",
      "an",
-     "my",
-     "our",
-     "your",
      "side",
      "one",
      "me",
@@ -197,8 +186,21 @@
      "return",
      "back",
      "straight",
-     "on",
      "yes"
+    ],
+    "with_go": [
+     "in",
+     "on",
+     "at",
+     "near",
+     "by",
+     "next to",
+     "of",
+     "my",
+     "our",
+     "your",
+     "up",
+     "down"
     ]
    },
    "qualifiers": {
@@ -352,11 +354,13 @@
      "về",
      "qua",
      "sang",
-     "ở",
      "của",
      "đi",
      "lại",
      "với"
+    ],
+    "with_go": [
+     "ở"
     ]
    },
    "qualifiers": {
@@ -538,11 +542,13 @@
      "走",
      "的",
      "那里",
-     "里",
      "边",
      "张",
      "个",
      "给我"
+    ],
+    "with_go": [
+     "里"
     ]
    },
    "qualifiers": {
@@ -736,12 +742,14 @@
      "una",
      "de",
      "del",
-     "en",
      "hacia",
      "hasta",
      "para",
      "más",
      "me"
+    ],
+    "with_go": [
+     "en"
     ]
    },
    "qualifiers": {
@@ -934,12 +942,14 @@
      "de",
      "du",
      "d",
-     "dans",
-     "en",
      "vers",
      "jusqu",
      "plus",
      "moi"
+    ],
+    "with_go": [
+     "dans",
+     "en"
     ]
    },
    "qualifiers": {
@@ -1102,11 +1112,8 @@
      "रोबोट",
      "अब",
      "अभी",
-     "में",
-     "पर",
      "को",
      "के",
-     "की",
      "का",
      "पास",
      "तक",
@@ -1115,6 +1122,11 @@
      "वाली",
      "वाले",
      "मुझे"
+    ],
+    "with_go": [
+     "में",
+     "पर",
+     "की"
     ]
    },
    "qualifiers": {

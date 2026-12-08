@@ -17,6 +17,12 @@ PLAIN = [
     ('fr', 'Va à la table la plus proche'), ('hi', 'रसोई में जाओ'), ('hi', 'सबसे पास वाली मेज़ पर जाओ'),
 ]
 MENTIONS = [
+    # saying where something is: a short answer to someone else, not a request
+    ('en', 'on the kitchen table'), ('en', 'the robot in the kitchen'), ('en', 'next to the east table'),
+    ('en', 'near my kitchen'), ('en', 'at the meeting room'), ('es', 'en la cocina'), ('fr', 'dans la cuisine'),
+    ('hi', 'रसोई में'), ('zh', '厨房里'), ('vi', 'ở bếp'),
+    # real words that merely look like a misspelt place word
+    ('en', 'go eat in the kitchen'), ('en', 'go stable kitchen'),
     ('en', 'we ate in the kitchen yesterday'), ('en', 'kitchen smells great'), ('en', 'I might go home early'),
     ('en', 'Sam, can you go to the kitchen'), ('en', 'my laptop is on the east table'),
     # "I am going to the kitchen" is news about the speaker, not a request

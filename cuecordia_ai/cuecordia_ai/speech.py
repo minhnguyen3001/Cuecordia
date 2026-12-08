@@ -125,10 +125,13 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
         obs.confidence = round(max(0.0, min(1.0, asr_confidence * quality)), 4)
         if action in ('go_to', 'come_back'):
             # "go to the cofee table": in a command, a near-miss of a place word is that word, not extra talk
+            # only when no place was spelt right, so that "go eat in the kitchen" does not lose "eat" to "east"
             names = {*aliases, *(w for a in aliases for w in a.split())}
-            misspelt = [w for w in s.split() if lang == 'en' and has(words['go_verbs'])
+            going = has(words['go_verbs'])
+            misspelt = [w for w in s.split() if lang == 'en' and going and not place
                         and any(difflib.SequenceMatcher(None, w, n).ratio() >= sc['fuzzy_ratio'] for n in names)]
             known = [*words['go_verbs'], *words['come_back'], *words['come_back_alone'], *words['polite']['words'],
+                     *(words['polite']['with_go'] if going else []),   # "on the kitchen table" alone only says where
                      *(p for group in ('qualifiers', 'categories') for ps in words[group].values() for p in ps),
                      *aliases, *misspelt]
             obs.mention = _says_more(s, known, lang)

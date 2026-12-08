@@ -145,14 +145,14 @@ leads by ≥ 0.30, otherwise ask. "No evidence" means neither speech nor pointin
 | D all three, rules | 68.3 ± 0.7 | 20.5 | 1.9 ± 0.3 | 42.5 | 44.5 | 11.2 | 13.0 |
 | E logistic regression | 68.3 ± 0.8 | 20.5 | 4.9 ± 0.3 | 56.4 | 27.6 | 11.2 | 4.3 |
 | F small neural net | 68.4 ± 0.7 | 20.4 | 5.9 ± 0.5 | 58.4 | 24.6 | 11.2 | 5.1 |
-| Full policy | – | – | 1.7 ± 0.3 | 40.9 | 52.6 | 4.8 | – |
+| Full policy | – | – | 1.6 ± 0.3 | 40.9 | 52.6 | 4.8 | – |
 
 "Right place" counts the top choice (a k-way tie counts 1/k). Calibration error (ECE) is the average gap between
 stated confidence and how often the model was right, over scenes with evidence; lower is better.
 
 Paired differences over the same test scenes (percentage points):
 speech + pointing − speech only **+16.0 ± 0.4**; adding gaze (D − C) **+0.65 ± 0.24**;
-E − D accuracy +0.01 ± 0.15; full policy − D: wrong moves −0.22 ± 0.05, questions +8.1 ± 0.3.
+E − D accuracy +0.01 ± 0.15; full policy − D: wrong moves −0.24 ± 0.06, questions +8.1 ± 0.3.
 
 ### Rules versus learned models
 
@@ -179,11 +179,11 @@ review and changes no number above.
 |---|---|---|
 | D, never asking | 64.1 | – |
 | D, clear-winner rule | 17.6 ± 2.8 | 17.6 ± 2.8 |
-| Full policy | 15.5 ± 2.5 | – |
+| Full policy | 15.3 ± 2.5 | – |
 | E logistic regression | 37.9 ± 3.1 | 18.0 ± 3.1 |
 | F small neural net | 40.4 ± 3.0 | 18.0 ± 3.1 |
 
-- Asking helps far less here than overall. About half of the full policy's wrong moves (0.85 of 1.7 points of all
+- Asking helps far less here than overall. About half of the full policy's wrong moves (0.85 of 1.6 points of all
   scenes) happen with no usable pointing, so nothing can contradict the words.
 - With the shared 0.70 rule the learned models make more than twice as many wrong moves on misleading scenes, but
   that is their different operating point (they move more everywhere), not a sign that they trust signals more.
@@ -192,7 +192,7 @@ review and changes no number above.
   This column barely separates models: nearly all wrong moves happen on misleading scenes, so equal overall risk
   means almost the same number there. On this evidence neither the rules nor the learned models are safer when a
   signal misleads.
-- The robot's extra rules prevent a few wrong moves (−0.22 points) for many more questions (+8.1 points). Most of
+- The robot's extra rules prevent a few wrong moves (−0.24 points) for many more questions (+8.1 points). Most of
   those extra questions replace "no evidence": a confirmation instead of a shrug.
 
 ### Limitations
@@ -364,8 +364,9 @@ AI model. Results in `experiments/mention/results.json`.
 
 **What it showed.** Unwanted drives almost disappear, and chatty requests now cost one confirmation: "I think I left the
 stove light on, can you pop into the kitchen and have a look?" is asked, not driven. Short commands like the examples on
-the website still drive at once. A remark heard while the robot is driving stops it to ask (D21). The word lists were not
-adjusted after these figures.
+the website still drive at once. A remark heard while the robot is driving stops it to ask (D21). A later review found remarks
+that still drove ("on the kitchen table", "go eat in the kitchen"); words saying where something is now count only
+with a "go" word, and the figures above are unchanged by that.
 
 **Limitations.** All sentences were written by AI models. The politeness lists outside English were not checked by native
 speakers. "Come here", "move forward" and "move back" are not covered: they name no place.

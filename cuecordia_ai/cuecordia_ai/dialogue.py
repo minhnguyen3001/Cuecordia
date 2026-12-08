@@ -63,6 +63,8 @@ def resolve_answer(text: str, asked: IntentEstimate, locs: Dict[str, Location],
     # "yes" only means something when it is the whole answer and exactly one thing was proposed
     # "go ahead" confirms here; the parser alone would read it as "move forward"
     if (words & YES or {'go', 'ahead'} <= words) and words <= YES | FILLER:
+        if correction:
+            return unsure                                # "no, go ahead" says both
         proposals = [o for o in asked.options if o not in DECLINE_OPTIONS]
         by_label = {loc.label: key for key, loc in locs.items()}
         if len(proposals) == 1 and proposals[0] in by_label:

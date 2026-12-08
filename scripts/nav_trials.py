@@ -72,7 +72,8 @@ def summarise(tours: list) -> dict:
              'total_recoveries': sum(g['recoveries'] for g in every)}
             | {k: mean_ci(v) for k, v in per_tour.items()}
             | {'median_path_ratio': statistics.median(ratios) if ratios else None,
-               'max_final_error_m': max((g['final_error_m'] for g in won), default=None)})
+               'max_final_error_m': max((g['final_error_m'] for g in every if g['success']), default=None),
+               'false_successes': sum(g['success'] for g in every) - len(won)})
 
 
 def main() -> None:

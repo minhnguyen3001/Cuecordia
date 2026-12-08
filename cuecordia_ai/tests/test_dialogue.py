@@ -125,3 +125,9 @@ def test_go_ahead_confirms_the_proposal_instead_of_driving_forward(locs, cfg):
     asked = _asked('pointing_only', locs, cfg)
     assert resolve_answer('go ahead', asked, locs, cfg).target == 'table_left'
     assert resolve_answer('go ahead please', asked, locs, cfg).target == 'table_left'
+
+
+@pytest.mark.parametrize('answer', ['no, go ahead', 'no, yes', 'nope. okay'])
+def test_a_no_followed_by_a_yes_settles_nothing(answer, locs, cfg):
+    heard = resolve_answer(answer, _asked('pointing_only', locs, cfg), locs, cfg)
+    assert heard is None or heard.action == 'unknown'

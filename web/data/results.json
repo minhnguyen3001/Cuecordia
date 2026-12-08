@@ -1,8 +1,8 @@
 {
  "fusion": {
   "robot": {
-   "asks": 0.5258,
-   "wrong_action": 0.0166
+   "asks": 0.526,
+   "wrong_action": 0.0163
   },
   "rows": [
    {

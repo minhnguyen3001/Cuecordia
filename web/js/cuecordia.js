@@ -143,10 +143,13 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
     Object.assign(obs, { action, target, qualifier, confidence: round(Math.max(0, Math.min(1, asrConfidence * quality)), 4) });
     if (action === 'go_to' || action === 'come_back') {
       // "go to the cofee table": in a command, a near-miss of a place word is that word, not extra talk
+      // only when no place was spelt right, so that "go eat in the kitchen" does not lose "eat" to "east"
       const names = [...aliases.keys()].flatMap((a) => [a, ...a.split(' ')]);
-      const misspelt = lang === 'en' && hears(words.go_verbs)
+      const going = hears(words.go_verbs);
+      const misspelt = lang === 'en' && going && !place
         ? s.split(' ').filter((w) => names.some((n) => seqRatio(w, n) >= sc.fuzzy_ratio)) : [];
       const known = [...words.go_verbs, ...words.come_back, ...words.come_back_alone, ...words.polite.words,
+        ...(going ? words.polite.with_go : []),            // "on the kitchen table" alone only says where
         ...Object.values(words.qualifiers).flat(), ...Object.values(words.categories).flat(), ...aliases.keys(), ...misspelt];
       obs.mention = saysMore(s, known, lang);
     }

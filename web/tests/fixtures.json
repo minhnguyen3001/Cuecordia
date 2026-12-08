@@ -6911,6 +6911,126 @@
    "text": "\u0938\u092c\u0938\u0947 \u092a\u093e\u0938 \u0935\u093e\u0932\u0940 \u092e\u0947\u091c\u093c \u092a\u0930 \u091c\u093e\u0913"
   },
   {
+   "expected": "en",
+   "preferred": "en",
+   "text": "on the kitchen table"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "on the kitchen table"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "the robot in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "the robot in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "next to the east table"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "next to the east table"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "near my kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "near my kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "at the meeting room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "at the meeting room"
+  },
+  {
+   "expected": "es",
+   "preferred": "en",
+   "text": "en la cocina"
+  },
+  {
+   "expected": "es",
+   "preferred": "fr",
+   "text": "en la cocina"
+  },
+  {
+   "expected": "fr",
+   "preferred": "en",
+   "text": "dans la cuisine"
+  },
+  {
+   "expected": "fr",
+   "preferred": "fr",
+   "text": "dans la cuisine"
+  },
+  {
+   "expected": "hi",
+   "preferred": "en",
+   "text": "\u0930\u0938\u094b\u0908 \u092e\u0947\u0902"
+  },
+  {
+   "expected": "hi",
+   "preferred": "fr",
+   "text": "\u0930\u0938\u094b\u0908 \u092e\u0947\u0902"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u53a8\u623f\u91cc"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u53a8\u623f\u91cc"
+  },
+  {
+   "expected": "vi",
+   "preferred": "en",
+   "text": "\u1edf b\u1ebfp"
+  },
+  {
+   "expected": "vi",
+   "preferred": "fr",
+   "text": "\u1edf b\u1ebfp"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go eat in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go eat in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go stable kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go stable kitchen"
+  },
+  {
    "expected": "vi",
    "preferred": "en",
    "text": "T\u00f4i \u0111i v\u00e0o b\u1ebfp"
@@ -63215,7 +63335,7 @@
     "action": "go_to",
     "available": true,
     "confidence": 0.8,
-    "mention": false,
+    "mention": true,
     "qualifier": "",
     "target": "kitchen",
     "transcript": "rentre dans la cuisine"
@@ -64986,6 +65106,174 @@
    },
    "lang": "hi",
    "text": "\u0938\u092c\u0938\u0947 \u092a\u093e\u0938 \u0935\u093e\u0932\u0940 \u092e\u0947\u091c\u093c \u092a\u0930 \u091c\u093e\u0913"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "on the kitchen table"
+   },
+   "lang": "en",
+   "text": "on the kitchen table"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "the robot in the kitchen"
+   },
+   "lang": "en",
+   "text": "the robot in the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "table_right",
+    "transcript": "next to the east table"
+   },
+   "lang": "en",
+   "text": "next to the east table"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "near my kitchen"
+   },
+   "lang": "en",
+   "text": "near my kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "meeting_room",
+    "transcript": "at the meeting room"
+   },
+   "lang": "en",
+   "text": "at the meeting room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "en la cocina"
+   },
+   "lang": "es",
+   "text": "en la cocina"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "dans la cuisine"
+   },
+   "lang": "fr",
+   "text": "dans la cuisine"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u0930\u0938\u094b\u0908 \u092e\u0947\u0902"
+   },
+   "lang": "hi",
+   "text": "\u0930\u0938\u094b\u0908 \u092e\u0947\u0902"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u53a8\u623f\u91cc"
+   },
+   "lang": "zh",
+   "text": "\u53a8\u623f\u91cc"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u1edf b\u1ebfp"
+   },
+   "lang": "vi",
+   "text": "\u1edf b\u1ebfp"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "go eat in the kitchen"
+   },
+   "lang": "en",
+   "text": "go eat in the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "go stable kitchen"
+   },
+   "lang": "en",
+   "text": "go stable kitchen"
   },
   {
    "asr": 1.0,

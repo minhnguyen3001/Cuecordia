@@ -26,7 +26,8 @@ def test_intervals_are_over_tours_not_goals():
 
 def test_reached_means_the_robot_was_really_there():
     s = trials.summarise([_tour(1.0, 0.0, [(True, 3.0, 2.0, 0.1), (True, 8.0, 2.0, 3.3)])])     # Nav2 was wrong once
-    assert (s['reached'], s['reached_rate'][0], s['max_final_error_m']) == (1, 0.5, 0.1)
+    # the largest error is over what Nav2 called a success, so that its wrong ones stay visible
+    assert (s['reached'], s['reached_rate'][0], s['max_final_error_m'], s['false_successes']) == (1, 0.5, 3.3, 1)
     assert (s['mean_time_s'], s['near_collisions'], s['total_recoveries']) == (10.0, 0, 2)
 
 

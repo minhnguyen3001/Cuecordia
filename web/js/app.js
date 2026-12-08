@@ -5,7 +5,7 @@ import {
 } from './cuecordia.js';
 import { buildGrid, nearestFree, pathLength, plan } from './planner.js';
 import { pedestrianDiscs, stepPedestrians, stepRobot } from './drive.js';
-import { chooseAlternative, EXAMPLES, isPlain, languageNote, yesNo } from './phrases.js';
+import { chooseAlternative, couldBeNo, EXAMPLES, isPlain, languageNote, yesNo } from './phrases.js';
 import { loadModel, MODEL, suggestionOf } from './llm.js';
 
 const $ = (s, root = document) => root.querySelector(s);
@@ -22,7 +22,7 @@ const state = {
   robot: { x: -4.5, y: -2.5, heading: 0 },
   hand: 'none', handTip: null,
   gaze: 'robot', gazeTip: null,
-  options: [],          // the choices of the question on screen
+  options: [], askedAt: 0,   // the choices of the question on screen, and when it was asked
   conf: { speech: 0.95, hand: 0.9, face: 0.95 },
   camera: null, cameraStop: null, cameraRays: { hand: null, gaze: null },
   preview: null, previewKey: '',
@@ -391,6 +391,8 @@ function answer(option) {
   }
 }
 
+const ANSWER_MS = 30000;     // as on the robot (D21): a late "yes" must not move it
+
 /** "yes" or "no" in the box while a question is on screen: true or false, otherwise null. */
 const reply = () => (!$('#bubble').hidden && $('#bubble button') ? yesNo($('#say').value) : null);
 
@@ -399,7 +401,10 @@ function answerAloud(yes) {
   $('#say').value = '';                    // used up: left there, "go ahead" would next read as "move forward"
   const now = compute();
   auto.done = intentKey(now.obs, now.est); // a hand still held up does not reopen the question
-  if (!yes) answer('no');
+  if (performance.now() - state.askedAt > ANSWER_MS) {
+    say('That question has expired. Please tell me again.', [], 3500);
+    setStatus('The robot is waiting for a new instruction.');
+  } else if (!yes) answer('no');
   else if (proposals.length === 1) answer(proposals[0]);
   else setStatus(`Say which one: ${proposals.join(' or ')}.`);
   update();
@@ -493,7 +498,9 @@ function renderDynamic() {
 // ---------------------------------------------------------------- speech bubble
 function say(text, options = [], hideAfter = 0, focus = true) {
   const b = $('#bubble');
+  dropAnswer();
   state.options = options;
+  state.askedAt = performance.now();
   clearTimeout(state.bubbleTimer);
   b.innerHTML = '';
   const p = document.createElement('p'); p.textContent = text; b.append(p);
@@ -511,7 +518,12 @@ function say(text, options = [], hideAfter = 0, focus = true) {
   if (options.length && focus) b.querySelector('button').focus({ preventScroll: true });
   if (hideAfter) state.bubbleTimer = setTimeout(hideBubble, hideAfter);
 }
-function hideBubble() { $('#bubble').hidden = true; }
+function hideBubble() { dropAnswer(); $('#bubble').hidden = true; }
+
+/** A question is leaving the screen: a "go ahead" meant for it must not linger and later read as "move forward". */
+function dropAnswer() {
+  if (reply() !== null) $('#say').value = '';
+}
 
 function positionBubble() {
   const b = $('#bubble');
@@ -650,7 +662,8 @@ function typed() {
   // some languages put "don't" after the place, so the robot may have set off already: stop it
   if (negates(text, cfg, languageOf(text))) {
     if (state.nav) { halt('Stopped: you said not to. Waiting for the next instruction.'); auto.done = ''; }
-    if ($('#bubble button')) { hideBubble(); auto.done = ''; }   // and no old question stays to be said yes to
+    // and no old question stays to be said yes to; a "no" being typed is the answer to it, not a new "don't"
+    if ($('#bubble button') && !couldBeNo(text)) { hideBubble(); auto.done = ''; }
   }
   signal('typing');
 }
