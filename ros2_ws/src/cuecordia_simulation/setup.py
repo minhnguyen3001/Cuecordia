@@ -21,5 +21,6 @@ setup(
     description='Gazebo world, bridge and pedestrians for Cuecordia.',
     license='MIT',
     tests_require=['pytest'],
-    entry_points={'console_scripts': ['pedestrian_driver = cuecordia_simulation.pedestrian_driver:main']},
+    entry_points={'console_scripts': ['pedestrian_driver = cuecordia_simulation.pedestrian_driver:main',
+                                      'cmd_vel_watchdog = cuecordia_simulation.cmd_vel_watchdog:main']},
 )

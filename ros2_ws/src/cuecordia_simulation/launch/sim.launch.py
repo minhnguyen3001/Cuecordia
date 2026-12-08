@@ -39,6 +39,9 @@ def _setup(context):
                         '-x', str(spawn['x']), '-y', str(spawn['y']), '-z', '0.01', '-Y', str(spawn['yaw'])]),
         Node(package='ros_gz_bridge', executable='parameter_bridge', output='screen',
              parameters=[{'config_file': os.path.join(sim_share, 'config', 'bridge.yaml'), 'use_sim_time': True}]),
+        # stops the robot if whatever is driving it goes silent
+        Node(package='cuecordia_simulation', executable='cmd_vel_watchdog', output='screen',
+             parameters=[{'use_sim_time': True}]),
         Node(package='cuecordia_simulation', executable='pedestrian_driver', output='screen',
              condition=IfCondition(LaunchConfiguration('pedestrians')),
              parameters=[os.path.join(sim_share, 'config', 'pedestrians.yaml'),

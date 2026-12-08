@@ -54,7 +54,7 @@ You get a desktop with three windows (give it ~30–60 s to load):
 |---|---|
 | **RViz** (left: map, robot, LiDAR, costmaps) | Click **Nav2 Goal** in the toolbar, then click-and-drag on the map (drag sets the final heading): the robot plans and drives there. The Navigation 2 panel shows progress. |
 | **Gazebo** (top right: 3D world) | Watch the robot and the two orange pedestrians. Orbit with left-drag, zoom with scroll. |
-| **Teleop** (bottom right) | Click it to focus, then drive by hand: `i` forward, `,` back, `j`/`l` turn, `k` stop. (Don't mix with Nav2 goals.) |
+| **Teleop** (bottom right) | Click it to focus, then drive by hand: hold `i` forward, `,` back, `j`/`l` turn; `k` stop. The robot stops half a second after the last key. (Don't mix with Nav2 goals.) |
 
 The robot starts in the lobby (bottom-left). Rooms: living room with two tables (top-left),
 kitchen (top-right), corridor (middle), meeting room (bottom-right).

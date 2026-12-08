@@ -208,6 +208,10 @@ logged while debugging N1; one of those 26 was a 3-goal run), so 2 clean tours c
 evidence is the backtrace and the changed constructor argument. The known-map mode uses the same launch
 and Fast DDS, so it was probably exposed too; no hang has been logged there.
 
+**Watchdog (D33).** Whatever freezes next, the robot should stop. Nav2's process was frozen with `SIGSTOP` while
+driving: with the watchdog, odometry read 0 m/s 1 s later and stayed there; with the watchdog killed, 0.248 m/s and
+0.313 rad/s for the whole 10 s watched (one run each). It did not fire in one end-to-end run or one 9-place tour.
+
 ### Limitations
 
 - SLAM has few tours: the two single runs above, then 5 before and 5 after the fix, all in one goal order. Known-map conditions have 5 tours each: goal order is shuffled, but the spawn point and the
