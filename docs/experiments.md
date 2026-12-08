@@ -140,12 +140,36 @@ cell ("Start occupied", which NavFn tolerates).
 - Before: 2 of the 3 misses were this failure (kitchen, living room); the third was the controller
   making no progress (meeting table). A further 3-goal run, made to record costmap frames, had no failure.
 - A 5th tour after the fix reached 8/8 places and then stopped answering on the way home: Nav2 logged
-  nothing more and the tour's cancel was never answered, so it has no record. Cause not found; it
-  counts as a miss, 44/45 in all, and the NavFn failure did not occur in it either.
+  nothing more and the tour's cancel was never answered, so it has no record. It counts as a miss,
+  44/45 in all, and the NavFn failure did not occur in it either. Cause found later (next subsection):
+  a Fast DDS deadlock, not the planner.
 - The near-collision was 0.200 m (threshold 0.21 m). Five tours cannot tell whether planning through
   unknown as free makes these more likely.
 - 4 of the 5 tours before had NavFn debug logging on; the tours after did not. Records are not kept in
   `experiments/results/`.
+
+### SLAM: the Nav2 process froze (Fast DDS deadlock, fixed)
+
+**Symptom.** In the hung tour every Nav2 server (one process) went silent at once, while Gazebo, SLAM Toolbox and
+the tour's clock kept running; SLAM kept optimising for 20 more minutes, so the robot was still moving.
+
+**Reproduced.** 12 more SLAM tours with a watchdog (no Nav2 log line for 150 s, then a dump): 9 complete tours
+(79/81 goals; the 2 misses were 120 s timeouts at the meeting table, with the cancel answered), and the 10th hung
+on its 5th goal. In the hang: `/clock` was publishing, `ros2 node list` showed no Nav2 node, and `/odom` still
+read 0.20 rad/s about 4 minutes after the last Nav2 output (Gazebo's diff drive keeps the last command).
+
+**Cause.** gdb on the Nav2 process: 10 threads waited in Fast DDS `SendBuffersManager::get_buffer` (pool
+empty), one of them a timer thread sending an ACKNACK while holding a reader's lock; 6 executor threads and
+the shared-memory receive thread waited for that same reader lock while holding send buffers (e.g. bond
+heartbeats delivering to a reader in the same process). Lock-order deadlock in Fast DDS 2.14.7. By default
+the pool is a fixed 6 buffers (`SendBuffersManager(6, false)`, read with gdb).
+
+**Fix.** `config/fastdds.xml` sets `send_buffers/dynamic` true, so an empty pool grows instead of
+waiting (gdb: `SendBuffersManager(6, true)`). `nav.launch.py` points `FASTRTPS_DEFAULT_PROFILES_FILE` at it
+unless already set. 2 SLAM tours with the fix: 18/18, no hang. The hang is rare (2 of the 26 SLAM runs
+logged while debugging N1; one of those 26 was a 3-goal run), so 2 clean tours cannot show the fix works. The
+evidence is the backtrace and the changed constructor argument. The known-map mode uses the same launch
+and Fast DDS, so it was probably exposed too; no hang has been logged there.
 
 ### Limitations
 

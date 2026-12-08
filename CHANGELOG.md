@@ -7,6 +7,7 @@ No versions have been released yet; entries are by date. Details are in the git 
 
 - Japanese, Korean and Russian commands (not checked by native speakers).
 - SLAM mode: the planner no longer gets stuck on a half-built map.
+- Nav2 could freeze with the robot still moving (a deadlock in Fast DDS); fixed with a Fast DDS setting.
 - Answering a question with "no, the kitchen" asks again instead of driving.
 - "Go home" plus another place in one sentence asks which, in Chinese, Vietnamese, Spanish and Hindi.
 - CI runs the Python and ROS tests; a failed ROS build now fails the test command.

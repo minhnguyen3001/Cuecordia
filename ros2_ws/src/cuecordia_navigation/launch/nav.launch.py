@@ -7,7 +7,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, SetEnvironmentVariable
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PythonExpression
 from nav2_common.launch import RewrittenYaml
@@ -24,6 +24,9 @@ def generate_launch_description():
     params = RewrittenYaml(source_file=LaunchConfiguration('params_file'), convert_types=True, param_rewrites={
         'global_costmap.global_costmap.ros__parameters.track_unknown_space': PythonExpression(['not ', slam])})
     return LaunchDescription([
+        # Fast DDS profile that avoids a send-buffer deadlock in the Nav2 container (config/fastdds.xml).
+        SetEnvironmentVariable('FASTRTPS_DEFAULT_PROFILES_FILE', os.environ.get(
+            'FASTRTPS_DEFAULT_PROFILES_FILE', os.path.join(nav_share, 'config', 'fastdds.xml'))),
         DeclareLaunchArgument('slam', default_value='False'),
         DeclareLaunchArgument('map', default_value=os.path.join(nav_share, 'maps', 'cuecordia_home.yaml')),
         DeclareLaunchArgument('params_file', default_value=os.path.join(nav_share, 'config', 'nav2_params.yaml')),

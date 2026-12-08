@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Loaded by nav.launch.py. With a fixed pool of send buffers, Fast DDS 2.14 deadlocked the Nav2 container
+     (threads holding a buffer waited for a reader lock held by a thread waiting for a buffer; experiments.md N1).
+     dynamic: allocate another buffer instead of waiting. -->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <participant profile_name="cuecordia_default" is_default_profile="true">
+    <rtps>
+      <allocation>
+        <send_buffers>
+          <dynamic>true</dynamic>
+        </send_buffers>
+      </allocation>
+    </rtps>
+  </participant>
+</profiles>
