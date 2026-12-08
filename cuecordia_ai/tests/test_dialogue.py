@@ -131,3 +131,8 @@ def test_go_ahead_confirms_the_proposal_instead_of_driving_forward(locs, cfg):
 def test_a_no_followed_by_a_yes_settles_nothing(answer, locs, cfg):
     heard = resolve_answer(answer, _asked('pointing_only', locs, cfg), locs, cfg)
     assert heard is None or heard.action == 'unknown'
+
+
+def test_a_table_and_its_own_room_answer_for_one_place(locs, cfg):
+    heard = resolve_answer('the east table in the living room', _asked('speech_gesture_conflict', locs, cfg), locs, cfg)
+    assert (heard.action, heard.target) == ('go_to', 'table_right')

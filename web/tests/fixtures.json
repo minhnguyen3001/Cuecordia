@@ -7191,6 +7191,106 @@
    "text": "\u0915\u0932 \u0939\u092e\u0928\u0947 \u0930\u0938\u094b\u0908 \u092e\u0947\u0902 \u0916\u093e\u0928\u093e \u0916\u093e\u092f\u093e"
   },
   {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the kitchen then the meeting room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the kitchen then the meeting room"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the corridor and the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the corridor and the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the coffee table in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the coffee table in the kitchen"
+  },
+  {
+   "expected": "es",
+   "preferred": "en",
+   "text": "ve a la cocina al pasillo"
+  },
+  {
+   "expected": "es",
+   "preferred": "fr",
+   "text": "ve a la cocina al pasillo"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go home through the corridor"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go home through the corridor"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go back home from the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go back home from the kitchen"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u53bb\u53a8\u623f\u548c\u8d70\u5eca"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u53bb\u53a8\u623f\u548c\u8d70\u5eca"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the east table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the east table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the coffee table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the coffee table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the kitchen table in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the kitchen table in the kitchen"
+  },
+  {
    "expected": "vi",
    "preferred": "en",
    "text": "\u0110i t\u1edbi b\u1ebfp"
@@ -65638,6 +65738,146 @@
    },
    "lang": "hi",
    "text": "\u0915\u0932 \u0939\u092e\u0928\u0947 \u0930\u0938\u094b\u0908 \u092e\u0947\u0902 \u0916\u093e\u0928\u093e \u0916\u093e\u092f\u093e"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "go to the kitchen then the meeting room"
+   },
+   "lang": "en",
+   "text": "go to the kitchen then the meeting room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "go to the corridor and the kitchen"
+   },
+   "lang": "en",
+   "text": "go to the corridor and the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "go to the coffee table in the kitchen"
+   },
+   "lang": "en",
+   "text": "go to the coffee table in the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "ve a la cocina al pasillo"
+   },
+   "lang": "es",
+   "text": "ve a la cocina al pasillo"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "go home through the corridor"
+   },
+   "lang": "en",
+   "text": "go home through the corridor"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "go back home from the kitchen"
+   },
+   "lang": "en",
+   "text": "go back home from the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": true,
+    "qualifier": "several",
+    "target": "",
+    "transcript": "\u53bb\u53a8\u623f\u548c\u8d70\u5eca"
+   },
+   "lang": "zh",
+   "text": "\u53bb\u53a8\u623f\u548c\u8d70\u5eca"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "table_right",
+    "transcript": "go to the east table in the living room"
+   },
+   "lang": "en",
+   "text": "go to the east table in the living room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "table_right",
+    "transcript": "go to the coffee table in the living room"
+   },
+   "lang": "en",
+   "text": "go to the coffee table in the living room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the kitchen table in the kitchen"
+   },
+   "lang": "en",
+   "text": "go to the kitchen table in the kitchen"
   }
  ]
 }

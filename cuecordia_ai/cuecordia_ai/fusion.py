@@ -163,6 +163,9 @@ def _decide(speech: SpeechObservation, gesture: GestureObservation, head: HeadPo
             return IntentEstimate('go_to', target=speech.target, confidence=speech.confidence, decision=CLARIFY,
                                   explanation=f'Heard "{speech.transcript}" with low confidence ({speech.confidence:.2f}).',
                                   question=f'Did you say {lbl}?', options=[locs[speech.target].label, 'something else'])
+        if speech_ok and speech.qualifier == 'several':
+            return IntentEstimate('go_to', decision=CLARIFY, confidence=0.0, explanation='One drive goes to one place.',
+                                  question='I heard more than one place. Which one? Name just that one.')
         if speech_ok and speech.action == 'go_to':      # "go over there" without pointing
             return IntentEstimate('go_to', decision=CLARIFY, confidence=0.0,
                                   explanation='"There" needs a pointing gesture or a place name.',

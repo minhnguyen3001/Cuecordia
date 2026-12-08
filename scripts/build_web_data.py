@@ -147,7 +147,8 @@ def fixtures(locs, cfg) -> dict:
     mention = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mention)
     mentioned = [(c['text'], 'en') for c in json.loads((ROOT / 'experiments/mention/cases.json').read_text())['new']]
-    for text, lang in mentioned + [(t, l) for l, t in mention.PLAIN + mention.MENTIONS]:
+    for text, lang in mentioned + [(t, l) for l, t in mention.PLAIN + mention.MENTIONS + mention.TWO_PLACES] \
+            + [(t, 'en') for t, _ in mention.ONE_PLACE]:
         out['speech'].append({'text': text, 'lang': lang, 'asr': 1.0,
                               'expected': speech.parse(text, locs, cfg, 1.0, lang).to_dict()})
 

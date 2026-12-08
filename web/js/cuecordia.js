@@ -101,6 +101,18 @@ export function seqRatio(a, b) {
   return (2 * matches) / (la + lb);
 }
 
+/** Every place in the normalised text, longest name first; a longer name hides the ones inside it. */
+function placesNamed(text, aliases, lang) {
+  let rest = text;
+  const found = new Set();
+  for (const alias of [...aliases.keys()].sort((a, b) => b.length - a.length)) {
+    if (!has(rest, [alias], lang)) continue;
+    found.add(aliases.get(alias));
+    rest = rest.split(normalize(alias, lang)).join(' ').replace(/\s+/g, ' ').trim();
+  }
+  return [...found];
+}
+
 /** Anything left once the place, the "go" words and the politeness are taken out of the normalised text. */
 function saysMore(text, known, lang) {
   let rest = lang === 'zh' ? text : ` ${text} `;
@@ -152,7 +164,7 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
         ...(going ? words.polite.with_go : []),            // "on the kitchen table" alone only says where
         ...Object.values(words.qualifiers).flat(), ...Object.values(words.categories).flat(), ...aliases.keys(), ...misspelt];
       const asks = /[?？]/.test(text) && !going;           // "the kitchen?" asks; "can you go there?" requests
-      obs.mention = asks || saysMore(s, known, lang);
+      obs.mention = places.length > 1 || asks || saysMore(s, known, lang);    // one drive, one place
     }
     return obs;
   };
@@ -165,8 +177,12 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
 
   const aliases = lang === 'en' ? aliasMap(locs)
     : new Map(Object.entries(words.places).flatMap(([key, names]) => (locs.has(key) ? names.map((n) => [n, key]) : [])));
-  const found = [...aliases.keys()].sort((a, b) => b.length - a.length).find((a) => hears([a]));
-  const place = found ? aliases.get(found) : '';
+  const named = placesNamed(s, aliases, lang);
+  // "the east table in the living room" is one destination: the room only says where the table is
+  const holding = new Set(named.filter((k) => locs.get(k).category !== 'room').map((k) => locs.get(k).room));
+  const places = named.filter((k) => !holding.has(k));
+  const place = places[0] || '';
+  if (places.length > 1) return done('go_to', q.vague, '', 'several');   // one drive, one place: do not choose for the person
   // "go back to the kitchen" names where; "go back" and "go back to base" mean the dock
   if ((hears(words.come_back) || isAll(words.come_back_alone)) && (place === '' || place === 'home')) {
     return done('come_back', q.specific, 'home');
@@ -408,6 +424,10 @@ function decide(speech, gesture, head, locs, human, robot, cfg) {
       return estimate('go_to', { target: speech.target, confidence: speech.confidence, decision: CLARIFY,
         explanation: `Heard "${speech.transcript}" with low confidence (${pyFixed(speech.confidence, 2)}).`,
         question: `Did you say ${label(locs, speech.target)}?`, options: [locs.get(speech.target).label, 'something else'] });
+    }
+    if (speechOk && speech.qualifier === 'several') {
+      return estimate('go_to', { decision: CLARIFY, confidence: 0, explanation: 'One drive goes to one place.',
+        question: 'I heard more than one place. Which one? Name just that one.' });
     }
     if (speechOk && speech.action === 'go_to') {
       return estimate('go_to', { decision: CLARIFY, confidence: 0,

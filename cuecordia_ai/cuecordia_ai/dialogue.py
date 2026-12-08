@@ -31,7 +31,8 @@ def _places(said: str, locs: Dict[str, Location]) -> set:
         if re.search(pattern, said):
             found.add(aliases[alias])
             said = re.sub(pattern, ' ', said)
-    return found
+    # as in speech.parse: a room that holds another named place only says where that place is
+    return found - {locs[k].room for k in found if locs[k].category != 'room'}
 
 
 def resolve_answer(text: str, asked: IntentEstimate, locs: Dict[str, Location],

@@ -53,6 +53,16 @@ def _fuzzy_alias(text: str, aliases: Dict[str, str], ratio: float) -> Optional[s
     return best
 
 
+def _places_named(text: str, aliases: Dict[str, str], lang: str) -> List[str]:
+    """Every place in the normalised text, longest name first; a longer name hides the ones inside it."""
+    rest, found = text, []
+    for alias in sorted(aliases, key=len, reverse=True):
+        if _has(rest, [alias], lang):
+            found.append(aliases[alias])
+            rest = re.sub(r'\s+', ' ', rest.replace(normalize(alias, lang), ' ')).strip()
+    return list(dict.fromkeys(found))
+
+
 def _says_more(text: str, known: List[str], lang: str) -> bool:
     """Anything left once the place, the "go" words and the politeness are taken out of the normalised text."""
     rest = text if lang == 'zh' else f' {text} '
@@ -135,7 +145,7 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
                      *(p for group in ('qualifiers', 'categories') for ps in words[group].values() for p in ps),
                      *aliases, *misspelt]
             asks = ('?' in text or '？' in text) and not going     # "the kitchen?" asks; "can you go there?" requests
-            obs.mention = asks or _says_more(s, known, lang)
+            obs.mention = len(places) > 1 or asks or _says_more(s, known, lang)     # one drive, one place
         return obs
 
     # Safety first: any stop word wins, even inside a longer sentence ("no, stop!"). "stop" counts in every language.
@@ -152,7 +162,13 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
         aliases = {a: loc.key for loc in locations.values() for a in loc.aliases}
     else:
         aliases = {a: key for key, names in words['places'].items() for a in names if key in locations}
-    place = next((aliases[a] for a in sorted(aliases, key=len, reverse=True) if has([a])), '')
+    named = _places_named(s, aliases, lang)
+    # "the east table in the living room" is one destination: the room only says where the table is
+    holding = {locations[k].room for k in named if locations[k].category != 'room'}
+    places = [k for k in named if k not in holding]
+    place = places[0] if places else ''
+    if len(places) > 1:                 # one drive, one place: do not choose for the person
+        return done('go_to', q['vague'], qualifier='several')
     # "go back to the kitchen" names where; "go back" and "go back to base" mean the dock
     if has(words['come_back']) or is_all(words['come_back_alone']):
         if place in ('', 'home'):

@@ -62,3 +62,33 @@ def test_the_robot_asks_about_the_place_it_heard():
 def test_stop_is_never_held_back():
     _, est = decide('whatever you do in the kitchen, stop')
     assert (est.decision, est.action) == (EXECUTE, 'stop')
+
+
+ONE_PLACE = [
+    ('go to the east table in the living room', 'table_right'),     # the room only says where the table is
+    ('go to the coffee table in the living room', 'table_right'),
+    ('go to the kitchen table in the kitchen', 'kitchen_table'),
+]
+TWO_PLACES = [
+    ('en', 'go to the kitchen then the meeting room'), ('en', 'go to the corridor and the kitchen'),
+    ('en', 'go to the coffee table in the kitchen'), ('es', 've a la cocina al pasillo'),
+    ('en', 'go home through the corridor'), ('en', 'go back home from the kitchen'), ('zh', '去厨房和走廊'),
+]
+
+
+@pytest.mark.parametrize('text,target', ONE_PLACE)
+def test_a_table_and_its_own_room_are_one_destination(text, target):
+    said, est = decide(text)
+    assert (said.target, said.mention, est.decision) == (target, False, EXECUTE)
+
+
+@pytest.mark.parametrize('lang,text', TWO_PLACES)
+def test_two_destinations_are_asked_about(lang, text):
+    said, est = decide(text, lang)
+    assert said.mention and est.decision != EXECUTE
+
+
+def test_the_robot_does_not_pick_one_of_two_places_for_you():
+    _, est = decide('go to the kitchen then the meeting room')
+    assert (est.decision, est.target, est.options) == (CLARIFY, '', [])
+    assert est.question == 'I heard more than one place. Which one? Name just that one.'
