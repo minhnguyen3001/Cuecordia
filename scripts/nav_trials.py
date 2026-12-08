@@ -4,8 +4,8 @@
   .venv/bin/python scripts/nav_trials.py --tours 5          # runs what is missing, then summarises
 
 Every tour visits the 8 destinations in a seeded random order and returns home. Per-goal records go to
-experiments/results/navigation/trials/<condition>_seed<n>.json (existing files are kept, so the script
-resumes after an interruption); the summary with 95% intervals over tours to .../trials/summary.json.
+experiments/results/navigation/<--dir>/<condition>_seed<n>.json (existing files are kept, so the script
+resumes after an interruption); the summary with 95% intervals over tours to summary.json there.
 """
 import argparse
 import json
@@ -28,12 +28,12 @@ def tour_goals(seed: int) -> list:
     return random.Random(seed).sample(places, len(places)) + ['home']
 
 
-def run_tour(condition: str, seed: int) -> None:
+def run_tour(condition: str, seed: int, out: pathlib.Path) -> None:
     name = f'{condition}_seed{seed}'
     inside = (f'source /opt/ros/jazzy/setup.bash && source ros2_ws/install/setup.bash && '
               f'(ros2 launch cuecordia_navigation nav.launch.py {CONDITIONS[condition]} >ros2_ws/log/{name}.log 2>&1 &) && '
               f'ros2 run cuecordia_navigation nav_tour --goals {" ".join(tour_goals(seed))} '
-              f'--out experiments/results/navigation/trials/{name}.json >ros2_ws/log/{name}_tour.log 2>&1')
+              f'--out {out.relative_to(ROOT)}/{name}.json >ros2_ws/log/{name}_tour.log 2>&1')
     container = f'cuecordia_trial_{name}'
     try:
         subprocess.run(['docker', 'run', '--rm', '--name', container, '-v', f'{ROOT}:/cuecordia', '-w', '/cuecordia',
@@ -71,16 +71,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--tours', type=int, default=5)
     ap.add_argument('--conditions', nargs='*', default=list(CONDITIONS), choices=list(CONDITIONS))
+    ap.add_argument('--dir', default='trials', help='folder under experiments/results/navigation')
     args = ap.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT.parent / args.dir
+    out.mkdir(parents=True, exist_ok=True)
     (ROOT / 'ros2_ws' / 'log').mkdir(exist_ok=True)
     subprocess.run(['bash', str(ROOT / 'scripts' / 'cuecordia.sh'), 'build'], check=True, stdout=subprocess.DEVNULL)
     for seed in range(args.tours):          # alternate conditions so an early stop leaves both comparable
         for condition in args.conditions:
-            path = OUT / f'{condition}_seed{seed}.json'
+            path = out / f'{condition}_seed{seed}.json'
             if not path.exists():
                 print(f'running {path.stem}: {tour_goals(seed)}', flush=True)
-                run_tour(condition, seed)
+                run_tour(condition, seed, out)
             if path.exists():
                 s = json.loads(path.read_text())['summary']
                 print(f'{path.stem}: success {s["success_rate"]:.2f} collision {s["collision_rate"]:.2f}', flush=True)
@@ -88,10 +90,10 @@ def main() -> None:
                 print(f'{path.stem}: no result, see ros2_ws/log/', flush=True)
     summary = {}
     for condition in CONDITIONS:
-        tours = [json.loads(p.read_text()) for p in sorted(OUT.glob(f'{condition}_seed*.json'))]
+        tours = [json.loads(p.read_text()) for p in sorted(out.glob(f'{condition}_seed*.json'))]
         if tours:
             summary[condition] = summarise(tours)
-    (OUT / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n')
+    (out / 'summary.json').write_text(json.dumps(summary, indent=1) + '\n')
     print(json.dumps(summary, indent=1))
 
 
