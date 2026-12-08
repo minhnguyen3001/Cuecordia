@@ -1,0 +1,29 @@
+{
+ "non_yielding": {
+  "tours": 5,
+  "goals": 45,
+  "reached": 45,
+  "reached_rate": [
+   1.0,
+   0.0
+  ],
+  "mean_time_s": 28.131022222222228,
+  "near_collisions": 2,
+  "total_recoveries": 25,
+  "success_rate": [
+   1.0,
+   0.0
+  ],
+  "collision_rate": [
+   0.04444444444444444,
+   0.12339756023101305
+  ],
+  "recoveries": [
+   5.0,
+   7.24008304308743
+  ],
+  "median_path_ratio": 1.5691210113377154,
+  "max_final_error_m": 0.2639853830509001,
+  "false_successes": 0
+ }
+}

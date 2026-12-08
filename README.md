@@ -85,11 +85,13 @@ Nav2 tours of all 9 places, judged on the simulator's true robot position ([deta
 | Condition | Places reached | Goals with a near-collision |
 |---|---|---|
 | Known map, pedestrians step aside (5 tours, shuffled order) | 45/45 | 0 |
-| Known map, pedestrians don't step aside (5 tours, shuffled order) | 43/45 | 8 |
+| Known map, pedestrians don't step aside (5 tours, shuffled order) | 45/45 | 2 |
 | Live SLAM mapping, pedestrians step aside (5 tours) | 45/45 | 1 |
 
-The simulated pedestrians are simple: one that does not step aside walks up to the robot and turns back on touching it.
-An earlier version pushed the robot along, and reached only 23/45; that difference is the test world, not a better robot.
+The simulated pedestrians are simple: one that does not step aside walks up to the robot, turns back on touching it,
+and pauses 5 s at each end of its walk. Without that pause the second row was 43/45 and 8, because a waiting robot could
+trap the pedestrian in a doorway ([details](docs/experiments.md#why-the-2-kitchen-table-goals-failed)). An earlier
+version pushed the robot along, and reached only 23/45. These differences come from the test world, not a better robot.
 
 Understanding where you want it to go, on 20,000 synthetic test scenes (no real people; [details](docs/experiments.md#f1-fusion-study-phase-4)):
 

@@ -6,7 +6,7 @@ No versions have been released yet; entries are by date. Details are in the git 
 ## 2026-12-08
 
 - A simulated pedestrian that does not step aside now pauses at each end of its walk. Without the pause, a robot
-  waiting by the kitchen door could trap it there, and two navigation goals failed.
+  waiting by the kitchen door could trap it there, and two navigation goals failed. The 5 affected tours were rerun.
 - Simulated pedestrians hold their line and turn back on touching the robot instead of pushing it; navigation tours
   rerun (the new numbers are not comparable with the old as a measure of the robot).
 - A watchdog stops the robot if its speed commands go silent for half a second.

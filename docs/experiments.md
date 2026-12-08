@@ -156,8 +156,22 @@ instead of pushing on (D34). Pedestrian 1's line moved from y 0.30 to 0.55, off 
 The replay scripts and recordings were temporary and are not in the repository.
 
 **Change (D35):** a pedestrian that does not give way now stands 5 s at each end of its line. In the offline replay
-the doorway is then clear for about 5 s of each cycle. Give-way pedestrians behave as before. The tables above were
+the doorway is then clear for about 5 s of each cycle. Give-way pedestrians behave as before. The table above was
 run **without** this pause.
+
+The 5 non-yielding tours rerun with the pause (`scripts/nav_trials.py --tours 5 --conditions non_yielding --dir
+trials_pause`, same goal orders):
+
+| Non-yielding | Reached | Near-collisions | Recoveries | Mean time (s) | Median path ratio | Kitchen-table goal, seeds 0–4 (s) |
+|---|---|---|---|---|---|---|
+| Without the pause (`trials_ped`) | 43/45 | 8/45 | 56 | 28.1 | 1.56 | 45, 73 (miss), 34, 117, 120 (miss) |
+| With the pause (`trials_pause`) | 45/45 | 2/45 | 25 | 28.1 | 1.57 | 36, 37, 26, 36, 41 |
+
+- **The pedestrian is easier now, so this is not an improvement of the robot.** The robot's software did not change.
+- Five tours cannot show that the trap is gone: it formed only some of the time.
+- **One goal nearly timed out** (seed 0, kitchen table to meeting table: 118.5 s of 120, 13 recoveries), with the robot
+  slow to leave the kitchen. It was also slow without the pause (65 s, 7 recoveries). The cause was not investigated.
+- The command watchdog did not fire in these 5 tours.
 
 ### Single tours (Phase 2, fixed order)
 
@@ -263,7 +277,7 @@ driving: with the watchdog, odometry read 0 m/s 1 s later and stayed there; with
 
 - SLAM has few tours: the two single runs above, then 5 before and 5 after the fix, all in one goal order. Known-map conditions have 5 tours each: goal order is shuffled, but the spawn point and the
   pedestrians' paths are not varied.
-- Pedestrians are boxes on fixed lines that either stop for the robot or turn back on touching it; both are easier
+- Pedestrians are boxes on fixed lines that either stop for the robot or turn back on touching it (then pausing at line ends); both are easier
   than real crowds.
 - Collision is a LiDAR-distance proxy.
 - Software rendering on an M2 (Docker, no GPU); the simulation runs at about real-time speed (96–100%).

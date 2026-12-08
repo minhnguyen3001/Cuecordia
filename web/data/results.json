@@ -47,13 +47,13 @@
    "recoveries": 20
   },
   {
-   "collisions": 8,
+   "collisions": 2,
    "goals": 45,
    "id": "non_yielding",
    "label": "Known map, pedestrians don't give way (5 tours)",
-   "mean_path_ratio": 1.611470717528996,
-   "reached": 43,
-   "recoveries": 56
+   "mean_path_ratio": 1.614024125066522,
+   "reached": 45,
+   "recoveries": 25
   },
   {
    "collisions": 1,
