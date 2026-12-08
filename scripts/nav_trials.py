@@ -28,7 +28,7 @@ def tour_goals(seed: int) -> list:
     return random.Random(seed).sample(places, len(places)) + ['home']
 
 
-def run_tour(condition: str, seed: int, out: pathlib.Path) -> None:
+def run_tour(condition: str, seed: int, out: pathlib.Path = OUT) -> None:
     name = f'{condition}_seed{seed}'
     inside = (f'source /opt/ros/jazzy/setup.bash && source ros2_ws/install/setup.bash && '
               f'(ros2 launch cuecordia_navigation nav.launch.py {CONDITIONS[condition]} >ros2_ws/log/{name}.log 2>&1 &) && '
