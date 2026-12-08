@@ -78,8 +78,13 @@ def test_same_decision_as_the_library(ros, sc):
         assert [msg.goal.x, msg.goal.y] == pytest.approx(expected.goal, abs=1e-3)
 
 
-def test_nothing_is_published_without_knowing_where_the_robot_is(ros):
+def test_without_knowing_where_the_robot_is_it_says_so_and_does_not_act(ros):
     msg, _ = _intent('clear_command', with_transform=False, spins=60)
+    assert (msg.decision, msg.has_goal) == ('REJECT', False) and 'where I am' in msg.explanation
+
+
+def test_a_stop_is_left_to_the_task_manager_when_the_pose_is_unknown(ros):
+    msg, _ = _intent('stop_overrides', with_transform=False, spins=60)
     assert msg is None
 
 
@@ -88,6 +93,6 @@ def test_a_live_robot_pose_is_used(ros):
     assert msg is not None and msg.target == expected.target
 
 
-def test_nothing_is_published_when_the_robot_pose_is_old(ros):
+def test_an_old_robot_pose_is_not_acted_on(ros):
     msg, _ = _intent('clear_command', spins=150, age=5.0)
-    assert msg is None
+    assert (msg.decision, msg.has_goal) == ('REJECT', False)

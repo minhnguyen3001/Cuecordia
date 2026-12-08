@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false      # never cut a deploy off half-way; the newest waiting run still wins
 
 # Two jobs because GitHub may not list an artifact for a few seconds after upload (actions/deploy-pages#451),
 # and re-running a single job uploads a duplicate that makes the deploy fail.

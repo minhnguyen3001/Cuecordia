@@ -134,7 +134,8 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
                      *(words['polite']['with_go'] if going else []),   # "on the kitchen table" alone only says where
                      *(p for group in ('qualifiers', 'categories') for ps in words[group].values() for p in ps),
                      *aliases, *misspelt]
-            obs.mention = _says_more(s, known, lang)
+            asks = ('?' in text or '？' in text) and not going     # "the kitchen?" asks; "can you go there?" requests
+            obs.mention = asks or _says_more(s, known, lang)
         return obs
 
     # Safety first: any stop word wins, even inside a longer sentence ("no, stop!"). "stop" counts in every language.

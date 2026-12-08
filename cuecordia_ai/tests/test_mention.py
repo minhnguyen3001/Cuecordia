@@ -9,6 +9,7 @@ from cuecordia_ai.world import load_config, load_locations
 LOCS, CFG = load_locations(), load_config()
 
 PLAIN = [
+    ('en', 'can you go to the kitchen?'), ('en', 'could you move to the east table?'),
     ('en', 'go to the kitchen'), ('en', 'Please head to the meeting room.'), ('en', 'the east table'),
     ('en', 'robot, could you move over to the west table now'), ('en', 'go home'), ('en', 'go to the kitchn'), ('en', 'go to the cofee table'),
     ('en', 'go to the table on the left'), ('en', 'yes, the kitchen'), ('vi', 'Bạn ơi, đi tới bếp giúp mình với'),
@@ -17,6 +18,8 @@ PLAIN = [
     ('fr', 'Va à la table la plus proche'), ('hi', 'रसोई में जाओ'), ('hi', 'सबसे पास वाली मेज़ पर जाओ'),
 ]
 MENTIONS = [
+    # asking about a place, with no word saying to go
+    ('en', 'the kitchen?'), ('en', 'kitchen?'), ('fr', 'la cuisine ?'), ('zh', '厨房？'), ('vi', 'Nhà bếp?'),
     # saying where something is: a short answer to someone else, not a request
     ('en', 'on the kitchen table'), ('en', 'the robot in the kitchen'), ('en', 'next to the east table'),
     ('en', 'near my kitchen'), ('en', 'at the meeting room'), ('es', 'en la cocina'), ('fr', 'dans la cuisine'),

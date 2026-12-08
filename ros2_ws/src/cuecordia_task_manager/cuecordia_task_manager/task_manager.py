@@ -100,6 +100,7 @@ class TaskManager(Node):
                 self.say(text)
 
     def on_answer(self, msg: String):
+        self.last_reject = ''         # whatever stops this answer is worth saying again
         asked = self.question
         heard = resolve_answer(msg.data, asked[0] if asked else interfaces.IntentEstimate(), self.locs, self.cfg)
         if heard is not None and heard.action == 'stop':

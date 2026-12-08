@@ -52,9 +52,12 @@ export function yesNo(text) {
 export function chooseAlternative(guesses, read, blocks) {
   const [top] = guesses;
   const lessSure = (g) => ({ transcript: g.transcript, confidence: (top.confidence || 0.8) * 0.8 });
-  if (yesNo(top.transcript) !== null) {
-    const stop = guesses.find((g) => read(g.transcript).action === 'stop');   // never confirm past a possible "stop"
-    return stop ? lessSure(stop) : top;
+  const yes = yesNo(top.transcript);
+  if (yes !== null) {
+    // never confirm past a possible "stop", nor a "yes" past a possible "nah" or "don't"
+    const against = guesses.find((g) => read(g.transcript).action === 'stop')
+      || (yes && guesses.find((g) => yesNo(g.transcript) === false || blocks(g.transcript)));
+    return against ? lessSure(against) : top;
   }
   if (read(top.transcript).action !== 'unknown' || guesses.some((g) => blocks(g.transcript))) return top;
   const other = guesses.find((g) => read(g.transcript).action !== 'unknown');

@@ -151,7 +151,8 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
       const known = [...words.go_verbs, ...words.come_back, ...words.come_back_alone, ...words.polite.words,
         ...(going ? words.polite.with_go : []),            // "on the kitchen table" alone only says where
         ...Object.values(words.qualifiers).flat(), ...Object.values(words.categories).flat(), ...aliases.keys(), ...misspelt];
-      obs.mention = saysMore(s, known, lang);
+      const asks = /[?？]/.test(text) && !going;           // "the kitchen?" asks; "can you go there?" requests
+      obs.mention = asks || saysMore(s, known, lang);
     }
     return obs;
   };

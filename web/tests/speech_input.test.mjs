@@ -71,3 +71,11 @@ test('a "no" still being typed is not taken for an instruction that cancels the 
   for (const t of ['n', 'no', 'nope', 'no th', 'no thanks', 'never', 'can']) assert.ok(couldBeNo(t), t);
   for (const t of ['', "don't", 'not the', 'no kitchen', 'go', 'please']) assert.ok(!couldBeNo(t), t);
 });
+
+test('a "yes" is not trusted when another guess says no, don\'t or stop', () => {
+  assert.equal(pick(['yeah', 'nah']).transcript, 'nah');
+  assert.equal(pick(['okay', 'not okay']).transcript, 'not okay');
+  assert.equal(pick(['sure', "don't"]).transcript, "don't");
+  assert.equal(pick(['yes', 'nah', 'stop']).transcript, 'stop');
+  assert.equal(pick(['yes', 'yes please']).transcript, 'yes');
+});

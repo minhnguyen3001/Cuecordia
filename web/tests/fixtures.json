@@ -6723,6 +6723,26 @@
   {
    "expected": "en",
    "preferred": "en",
+   "text": "can you go to the kitchen?"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "can you go to the kitchen?"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "could you move to the east table?"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "could you move to the east table?"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
    "text": "Please head to the meeting room."
   },
   {
@@ -6909,6 +6929,56 @@
    "expected": "hi",
    "preferred": "fr",
    "text": "\u0938\u092c\u0938\u0947 \u092a\u093e\u0938 \u0935\u093e\u0932\u0940 \u092e\u0947\u091c\u093c \u092a\u0930 \u091c\u093e\u0913"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "the kitchen?"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "the kitchen?"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "kitchen?"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "kitchen?"
+  },
+  {
+   "expected": "fr",
+   "preferred": "en",
+   "text": "la cuisine ?"
+  },
+  {
+   "expected": "fr",
+   "preferred": "fr",
+   "text": "la cuisine ?"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u53a8\u623f\uff1f"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u53a8\u623f\uff1f"
+  },
+  {
+   "expected": "vi",
+   "preferred": "en",
+   "text": "Nh\u00e0 b\u1ebfp?"
+  },
+  {
+   "expected": "vi",
+   "preferred": "fr",
+   "text": "Nh\u00e0 b\u1ebfp?"
   },
   {
    "expected": "en",
@@ -64780,6 +64850,34 @@
     "mention": false,
     "qualifier": "",
     "target": "kitchen",
+    "transcript": "can you go to the kitchen?"
+   },
+   "lang": "en",
+   "text": "can you go to the kitchen?"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "table_right",
+    "transcript": "could you move to the east table?"
+   },
+   "lang": "en",
+   "text": "could you move to the east table?"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen",
     "transcript": "go to the kitchen"
    },
    "lang": "en",
@@ -65106,6 +65204,76 @@
    },
    "lang": "hi",
    "text": "\u0938\u092c\u0938\u0947 \u092a\u093e\u0938 \u0935\u093e\u0932\u0940 \u092e\u0947\u091c\u093c \u092a\u0930 \u091c\u093e\u0913"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "the kitchen?"
+   },
+   "lang": "en",
+   "text": "the kitchen?"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "kitchen?"
+   },
+   "lang": "en",
+   "text": "kitchen?"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "la cuisine ?"
+   },
+   "lang": "fr",
+   "text": "la cuisine ?"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u53a8\u623f\uff1f"
+   },
+   "lang": "zh",
+   "text": "\u53a8\u623f\uff1f"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "Nh\u00e0 b\u1ebfp?"
+   },
+   "lang": "vi",
+   "text": "Nh\u00e0 b\u1ebfp?"
   },
   {
    "asr": 1.0,

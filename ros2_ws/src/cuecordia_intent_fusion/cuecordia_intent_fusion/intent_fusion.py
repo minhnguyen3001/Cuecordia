@@ -1,8 +1,8 @@
 """Fuse each set of observations into an intent estimate on /cuecordia/intent.
 
 Inputs: /cuecordia/speech, /cuecordia/gesture, /cuecordia/head_pose, /cuecordia/human_pose with equal stamps
-(missing sensors send available=false), and the robot's pose from TF (map -> base_footprint). An instruction is
-dropped while that pose is unknown or older than max_pose_age_s. All decision logic is cuecordia_ai.fusion.fuse.
+(missing sensors send available=false), and the robot's pose from TF (map -> base_footprint). While that pose is unknown or
+older than max_pose_age_s an instruction gets a REJECT saying so, never a movement. All decision logic is cuecordia_ai.fusion.fuse.
 
   ros2 run cuecordia_intent_fusion intent_fusion
 """
@@ -14,6 +14,7 @@ from rclpy.node import Node
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from cuecordia_ai.fusion import fuse
+from cuecordia_ai import types
 from cuecordia_ai.types import Pose2D
 from cuecordia_ai.world import load_config, load_locations
 from cuecordia_interfaces.msg import GestureObservation, HeadPoseObservation, IntentEstimate, SpeechObservation
@@ -52,6 +53,12 @@ class IntentFusion(Node):
             robot = self.robot_pose()
         except TransformException as e:
             self.get_logger().warning(f'robot pose unknown, instruction dropped: {e}', throttle_duration_sec=5.0)
+            # tell the person, or a "yes" just given would vanish; a stop is obeyed by the task manager without us
+            stop = 'stop' in (speech.action, gesture.gesture)
+            if not stop and (speech.available or gesture.gesture not in ('', 'none')):
+                self.pub.publish(intent_msg(types.IntentEstimate(
+                    'unknown', decision=types.REJECT,
+                    explanation="I don't know where I am right now, so I can't act on that."), speech.header))
             return
         if human.header.frame_id not in ('', 'map'):
             self.get_logger().error(f'human_pose must be in the map frame, got {human.header.frame_id!r}')
