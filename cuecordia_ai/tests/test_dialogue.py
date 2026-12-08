@@ -18,7 +18,6 @@ def _asked(scenario_id, locs, cfg) -> IntentEstimate:
 @pytest.mark.parametrize('answer, target', [
     ('east table', 'table_right'),            # one of the offered options
     ('The west table, please', 'table_left'),
-    ('no, the kitchen', 'kitchen'),           # a named place beats the "no" in front of it
 ])
 def test_naming_a_place_goes_there(answer, target, locs, cfg):
     heard = resolve_answer(answer, _asked('speech_gesture_conflict', locs, cfg), locs, cfg)
@@ -64,7 +63,7 @@ def test_gibberish_is_not_an_answer(locs, cfg):
 
 @pytest.mark.parametrize('answer', [
     "don't go to the west table", 'not the west table', 'no, not the office', 'not home', "don't come here",
-    "don't go back", 'no kitchen',                       # a "no" without punctuation is not a correction
+    "don't go back", 'no kitchen',
 ])
 def test_a_negated_place_or_action_is_asked_again(answer, locs, cfg):
     assert resolve_answer(answer, _asked('pointing_only', locs, cfg), locs, cfg).action == 'unknown'
@@ -98,9 +97,9 @@ def test_one_place_named_twice_is_one_place(locs, cfg):
     assert (heard.action, heard.target) == ('go_to', 'kitchen_table')
 
 
-@pytest.mark.parametrize('answer', ['No. The kitchen', 'nope, the kitchen'])
-def test_a_punctuated_no_corrects(answer, locs, cfg):
-    assert resolve_answer(answer, _asked('pointing_only', locs, cfg), locs, cfg).target == 'kitchen'
+@pytest.mark.parametrize('answer', ['no, the kitchen', 'No. The kitchen', 'nope, the kitchen', 'nah - come here'])
+def test_a_no_with_a_place_or_action_is_asked_again(answer, locs, cfg):
+    assert resolve_answer(answer, _asked('pointing_only', locs, cfg), locs, cfg).action == 'unknown'
 
 
 @pytest.mark.parametrize('answer', ['no, thanks', 'no, never mind'])
