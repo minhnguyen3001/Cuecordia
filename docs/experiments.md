@@ -361,10 +361,47 @@ Chosen PPO minus each baseline, same episodes, percentage points with 95% interv
    on validation and by 0.6 on the matching test condition.
 3. **The hand-written driver stays.** Nav2 drives the robot; no learned policy is on its path.
 
+### Why PPO collides more (half give way, test episodes)
+
+PPO is the chosen variant, 5 models × 1,000 episodes; the gap follower 1,000 episodes. Counts, not shares
+(`reinforcement_learning/collisions.py`, `--brake` for the second run).
+
+| | PPO, 5,000 episodes | Gap follower, 1,000 |
+|---|---|---|
+| Collisions | 844 | 122 |
+| … with a box or wall | 102 | 4 |
+| … with a person standing still because they gave way | 98 | 4 |
+| … with a walking person | 644 | 114 |
+| Person collisions where the robot drove in (> 0.15 m/s toward them) | 314 of 742 | 3 of 118 |
+| Person collisions where the robot was not closing in (≤ 0.05 m/s) | 281 of 742 | 99 of 118 |
+| Mean speed when something is < 0.3 m away in the front half | 0.46 m/s (above 0.4 in 90% of steps) | 0.18 m/s (36%) |
+
+**PPO does not slow down near things.** Almost every gap-follower collision is a person walking into it. PPO
+also drives into people and boxes at nearly full speed, mostly 30° to 90° off its heading. It is not a
+sensing problem: before a person collision, the person had been in the scan for a median of 18 steps (3.6 s)
+without a break, on a median of 5 rays. In 200 of the 844 collisions (boxes, walls, people who had stopped to give way)
+nothing was moving, so predicting motion would not have helped. We did not test whether a different observation
+would help; four scans of history did not help in the variant round.
+
+**Check: add the gap follower's own slowdown to PPO at evaluation time, no retraining.** PPO's forward speed is
+capped where the ±40° ahead is closer than 0.6 m, and it stops below 0.25 m (the validated gap-follower settings, nothing
+tuned on these episodes). Over the same 5,000 episodes, success went from 4,151 to 4,290 and collisions from 844 to 685;
+timeouts went from 5 to 25. Collisions fell for each of the 5 models. Against the gap follower, success went from
+−2.5 ± 2.1 to +0.3 ± 2.0 points and collisions from +4.7 ± 2.0 to +1.5 ± 1.9. Robot-driven person collisions fell from
+314 to 56, box collisions from 100 to 47. People walking into the slower robot rose from 281 to 482. On the
+validation episodes (5 models × 1,000) the result is similar: collisions went from 738 to 622 and from +4.4 ± 1.8 to +2.0 ± 1.8 points
+against the gap follower. So most of the gap comes from speed near obstacles. The rest (1.5 of 4.7 points on test,
+2.0 of 4.4 on validation) is unexplained.
+
+Slowing down everywhere is not the fix: with forward speed capped at 0.3 m/s, PPO collided in 1,006 of 5,000
+episodes and the gap follower in 182 of 1,000, because people walk into a slow robot more often. A hard stop
+whenever anything in the front half is within 0.3 m cut PPO's collisions to 652 of 5,000, but timeouts rose to 388
+and success fell to 3,960.
+
 ### Limitations
 - One small world, kinematic, with people on straight lines. Nothing here was tried in Gazebo.
 - One algorithm and network size, no systematic hyperparameter search. A better learned policy may well exist; this
-  says what this effort produced. We did not establish *why* PPO collides more.
+  says what this effort produced. Why PPO collides more was only analysed with half the people giving way (above).
 - A person is only 0.4 m wide and rays are 10° apart, so beyond about 2.3 m a person can fall between two rays.
 - The goal distance is capped at 8 m in what the drivers see (the room's diagonal is 10 m).
 - The paired intervals cover which episodes were drawn, not retraining; the spread between seeds is given above.

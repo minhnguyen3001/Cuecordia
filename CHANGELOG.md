@@ -10,6 +10,7 @@ No versions have been released yet; entries are by date. Details are in the git 
 - Nav2 could freeze with the robot still moving (a deadlock in Fast DDS); fixed with a Fast DDS setting.
 - Answering a question with "no, the kitchen" asks again instead of driving.
 - "Go home" plus another place in one sentence asks which, in Chinese, Vietnamese, Spanish and Hindi.
+- Why the learned driver collides more: mostly it does not slow down near things (analysis, nothing retrained).
 - CI runs the Python and ROS tests; a failed ROS build now fails the test command.
 
 ## 2026-12-07
