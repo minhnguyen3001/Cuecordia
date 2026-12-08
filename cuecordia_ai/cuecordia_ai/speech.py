@@ -17,6 +17,9 @@ from cuecordia_ai.world import Location
 LANGUAGES = json.loads(pathlib.Path(__file__).with_name('languages.json').read_text(encoding='utf-8'))
 CATEGORIES = LANGUAGES['en']['categories']                # also used to build study scenes (dataset.py)
 NEGATION = re.compile(r"\b(%s)\b|n't\b" % '|'.join(LANGUAGES['en']['negation']))     # also "don't", "isn't", ...
+# matched as substrings with spaces dropped: Chinese and Japanese write no spaces, Korean glues particles and endings
+# to words ("부엌으로") and is spaced loosely, so a short phrase can sit inside a longer word
+SPACELESS = ('zh', 'ja', 'ko')
 
 
 def normalize(text: str, lang: str = 'en') -> str:
@@ -27,16 +30,16 @@ def normalize(text: str, lang: str = 'en') -> str:
         text = unicodedata.normalize('NFC', text).lower()
         # letters and combining marks only: Vietnamese, Hindi and Chinese need both, apostrophes split ("l'ouest")
         text = ''.join(c if unicodedata.category(c)[0] in 'LM' else ' ' for c in text)
-        text = text.replace('\u093c', '')           # Hindi dot below: written or left out freely
+        text = text.replace('\u093c', '').replace('ё', 'е')    # Hindi dot below, Russian ё: written or left out freely
     text = re.sub(r'\s+', ' ', text).strip()
-    return text.replace(' ', '') if lang == 'zh' else text      # Chinese is written without spaces
+    return text.replace(' ', '') if lang in SPACELESS else text
 
 
 def _has(text: str, phrases: List[str], lang: str = 'en') -> bool:
     if lang == 'en':
         return any(re.search(rf'\b{re.escape(p)}\b', text) for p in phrases)
-    if lang == 'zh':
-        return any(p in text for p in phrases)
+    if lang in SPACELESS:
+        return any(normalize(p, lang) in text for p in phrases)
     padded = f' {text} '                              # \b is unreliable next to Hindi vowel signs
     return any(f' {normalize(p, lang)} ' in padded for p in phrases)
 
@@ -63,11 +66,14 @@ def _places_named(text: str, aliases: Dict[str, str], lang: str) -> List[str]:
     return list(dict.fromkeys(found))
 
 
-def _says_more(text: str, known: List[str], lang: str) -> bool:
-    """Anything left once the place, the "go" words and the politeness are taken out of the normalised text."""
-    rest = text if lang == 'zh' else f' {text} '
-    for phrase in sorted({normalize(p, lang) for p in known}, key=lambda p: (-len(p), p)):
-        if lang == 'zh':
+def _says_more(text: str, places: List[str], known: List[str], lang: str) -> bool:
+    """Anything left once the place, the "go" words and the politeness are taken out of the normalised text.
+
+    Place names go first, so that an ending cannot eat into one (Korean "방으로" inside "주방으로")."""
+    rest = text if lang in SPACELESS else f' {text} '
+    ordered = lambda ps: sorted({normalize(p, lang) for p in ps}, key=lambda p: (-len(p), p))
+    for phrase in ordered(places) + ordered(known):
+        if lang in SPACELESS:
             rest = rest.replace(phrase, '')
         else:
             while f' {phrase} ' in rest:
@@ -89,14 +95,21 @@ def blocks_action(text: str, lang: str = 'en') -> bool:
 def detect_language(text: str, locations: Dict[str, Location], preferred: str = 'en') -> str:
     """Which language the words are in, so that nobody has to pick it before typing.
 
-    Scripts settle Hindi, Chinese and most Vietnamese. Otherwise the language whose listed words cover most of the
+    Scripts settle Hindi, Korean, Japanese (by its kana: kanji alone reads as Chinese), Chinese, Russian and most
+    Vietnamese. Otherwise the language whose listed words cover most of the
     sentence wins; a tie, or no known word at all, keeps `preferred`.
     """
     low = unicodedata.normalize('NFC', text).lower()
     if re.search('[\u0900-\u097f]', low):
         return 'hi'
+    if re.search('[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]', low):
+        return 'ko'
+    if re.search('[\u3040-\u30ff]', low):
+        return 'ja'
     if re.search('[\u4e00-\u9fff]', low):
         return 'zh'
+    if re.search('[\u0400-\u04ff]', low):
+        return 'ru'
     if _VIETNAMESE.search(low):
         return 'vi'
 
@@ -144,8 +157,10 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
                      *(words['polite']['with_go'] if going else []),   # "on the kitchen table" alone only says where
                      *(p for group in ('qualifiers', 'categories') for ps in words[group].values() for p in ps),
                      *aliases, *misspelt]
-            asks = ('?' in text or '？' in text) and not going     # "the kitchen?" asks; "can you go there?" requests
-            obs.mention = len(places) > 1 or asks or _says_more(s, known, lang)     # one drive, one place
+            # "the kitchen?" asks; "can you go there?" requests. Japanese and Korean ask with the very words of the
+            # command ("부엌에 가?", "are you going to the kitchen?"), so there the question mark alone asks.
+            asks = ('?' in text or '？' in text) and (not going or lang in ('ja', 'ko'))
+            obs.mention = len(places) > 1 or asks or _says_more(s, list(aliases), known, lang)     # one drive, one place
         return obs
 
     # Safety first: any stop word wins, even inside a longer sentence ("no, stop!"). "stop" counts in every language.
@@ -184,9 +199,10 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
     if category and (lang == 'en' or wants_to_go or qualifier in ('nearest', 'left', 'right')):
         quality = q['qualified'] if qualifier in ('nearest', 'left', 'right') else q['vague']
         return done('go_to', quality, target=category, qualifier=qualifier)
-    if has(words['forward']):
+    # "_alone" words also mean something else inside a sentence (Russian "назад" is also "ago")
+    if has(words['forward']) or is_all(words.get('forward_alone', [])):
         return done('move_forward', q['specific'])
-    if has(words['backward']):
+    if has(words['backward']) or is_all(words.get('backward_alone', [])):
         return done('move_backward', q['specific'])
 
     # shortcut: misspellings are forgiven in English only; the other lists need exact words

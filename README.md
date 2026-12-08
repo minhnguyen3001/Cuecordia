@@ -38,7 +38,7 @@
 ## How it works
 
 You can instruct the [live demo](https://minhnguyen3001.github.io/Cuecordia/) in English, Vietnamese, Mandarin,
-Spanish, French or Hindi ([how](docs/try_it_yourself.md#7-talking-to-the-website-in-other-languages)).
+Spanish, French, Hindi, Japanese, Korean or Russian ([how](docs/try_it_yourself.md#7-talking-to-the-website-in-other-languages)).
 For anything the word lists miss, you can load a free [AI model that runs in your browser](docs/try_it_yourself.md#8-saying-anything-the-optional-ai-model);
 it never moves the robot on its own say-so.
 

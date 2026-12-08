@@ -541,7 +541,7 @@ function positionBubble() {
 // ---------------------------------------------------------------- controls
 function bindControls() {
   $('#say-form').addEventListener('submit', (e) => { e.preventDefault(); send(); });
-  // while an input method is still composing a word (Chinese, Hindi, Vietnamese), wait for the finished word
+  // while an input method is still composing a word (Chinese, Japanese, Korean, Hindi, Vietnamese), wait for the finished word
   $('#say').addEventListener('input', (e) => { if (!e.isComposing) typed(); });
   $('#say').addEventListener('compositionend', typed);
   let saved = null;

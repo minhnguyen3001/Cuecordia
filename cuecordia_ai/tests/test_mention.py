@@ -16,6 +16,10 @@ PLAIN = [
     ('vi', 'Đi đến nhà bếp'), ('vi', 'Dẫn tôi đến nhà bếp'), ('vi', 'Giúp tôi đi tới bếp'), ('zh', '带我去厨房'), ('zh', '帮我去厨房'), ('vi', 'Đi đến cái bàn gần nhất'), ('zh', '去厨房'), ('zh', '请去最近的桌子'),
     ('es', 'Ve a la cocina'), ('es', 'Ve a la mesa más cercana'), ('fr', 'Va à la cuisine'),
     ('fr', 'Va à la table la plus proche'), ('hi', 'रसोई में जाओ'), ('hi', 'सबसे पास वाली मेज़ पर जाओ'),
+    ('ja', '台所に行って'), ('ja', '台所に行ってください'), ('ja', 'ロボット、キッチンへ行って'), ('ja', '一番近いテーブルに行って'),
+    ('ko', '부엌으로 가'), ('ko', '부엌으로 가 주세요'), ('ko', '로봇아, 주방으로 가줘'), ('ko', '가장 가까운 테이블로 가'),
+    ('ru', 'иди на кухню'), ('ru', 'пожалуйста, иди на кухню'), ('ru', 'робот, езжай в гостиную'),
+    ('ru', 'иди к ближайшему столу'),
 ]
 MENTIONS = [
     # asking about a place, with no word saying to go
@@ -32,6 +36,15 @@ MENTIONS = [
     ('vi', 'Tôi đi vào bếp'), ('vi', 'Mình đi ra hành lang'), ('zh', '我去厨房'), ('zh', '我到会议室'),
     ('vi', 'Hôm qua tôi ăn ở nhà bếp'), ('zh', '我昨天在厨房吃饭'), ('es', 'Ayer comimos en la cocina'),
     ('fr', 'Hier nous avons mangé dans la cuisine'), ('hi', 'कल हमने रसोई में खाना खाया'),
+    ('ja', '台所？'), ('ja', '台所で'), ('ja', '昨日台所でご飯を食べた'), ('ja', '私は台所に行く'), ('ja', '台所に行った'),
+    ('ja', '台所に行きたい'),
+    ('ko', '부엌?'), ('ko', '부엌에서'), ('ko', '어제 부엌에서 밥을 먹었어'), ('ko', '나는 부엌에 가'), ('ko', '부엌에 갔어'),
+    ('ru', 'кухня?'), ('ru', 'на кухне'), ('ru', 'вчера мы ели на кухне'), ('ru', 'я иду на кухню'),
+    ('ru', 'ты на кухне'),
+    # found by review: a Korean or Japanese question reads like the command but for the question mark;
+    # "I have to go", "should I go?"
+    ('ko', '부엌에 가?'), ('ko', '부엌 가요?'), ('ko', '부엌에 가세요?'), ('ko', '집에 가?'), ('ko', '돌아가?'),
+    ('ja', '台所に行ってくれる？'), ('ko', '부엌에 가야 해'), ('ko', '돌아와야 해'), ('ru', 'мне пойти на кухню?'),
 ]
 
 
@@ -73,6 +86,7 @@ TWO_PLACES = [
     ('en', 'go to the kitchen then the meeting room'), ('en', 'go to the corridor and the kitchen'),
     ('en', 'go to the coffee table in the kitchen'), ('es', 've a la cocina al pasillo'),
     ('en', 'go home through the corridor'), ('en', 'go back home from the kitchen'), ('zh', '去厨房和走廊'),
+    ('ja', '台所と廊下に行って'), ('ko', '부엌이랑 복도로 가'), ('ru', 'иди на кухню и в коридор'),
 ]
 
 

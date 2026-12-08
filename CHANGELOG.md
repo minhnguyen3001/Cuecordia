@@ -5,6 +5,7 @@ No versions have been released yet; entries are by date. Details are in the git 
 
 ## 2026-12-08
 
+- Japanese, Korean and Russian commands (not checked by native speakers).
 - SLAM mode: the planner no longer gets stuck on a half-built map.
 - Answering a question with "no, the kitchen" asks again instead of driving.
 - "Go home" plus another place in one sentence asks which, in Chinese, Vietnamese, Spanish and Hindi.

@@ -6,6 +6,9 @@ export const EXAMPLES = {
   es: { go: ['Ve a la cocina', 'Ve a la mesa más cercana', 'Ve allí', 'Ven aquí'], stop: 'detente' },
   fr: { go: ['Va à la cuisine', 'Va à la table la plus proche', 'Va là-bas', 'Viens ici'], stop: 'arrête' },
   hi: { go: ['रसोई में जाओ', 'सबसे पास वाली मेज़ पर जाओ', 'उधर जाओ', 'यहाँ आओ'], stop: 'रुको' },
+  ja: { go: ['台所に行って', '一番近いテーブルに行って', 'あそこに行って', 'こっちに来て'], stop: '止まって' },
+  ko: { go: ['부엌으로 가', '가장 가까운 테이블로 가', '저기로 가', '이리 와'], stop: '멈춰' },
+  ru: { go: ['Иди на кухню', 'Иди к ближайшему столу', 'Иди туда', 'Иди сюда'], stop: 'стой' },
 };
 
 export const languageNote = (lang) => (lang === 'en' ? ''
@@ -16,7 +19,8 @@ export const languageNote = (lang) => (lang === 'en' ? ''
  * ("we ate in the kitchen yesterday"), so with the language model loaded, longer sentences are the model's to read.
  */
 export const isPlain = (text) => (/[\u3040-\u30ff\u4e00-\u9fff]/.test(text)
-  ? text.replace(/[^\p{L}]/gu, '').length <= 8              // Chinese and Japanese do not space words
+  // Chinese and Japanese do not space words; Japanese kana spell out endings, so its sentences run longer
+  ? text.replace(/[^\p{L}]/gu, '').length <= (/[\u3040-\u30ff]/.test(text) ? 12 : 8)
   : text.trim().split(/\s+/).length <= 7);
 
 // the same words as cuecordia_ai/dialogue.py, English only like the robot's questions

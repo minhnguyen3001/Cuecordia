@@ -44,8 +44,11 @@ export function indexLocations(world) {
 // ---------- speech ----------
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const wordRe = new Map();
+// matched as substrings with spaces dropped: Chinese and Japanese write no spaces, Korean glues particles and endings
+// to words ("부엌으로") and is spaced loosely
+const SPACELESS = ['zh', 'ja', 'ko'];
 function has(text, phrases, lang = 'en') {
-  if (lang === 'zh') return phrases.some((p) => text.includes(p));
+  if (SPACELESS.includes(lang)) return phrases.some((p) => text.includes(normalize(p, lang)));
   if (lang !== 'en') return phrases.some((p) => ` ${text} `.includes(` ${normalize(p, lang)} `));   // \b is ASCII-only
   return phrases.some((p) => {
     let re = wordRe.get(p);
@@ -59,9 +62,9 @@ export function normalize(text, lang = 'en') {
     ? text.toLowerCase().replace(/’/g, "'").replace(/[^a-z' ]+/g, ' ')
     // letters and combining marks only: Vietnamese, Hindi and Chinese need both, apostrophes split ("l'ouest")
     : text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}]+/gu, ' ');
-  // the Hindi dot below (nukta) is written or left out freely
-  const out = (lang === 'en' ? t : t.replace(/\u093c/g, '')).replace(/\s+/g, ' ').trim();
-  return lang === 'zh' ? out.replace(/ /g, '') : out;      // Chinese is written without spaces
+  // the Hindi dot below (nukta) and the Russian ё are written or left out freely
+  const out = (lang === 'en' ? t : t.replace(/\u093c/g, '').replace(/ё/g, 'е')).replace(/\s+/g, ' ').trim();
+  return SPACELESS.includes(lang) ? out.replace(/ /g, '') : out;
 }
 
 /** difflib.SequenceMatcher(None, a, b).ratio() for short strings (no autojunk). */
@@ -113,12 +116,13 @@ function placesNamed(text, aliases, lang) {
   return [...found];
 }
 
-/** Anything left once the place, the "go" words and the politeness are taken out of the normalised text. */
-function saysMore(text, known, lang) {
-  let rest = lang === 'zh' ? text : ` ${text} `;
-  const phrases = [...new Set(known.map((p) => normalize(p, lang)))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
-  for (const phrase of phrases) {
-    if (lang === 'zh') rest = rest.split(phrase).join('');
+/** Anything left once the place, the "go" words and the politeness are taken out of the normalised text.
+ * Place names go first, so that an ending cannot eat into one (Korean "방으로" inside "주방으로"). */
+function saysMore(text, places, known, lang) {
+  let rest = SPACELESS.includes(lang) ? text : ` ${text} `;
+  const ordered = (ps) => [...new Set(ps.map((p) => normalize(p, lang)))].sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
+  for (const phrase of [...ordered(places), ...ordered(known)]) {
+    if (SPACELESS.includes(lang)) rest = rest.split(phrase).join('');
     else while (rest.includes(` ${phrase} `)) rest = rest.replace(` ${phrase} `, ' ');
   }
   return rest.trim() !== '';
@@ -163,8 +167,10 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
       const known = [...words.go_verbs, ...words.come_back, ...words.come_back_alone, ...words.polite.words,
         ...(going ? words.polite.with_go : []),            // "on the kitchen table" alone only says where
         ...Object.values(words.qualifiers).flat(), ...Object.values(words.categories).flat(), ...aliases.keys(), ...misspelt];
-      const asks = /[?？]/.test(text) && !going;           // "the kitchen?" asks; "can you go there?" requests
-      obs.mention = places.length > 1 || asks || saysMore(s, known, lang);    // one drive, one place
+      // "the kitchen?" asks; "can you go there?" requests. Japanese and Korean ask with the very words of the
+      // command ("부엌에 가?", "are you going to the kitchen?"), so there the question mark alone asks.
+      const asks = /[?？]/.test(text) && (!going || lang === 'ja' || lang === 'ko');
+      obs.mention = places.length > 1 || asks || saysMore(s, [...aliases.keys()], known, lang);    // one drive, one place
     }
     return obs;
   };
@@ -198,8 +204,9 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
     const quality = sided ? q.qualified : q.vague;
     return done('go_to', quality, category, qualifier);
   }
-  if (hears(words.forward)) return done('move_forward', q.specific);
-  if (hears(words.backward)) return done('move_backward', q.specific);
+  // "_alone" words also mean something else inside a sentence (Russian "назад" is also "ago")
+  if (hears(words.forward) || isAll(words.forward_alone ?? [])) return done('move_forward', q.specific);
+  if (hears(words.backward) || isAll(words.backward_alone ?? [])) return done('move_backward', q.specific);
   const fuzzy = lang === 'en' ? fuzzyAlias(s, aliases, sc.fuzzy_ratio) : null;   // misspellings: English only
   if (fuzzy) return done('go_to', q.specific * sc.fuzzy_penalty, fuzzy);
   if (wantsToGo && qualifier === 'deictic') return done('go_to', q.vague, '', 'deictic');
@@ -212,7 +219,10 @@ const VIETNAMESE = /[\u0103\u0111\u01a1\u01b0\u1ea0-\u1ef9]/;   // letters Spani
 export function detectLanguage(text, locs, cfg, preferred = 'en') {
   const low = text.normalize('NFC').toLowerCase();
   if (/[\u0900-\u097f]/.test(low)) return 'hi';
+  if (/[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]/.test(low)) return 'ko';
+  if (/[\u3040-\u30ff]/.test(low)) return 'ja';        // by its kana: kanji alone reads as Chinese
   if (/[\u4e00-\u9fff]/.test(low)) return 'zh';
+  if (/[\u0400-\u04ff]/.test(low)) return 'ru';
   if (VIETNAMESE.test(low)) return 'vi';
   const covered = (lang) => {
     const w = cfg.languages[lang];

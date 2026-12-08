@@ -132,12 +132,20 @@ accent above the text box, then press it (Chrome, Edge or Safari).
 | Español | Ve a la cocina | detente |
 | Français | Va à la cuisine | arrête |
 | हिन्दी | रसोई में जाओ | रुको |
+| 日本語 | 台所に行って | 止まって |
+| 한국어 | 부엌으로 가 | 멈춰 |
+| Русский | Иди на кухню | стой |
 
 - The robot **answers in English**, and you answer its questions by clicking, or by saying "yes" or "no" in English.
   "Yes" counts only when the robot offered a single choice, within 30 seconds. Typing it and pressing Enter works too, except for the
   AI model's questions, which disappear as soon as you type.
 - If your sentence holds more than a place and a plain request ("we ate in the kitchen yesterday"), the robot asks
   before driving. The words it treats as politeness are the `polite` lists in the file below.
+- Japanese is told apart from Chinese by its kana: a sentence written only in kanji ("停止") is read as Chinese.
+- The word lists have not been checked by native speakers. Where unsure, they err towards not moving: for example
+  Japanese "台所に行ってくれない？" ("won't you go to the kitchen?") holds a "not" and is not obeyed.
+- Known gap: Korean "부엌에 가" means both "go to the kitchen" and "going to the kitchen?". If the recogniser writes
+  no "?", the robot goes.
 - The word lists are in `cuecordia_ai/cuecordia_ai/languages.json`. Add a phrase there, then run
   `.venv/bin/python scripts/build_web_data.py` and both test commands.
 - How well it hears depends on your browser's recogniser and microphone. **This has not been measured.** To check it,

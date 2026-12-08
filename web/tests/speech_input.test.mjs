@@ -25,6 +25,10 @@ test('the page can tell "don\'t" apart from a question, in the word order each l
   assert.ok(negates("don't go there", cfg, 'en'));
   assert.ok(!negates('रसोई में जाओ', cfg, 'hi'));
   assert.ok(!negates('where is the kitchen', cfg, 'en'));
+  assert.ok(negates('台所に行かないで', cfg, 'ja'));
+  assert.ok(negates('부엌으로 가지 마', cfg, 'ko'));
+  assert.ok(negates('на кухню не надо', cfg, 'ru'));
+  assert.ok(!negates('台所に行って', cfg, 'ja') && !negates('부엌으로 가', cfg, 'ko') && !negates('иди на кухню', cfg, 'ru'));
 });
 
 test('a later guess is used only when the best one is not a command, and with less confidence', () => {
@@ -43,13 +47,16 @@ test('a guess that says "don\'t" is never skipped in favour of one that drops it
   assert.equal(pick(['go to the kitchen not', 'go to the kitchen']).transcript, 'go to the kitchen not');
   assert.equal(pick(['purple monkey', "don't go home", 'go home']).transcript, 'purple monkey');
   assert.equal(pick(['đừng đi đến nhà bếp', 'đi đến nhà bếp'], 'vi').transcript, 'đừng đi đến nhà bếp');
+  assert.equal(pick(['台所に行かないで', '台所に行って'], 'ja').transcript, '台所に行かないで');
+  assert.equal(pick(['부엌에 가지 마', '부엌에 가'], 'ko').transcript, '부엌에 가지 마');
+  assert.equal(pick(['не иди на кухню', 'иди на кухню'], 'ru').transcript, 'не иди на кухню');
 });
 
 test('plain commands are short; remarks long enough to be about something else are not', () => {
   for (const { go, stop } of Object.values(EXAMPLES)) for (const text of [...go, stop]) assert.ok(isPlain(text), text);
   for (const text of ['go to the meeting room please', 'kitchen', '请你去厨房']) assert.ok(isPlain(text), text);
   for (const text of ['We had the most amazing pasta in that kitchen last night', 'कल रसोई में बड़ा सा चूहा घुस आया था',
-    '我们下周打算把会议室重新刷一遍']) assert.ok(!isPlain(text), text);
+    '我们下周打算把会议室重新刷一遍', '昨日の夜、台所で大きなネズミを見ました']) assert.ok(!isPlain(text), text);
 });
 
 test('only a whole "yes" or "no" answers the robot\'s question', () => {
