@@ -134,7 +134,7 @@ accent above the text box, then press it (Chrome, Edge or Safari).
 | हिन्दी | रसोई में जाओ | रुको |
 
 - The robot **answers in English**, and you answer its questions by clicking, or by saying "yes" or "no" in English.
-  "Yes" counts only when the robot offered a single choice. Typing it and pressing Enter works too, except for the
+  "Yes" counts only when the robot offered a single choice, within 30 seconds. Typing it and pressing Enter works too, except for the
   AI model's questions, which disappear as soon as you type.
 - If your sentence holds more than a place and a plain request ("we ate in the kitchen yesterday"), the robot asks
   before driving. The words it treats as politeness are the `polite` lists in the file below.
