@@ -1,0 +1,36 @@
+# Python library tests and ROS tests. The website's own tests gate its deploy in pages.yml.
+name: tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['cuecordia_ai/**', 'reinforcement_learning/**', 'experiments/**', 'scripts/**', 'ros2_ws/**', 'docker/**', '.github/workflows/tests.yml']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: '**/pyproject.toml'
+      - name: Install (CPU-only PyTorch, the default wheel pulls gigabytes of GPU libraries)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e './cuecordia_ai[dev]' -r reinforcement_learning/requirements.txt
+      - run: python -m pytest cuecordia_ai/tests reinforcement_learning
+
+  ros:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/cuecordia.sh image
+      - run: scripts/cuecordia.sh test

@@ -17,7 +17,8 @@ run() { docker run --rm ${TTY:-} -v "$ROOT":/cuecordia -w /cuecordia "$IMAGE" ba
 case "${1:-}" in
   image) docker build -t "$IMAGE" "$ROOT/docker" ;;
   build) run "cd ros2_ws && colcon build --symlink-install" ;;
-  test)  run "cd ros2_ws && colcon build --symlink-install && source install/setup.bash && colcon test --executor sequential --event-handlers console_direct+ ; colcon test-result --verbose" ;;   # sequential: packages share one ROS network and would hear each other
+  # a failed build must fail here: test-result alone reports success when nothing ran
+  test)  run "cd ros2_ws && colcon build --symlink-install && source install/setup.bash || exit 1; colcon test --executor sequential --event-handlers console_direct+ ; colcon test-result --verbose" ;;   # sequential: packages share one ROS network and would hear each other
   sim)   shift; TTY=-it run "ros2 launch cuecordia_simulation sim.launch.py $*" ;;
   shell) TTY=-it run "bash" ;;
   view)  shift
