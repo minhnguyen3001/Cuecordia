@@ -31,8 +31,9 @@ FURNITURE = {
     'plant':          (-1.0, -0.7, 0.4, 0.4, 0.9, '0.1 0.5 0.1'),
 }
 
-# Pedestrians are kinematic boxes driven by VelocityControl (see pedestrian_driver node).
-PEDESTRIANS = {'pedestrian_1': (-3.0, 0.3), 'pedestrian_2': (4.5, 2.6)}
+# Pedestrians are kinematic boxes driven by VelocityControl (see pedestrian_driver node). Each walks on the line
+# through its spawn pose; pedestrian_1's (y 0.55) leaves 0.2 m clear of a robot parked at the corridor goal (0, 0).
+PEDESTRIANS = {'pedestrian_1': (-3.0, 0.55), 'pedestrian_2': (4.5, 2.6)}
 
 
 def box_model(name, x, y, z, sx, sy, sz, rgb, static=True, extra=''):

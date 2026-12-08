@@ -31,7 +31,7 @@ const still = (x, y) => ({ axis: 'x', x, y, low: x, high: x, speed: 0, dir: 1 })
 const walker = (x, y) => ({ ...world.pedestrians[0], x, y, dir: 1 });
 
 test('no stand-off with a walker who stopped by the only door to give way', () => {
-  const run = drive([-2.1, -0.25], place('table_right'), [walker(-2.81, 0.3)]);
+  const run = drive([-2.1, -0.25], place('table_right'), [walker(-2.81, world.pedestrians[0].y)]);
   assert.ok(run.arrived, `stuck after ${run.seconds} s: ${run.statuses.at(-1)}`);
   assert.ok(run.seconds < 30);
   assert.ok(run.closest >= 0.4, `came within ${run.closest.toFixed(2)} m`);
@@ -63,7 +63,7 @@ test('every destination is reached with the walkers moving, from many starting m
   const failures = [];
   for (const loc of world.locations) {
     for (let x = -4; x <= 4; x += 0.5) {
-      const run = drive(place('home'), loc.pose.slice(0, 2), [walker(x, 0.3), { ...world.pedestrians[1], dir: 1 }]);
+      const run = drive(place('home'), loc.pose.slice(0, 2), [walker(x, world.pedestrians[0].y), { ...world.pedestrians[1], dir: 1 }]);
       if (!run.arrived && loc.key !== 'home') failures.push(`${loc.key} walker at ${x}: ${run.statuses.at(-1)}`);
     }
   }

@@ -1,12 +1,14 @@
 pedestrian_driver:
   ros__parameters:
     use_sim_time: true
-    # Parallel lists: pedestrian i walks along axes[i] between lows[i] and highs[i] at speeds[i] m/s.
+    # Parallel lists: pedestrian i walks along axes[i] between lows[i] and highs[i] at speeds[i] m/s,
+    # holding the line and heading of its spawn pose in worlds/cuecordia_home.sdf.
     names: [pedestrian_1, pedestrian_2]
     axes: ['x', 'y']  # quoted: bare y is YAML boolean true
     lows: [-4.0, 1.6]
     highs: [4.0, 3.0]
     speeds: [0.5, 0.3]
-    # Humans stop when the robot is within yield_distance in front of them. false = stress test (they push it).
+    # Humans stop when the robot is within yield_distance in front of them. false = stress test: they walk
+    # into the robot's space and turn back on touching it.
     yield_to_robot: true
     yield_distance: 0.9

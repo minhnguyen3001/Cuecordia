@@ -2,7 +2,9 @@
 
 Each pedestrian is a Gazebo model with VelocityControl (cmd: /model/<name>/cmd_vel) and a
 PosePublisher (pose: /model/<name>/pose). Closed loop on the true pose: walk toward the current
-waypoint, turn around on arrival, and (optionally) stop while the robot is close in front.
+waypoint, turn around on arrival, hold the line and heading it was spawned on, and either stop
+while the robot is close in front (yield_to_robot) or turn back on touching it (a box under
+VelocityControl ignores contact and would otherwise shove the robot).
 """
 import math
 from typing import Optional, Tuple
@@ -12,22 +14,54 @@ from geometry_msgs.msg import PoseStamped, Twist
 from rclpy.node import Node
 
 Point = Tuple[float, float]
+Pose = Tuple[float, float, float]  # x, y, yaw
+
+BOX_HALF = (0.2, 0.15)   # pedestrian box 0.4 x 0.3 m in its own frame (worlds/cuecordia_home.sdf)
+ROBOT_RADIUS = 0.2
+CONTACT_GAP = 0.05       # m: closer counts as touching (pose and control latency at walking speed)
+K_LINE, K_YAW = 2.0, 2.0  # 1/s: feedback on lateral offset and yaw
 
 
-def pedestrian_step(pos: float, heading: int, low: float, high: float, speed: float,
-                    ped_xy: Point, robot_xy: Optional[Point], axis: str,
-                    yield_to_robot: bool, yield_distance: float) -> Tuple[float, int]:
-    """Return (velocity along axis, new heading in {+1,-1}) for one control step."""
+def gap_to_robot(pose: Pose, robot_xy: Point) -> float:
+    """Clearance between the robot's disc and the pedestrian's box (negative = overlap)."""
+    dx, dy = robot_xy[0] - pose[0], robot_xy[1] - pose[1]
+    c, s = math.cos(pose[2]), math.sin(pose[2])
+    lx, ly = abs(c * dx + s * dy), abs(-s * dx + c * dy)
+    if lx <= BOX_HALF[0] and ly <= BOX_HALF[1]:
+        return -ROBOT_RADIUS
+    return math.hypot(max(lx - BOX_HALF[0], 0), max(ly - BOX_HALF[1], 0)) - ROBOT_RADIUS
+
+
+def pedestrian_step(pose: Pose, heading: int, low: float, high: float, line: float, speed: float,
+                    robot_xy: Optional[Point], axis: str, yield_to_robot: bool, yield_distance: float,
+                    yaw0: float = 0.0) -> Tuple[Tuple[float, float, float], int]:
+    """Return (body-frame (vx, vy, wz), new heading in {+1,-1}) for one control step.
+
+    The pedestrian walks along `axis` at lateral coordinate `line` with yaw `yaw0`.
+    """
+    i = 0 if axis == 'x' else 1
+    pos, lat = pose[i], pose[1 - i]
     if pos >= high:
         heading = -1
     elif pos <= low:
         heading = 1
-    if yield_to_robot and robot_xy is not None:
-        dx, dy = robot_xy[0] - ped_xy[0], robot_xy[1] - ped_xy[1]
-        ahead = (dx if axis == 'x' else dy) * heading > 0
-        if ahead and math.hypot(dx, dy) < yield_distance:
-            return 0.0, heading
-    return heading * speed, heading
+    along = heading * speed
+    if robot_xy is not None and (robot_xy[i] - pos) * heading > 0:  # robot ahead
+        if yield_to_robot:
+            if math.hypot(robot_xy[0] - pose[0], robot_xy[1] - pose[1]) < yield_distance:
+                along = 0.0
+        elif gap_to_robot(pose, robot_xy) < CONTACT_GAP:
+            # Once turned, the robot is behind, so this cannot flip back next step.
+            # shortcut: a robot standing just past a waypoint makes it hover there, never touching; fine unless robots park at line ends.
+            heading = -heading
+            along = heading * speed
+    v = [0.0, 0.0]
+    v[i] = along
+    v[1 - i] = max(-speed, min(speed, -K_LINE * (lat - line)))
+    yaw_err = math.atan2(math.sin(pose[2] - yaw0), math.cos(pose[2] - yaw0))
+    c, s = math.cos(pose[2]), math.sin(pose[2])
+    # VelocityControl applies linear velocity in the model's body frame (verified in Gazebo Harmonic).
+    return (c * v[0] + s * v[1], -s * v[0] + c * v[1], -K_YAW * yaw_err), heading
 
 
 class PedestrianDriver(Node):
@@ -45,26 +79,33 @@ class PedestrianDriver(Node):
         self.create_subscription(PoseStamped, '/cuecordia/ground_truth_pose', self._on_robot, 10)
         self._peds = []
         for n, a, lo, hi, s in zip(names, axes, lows, highs, speeds):
-            ped = {'axis': a, 'low': lo, 'high': hi, 'speed': s, 'heading': 1, 'xy': None,
+            # line/yaw0: the spawn pose from the world SDF, taken from the first pose received
+            ped = {'axis': a, 'low': lo, 'high': hi, 'speed': s, 'heading': 1, 'pose': None, 'home': None,
                    'pub': self.create_publisher(Twist, f'/model/{n}/cmd_vel', 10)}
-            self.create_subscription(PoseStamped, f'/model/{n}/pose',
-                                     lambda m, ped=ped: ped.__setitem__('xy', (m.pose.position.x, m.pose.position.y)), 10)
+            self.create_subscription(PoseStamped, f'/model/{n}/pose', lambda m, ped=ped: self._on_ped(ped, m), 10)
             self._peds.append(ped)
         self.create_timer(0.05, self._tick)
 
     def _on_robot(self, m: PoseStamped) -> None:
         self.robot = (m.pose.position.x, m.pose.position.y)
 
+    @staticmethod
+    def _on_ped(ped: dict, m: PoseStamped) -> None:
+        q = m.pose.orientation
+        ped['pose'] = (m.pose.position.x, m.pose.position.y,
+                       math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z)))
+        ped['home'] = ped['home'] or ped['pose']
+
     def _tick(self) -> None:
         for ped in self._peds:
-            if ped['xy'] is None:
+            if ped['pose'] is None:
                 continue
-            pos = ped['xy'][0] if ped['axis'] == 'x' else ped['xy'][1]
-            v, ped['heading'] = pedestrian_step(pos, ped['heading'], ped['low'], ped['high'], ped['speed'],
-                                                ped['xy'], self.robot, ped['axis'],
-                                                self.yield_to_robot, self.yield_distance)
+            line = ped['home'][1] if ped['axis'] == 'x' else ped['home'][0]
+            (vx, vy, wz), ped['heading'] = pedestrian_step(
+                ped['pose'], ped['heading'], ped['low'], ped['high'], line, ped['speed'], self.robot,
+                ped['axis'], self.yield_to_robot, self.yield_distance, yaw0=ped['home'][2])
             msg = Twist()
-            setattr(msg.linear, ped['axis'], v)
+            msg.linear.x, msg.linear.y, msg.angular.z = vx, vy, wz
             ped['pub'].publish(msg)
 
 
