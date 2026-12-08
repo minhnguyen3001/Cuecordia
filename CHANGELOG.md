@@ -1,0 +1,27 @@
+# Changelog
+
+No versions have been released yet; entries are by date. Details are in the git history,
+[docs/architecture.md](docs/architecture.md) (decisions) and [docs/experiments.md](docs/experiments.md) (measurements).
+
+## 2026-12-08
+
+- SLAM mode: the planner no longer gets stuck on a half-built map.
+- Answering a question with "no, the kitchen" asks again instead of driving.
+- "Go home" plus another place in one sentence asks which, in Chinese, Vietnamese, Spanish and Hindi.
+- CI runs the Python and ROS tests; a failed ROS build now fails the test command.
+
+## 2026-12-07
+
+- Fusion study of speech, pointing and gaze on synthetic scenes.
+- Intent fusion and task manager ROS nodes with a one-command end-to-end check.
+- Reinforcement-learning navigation in a 2D world; it did not beat the hand-written driver.
+- Website: six languages, spoken or typed "yes"/"no", an optional in-browser language model.
+- Safety: the robot asks when a place is only mentioned or two places are named, and ignores instructions while its
+  own position is out of date.
+- Repeated navigation trials; Nav2 waits 1 s instead of 20 ms for a server to answer.
+
+## 2026-12-02
+
+- First version: Docker environment, simulated robot and house, Nav2 and SLAM, perception and fusion library, ROS
+  messages and scenario player, interactive website.
+- Project renamed to Cuecordia.
