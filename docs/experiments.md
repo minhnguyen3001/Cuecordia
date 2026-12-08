@@ -134,10 +134,30 @@ instead of pushing on (D34). Pedestrian 1's line moved from y 0.30 to 0.55, off 
   the largest localisation error in these tours was 0.29 m, and Nav2 never reported success falsely.
 - **The 2 misses are alike** (seeds 1 and 4, kitchen table): the robot stayed in the corridor just southwest of the
   kitchen door, where NavFn repeatedly failed to create a plan and the controller made no progress, with localisation
-  good (0.04 and 0.11 m). Pedestrian 1's new line passes 0.25 m from that wall, across the doorway. Whether that is
-  the cause was not established.
+  good (0.04 and 0.11 m). The cause is below.
 - The command watchdog did not fire in any of the 15 tours, and no tour hung (the earlier hang is too rare for this to
   show it is gone).
+
+### Why the 2 kitchen-table goals failed
+
+**The robot and a non-yielding pedestrian locked each other at the kitchen door** (x 2.5–3.5).
+
+- A robot waiting just southwest of the door, near pedestrian 1's line, caught the pedestrian between itself and the
+  line end at x = 4. It touched the robot, turned back, reached the end and returned, sweeping the doorway every few
+  seconds for as long as the robot stayed. Replaying the walking rule offline with the robot parked at (2.4, 0.35)
+  keeps the pedestrian in x 2.83–4.02 for 120 s. The same happens on the old line (y 0.30, offline only), so moving
+  the line was not the cause; the turn-back rule was.
+- Three simulator replays of the failing goal orders with nothing changed: the trap formed in two (one goal failed at
+  120 s, one took 107 s) and not in the third (45 s).
+- In one trapped costmap snapshot, cells NavFn treats as walls closed the way to the goal: the pedestrian's current
+  box, plus marks where it had been 1–2 s earlier. How much the old marks matter was not isolated.
+- Localisation was not the cause (median error 0.10 m in the failed replay).
+
+The replay scripts and recordings were temporary and are not in the repository.
+
+**Change (D35):** a pedestrian that does not give way now stands 5 s at each end of its line. In the offline replay
+the doorway is then clear for about 5 s of each cycle. Give-way pedestrians behave as before. The tables above were
+run **without** this pause.
 
 ### Single tours (Phase 2, fixed order)
 

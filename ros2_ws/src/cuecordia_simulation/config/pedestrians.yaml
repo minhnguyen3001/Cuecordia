@@ -9,6 +9,6 @@ pedestrian_driver:
     highs: [4.0, 3.0]
     speeds: [0.5, 0.3]
     # Humans stop when the robot is within yield_distance in front of them. false = stress test: they walk
-    # into the robot's space and turn back on touching it.
+    # into the robot's space, turn back on touching it, and stand 5 s at each end of their line.
     yield_to_robot: true
     yield_distance: 0.9

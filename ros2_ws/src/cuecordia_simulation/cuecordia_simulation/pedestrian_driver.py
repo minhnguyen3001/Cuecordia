@@ -4,7 +4,8 @@ Each pedestrian is a Gazebo model with VelocityControl (cmd: /model/<name>/cmd_v
 PosePublisher (pose: /model/<name>/pose). Closed loop on the true pose: walk toward the current
 waypoint, turn around on arrival, hold the line and heading it was spawned on, and either stop
 while the robot is close in front (yield_to_robot) or turn back on touching it (a box under
-VelocityControl ignores contact and would otherwise shove the robot).
+VelocityControl ignores contact and would otherwise shove the robot) and stand a while at each
+end of the line.
 """
 import math
 from typing import Optional, Tuple
@@ -20,6 +21,8 @@ BOX_HALF = (0.2, 0.15)   # pedestrian box 0.4 x 0.3 m in its own frame (worlds/c
 ROBOT_RADIUS = 0.2
 CONTACT_GAP = 0.05       # m: closer counts as touching (pose and control latency at walking speed)
 K_LINE, K_YAW = 2.0, 2.0  # 1/s: feedback on lateral offset and yaw
+TICK = 0.05              # s: control period
+END_PAUSE_TICKS = 100    # 5 s a non-yielding pedestrian stands at a line end
 
 
 def gap_to_robot(pose: Pose, robot_xy: Point) -> float:
@@ -64,6 +67,20 @@ def pedestrian_step(pose: Pose, heading: int, low: float, high: float, line: flo
     return (c * v[0] + s * v[1], -s * v[0] + c * v[1], -K_YAW * yaw_err), heading
 
 
+def pausing_step(wait: int, pose: Pose, heading: int, **kw) -> Tuple[Tuple[float, float, float], int, int]:
+    """pedestrian_step plus the end-of-line pause; `wait` is the ticks left to stand, returned for the next call.
+
+    Without it, a robot parked beside a doorway traps a non-yielding pedestrian between itself and the
+    line end, and the pedestrian sweeps the doorway for as long as the robot stays.
+    """
+    if wait > 0:
+        return (0.0, 0.0, 0.0), heading, wait - 1
+    cmd, new = pedestrian_step(pose, heading, **kw)
+    pos = pose[0 if kw['axis'] == 'x' else 1]
+    arrived = new != heading and not kw['low'] < pos < kw['high']
+    return cmd, new, END_PAUSE_TICKS if arrived and not kw['yield_to_robot'] else 0
+
+
 class PedestrianDriver(Node):
     def __init__(self) -> None:
         super().__init__('pedestrian_driver')
@@ -80,11 +97,11 @@ class PedestrianDriver(Node):
         self._peds = []
         for n, a, lo, hi, s in zip(names, axes, lows, highs, speeds):
             # line/yaw0: the spawn pose from the world SDF, taken from the first pose received
-            ped = {'axis': a, 'low': lo, 'high': hi, 'speed': s, 'heading': 1, 'pose': None, 'home': None,
+            ped = {'axis': a, 'low': lo, 'high': hi, 'speed': s, 'heading': 1, 'wait': 0, 'pose': None, 'home': None,
                    'pub': self.create_publisher(Twist, f'/model/{n}/cmd_vel', 10)}
             self.create_subscription(PoseStamped, f'/model/{n}/pose', lambda m, ped=ped: self._on_ped(ped, m), 10)
             self._peds.append(ped)
-        self.create_timer(0.05, self._tick)
+        self.create_timer(TICK, self._tick)
 
     def _on_robot(self, m: PoseStamped) -> None:
         self.robot = (m.pose.position.x, m.pose.position.y)
@@ -101,9 +118,10 @@ class PedestrianDriver(Node):
             if ped['pose'] is None:
                 continue
             line = ped['home'][1] if ped['axis'] == 'x' else ped['home'][0]
-            (vx, vy, wz), ped['heading'] = pedestrian_step(
-                ped['pose'], ped['heading'], ped['low'], ped['high'], line, ped['speed'], self.robot,
-                ped['axis'], self.yield_to_robot, self.yield_distance, yaw0=ped['home'][2])
+            (vx, vy, wz), ped['heading'], ped['wait'] = pausing_step(
+                ped['wait'], ped['pose'], ped['heading'], low=ped['low'], high=ped['high'], line=line,
+                speed=ped['speed'], robot_xy=self.robot, axis=ped['axis'], yield_to_robot=self.yield_to_robot,
+                yield_distance=self.yield_distance, yaw0=ped['home'][2])
             msg = Twist()
             msg.linear.x, msg.linear.y, msg.angular.z = vx, vy, wz
             ped['pub'].publish(msg)

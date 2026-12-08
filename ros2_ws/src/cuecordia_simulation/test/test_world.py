@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 import yaml
 
-from cuecordia_simulation.pedestrian_driver import gap_to_robot, pedestrian_step
+from cuecordia_simulation.pedestrian_driver import gap_to_robot, pausing_step, pedestrian_step
 
 PKG = pathlib.Path(__file__).resolve().parents[1]
 ROBOT_RADIUS = 0.2
@@ -124,6 +124,42 @@ def test_non_yielding_pedestrian_never_pushes_a_stopped_robot():
         min_gap = min(min_gap, gap_to_robot(tuple(pose), robot))
     assert min_gap > 0, 'pedestrian overlapped the robot'
     assert flips > 10, 'pedestrian stopped walking back and forth'
+
+
+def _walk_past(robot, yields, ticks=1200):
+    """Closed loop on pedestrian_1's line beside the kitchen door, 0.05 s per tick; returns its x positions."""
+    x, heading, wait, xs = 3.9, -1, 0, []
+    kw = {**KW, 'low': -4.0, 'high': 4.0, 'line': 0.55, 'speed': 0.5, 'robot_xy': robot, 'yield_to_robot': yields}
+    for _ in range(ticks):
+        (vx, _, _), heading, wait = pausing_step(wait, (x, 0.55, 0.0), heading, **kw)
+        x += vx * 0.05
+        xs.append(x)
+    return xs
+
+
+def _longest_run(flags):
+    best = run = 0
+    for f in flags:
+        run = run + 1 if f else 0
+        best = max(best, run)
+    return best
+
+
+def test_non_yielding_pedestrian_held_by_a_parked_robot_leaves_the_kitchen_door_clear_for_a_while():
+    """Door x 2.5..3.5; box half-length 0.2 plus robot radius 0.2 stops overlapping it beyond x 3.9."""
+    xs = _walk_past((2.4, 0.35), yields=False)
+    assert min(xs) > 2.7, 'the robot no longer holds the pedestrian at the door'
+    assert _longest_run(x > 3.9 for x in xs) >= 100  # ticks: at least 5 s
+
+
+def test_yielding_pedestrian_does_not_pause_at_its_line_ends():
+    """With yield_to_robot the pause wrapper must change nothing, so earlier give-way tours stay valid."""
+    for x in (-4.1, -4.0, 0.0, 3.9, 4.0, 4.1):
+        for heading in (1, -1):
+            for robot in (None, (3.5, 0.0), (-3.5, 0.0)):
+                kw = {**KW, 'robot_xy': robot}
+                plain = pedestrian_step((x, 0.0, 0.0), heading, **kw)
+                assert pausing_step(0, (x, 0.0, 0.0), heading, **kw) == (*plain, 0), (x, heading, robot)
 
 
 def test_ground_truth_map_is_up_to_date(tmp_path):
