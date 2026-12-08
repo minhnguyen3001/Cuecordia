@@ -13531,6 +13531,166 @@
    "text": "go to the kitchen table in the kitchen"
   },
   {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the table in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the table in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the desk in the office"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the desk in the office"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go back to the table in the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go back to the table in the kitchen"
+  },
+  {
+   "expected": "es",
+   "preferred": "en",
+   "text": "ve a la mesa de la sala de reuniones"
+  },
+  {
+   "expected": "es",
+   "preferred": "fr",
+   "text": "ve a la mesa de la sala de reuniones"
+  },
+  {
+   "expected": "ja",
+   "preferred": "en",
+   "text": "\u4f1a\u8b70\u5ba4\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+  },
+  {
+   "expected": "ja",
+   "preferred": "fr",
+   "text": "\u4f1a\u8b70\u5ba4\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the table in the living room"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u53bb\u5ba2\u5385\u7684\u684c\u5b50"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u53bb\u5ba2\u5385\u7684\u684c\u5b50"
+  },
+  {
+   "expected": "es",
+   "preferred": "en",
+   "text": "ve a la mesa del sal\u00f3n"
+  },
+  {
+   "expected": "es",
+   "preferred": "fr",
+   "text": "ve a la mesa del sal\u00f3n"
+  },
+  {
+   "expected": "ja",
+   "preferred": "en",
+   "text": "\u30ea\u30d3\u30f3\u30b0\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+  },
+  {
+   "expected": "ja",
+   "preferred": "fr",
+   "text": "\u30ea\u30d3\u30f3\u30b0\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the table in the corridor"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the table in the corridor"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the left table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the left table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the right table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the right table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the nearest table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the nearest table in the living room"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the table then the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the table then the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the table and the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the table and the kitchen"
+  },
+  {
+   "expected": "en",
+   "preferred": "en",
+   "text": "go to the kitchen then the table"
+  },
+  {
+   "expected": "en",
+   "preferred": "fr",
+   "text": "go to the kitchen then the table"
+  },
+  {
    "expected": "vi",
    "preferred": "en",
    "text": "\u0110i t\u1edbi b\u1ebfp"
@@ -13572,6 +13732,1345 @@
   }
  ],
  "fusion": [
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the kitchen table (92%, confidence 1.00). Combined: the kitchen table at 92%.",
+    "goal": [
+     2.6,
+     2.2
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184,
+      0.0102
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102
+    ],
+    "question": "",
+    "target": "kitchen_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the table in the kitchen"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the meeting table (92%, confidence 1.00). Combined: the meeting table at 92%.",
+    "goal": [
+     2.3,
+     -2.8
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184
+    ],
+    "question": "",
+    "target": "meeting_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "meeting_table",
+    "transcript": "go to the desk in the office"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the kitchen table (92%, confidence 1.00). Combined: the kitchen table at 92%.",
+    "goal": [
+     2.6,
+     2.2
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184,
+      0.0102
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102
+    ],
+    "question": "",
+    "target": "kitchen_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go back to the table in the kitchen"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the meeting table (92%, confidence 1.00). Combined: the meeting table at 92%.",
+    "goal": [
+     2.3,
+     -2.8
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184
+    ],
+    "question": "",
+    "target": "meeting_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "meeting_table",
+    "transcript": "ve a la mesa de la sala de reuniones"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the meeting table (92%, confidence 1.00). Combined: the meeting table at 92%.",
+    "goal": [
+     2.3,
+     -2.8
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184
+    ],
+    "question": "",
+    "target": "meeting_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "meeting_table",
+    "transcript": "\u4f1a\u8b70\u5ba4\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.4596,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the west table (48%, confidence 0.80). Combined: the west table at 46%.",
+    "goal": [
+     -3.7,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.4831,
+      0.4831,
+      0.0048,
+      0.0048
+     ]
+    },
+    "options": [
+     "west table",
+     "east table"
+    ],
+    "probs": [
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.4596,
+     0.4596,
+     0.0115,
+     0.0115
+    ],
+    "question": "Which do you mean: the west table or the east table?",
+    "target": "table_left"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "go to the table in the living room"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.4596,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the west table (48%, confidence 0.80). Combined: the west table at 46%.",
+    "goal": [
+     -3.7,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.4831,
+      0.4831,
+      0.0048,
+      0.0048
+     ]
+    },
+    "options": [
+     "west table",
+     "east table"
+    ],
+    "probs": [
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.4596,
+     0.4596,
+     0.0115,
+     0.0115
+    ],
+    "question": "Which do you mean: the west table or the east table?",
+    "target": "table_left"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "\u53bb\u5ba2\u5385\u7684\u684c\u5b50"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.4596,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the west table (48%, confidence 0.80). Combined: the west table at 46%.",
+    "goal": [
+     -3.7,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.4831,
+      0.4831,
+      0.0048,
+      0.0048
+     ]
+    },
+    "options": [
+     "west table",
+     "east table"
+    ],
+    "probs": [
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.4596,
+     0.4596,
+     0.0115,
+     0.0115
+    ],
+    "question": "Which do you mean: the west table or the east table?",
+    "target": "table_left"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "ve a la mesa del sal\u00f3n"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.4596,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the west table (48%, confidence 0.80). Combined: the west table at 46%.",
+    "goal": [
+     -3.7,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.4831,
+      0.4831,
+      0.0048,
+      0.0048
+     ]
+    },
+    "options": [
+     "west table",
+     "east table"
+    ],
+    "probs": [
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.0115,
+     0.4596,
+     0.4596,
+     0.0115,
+     0.0115
+    ],
+    "question": "Which do you mean: the west table or the east table?",
+    "target": "table_left"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "\u30ea\u30d3\u30f3\u30b0\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the corridor (92%, confidence 1.00). Combined: the corridor at 92%. The place was mentioned in more than a plain command, so I check first.",
+    "goal": [
+     0.0,
+     0.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.9184,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102
+     ]
+    },
+    "options": [
+     "corridor",
+     "no"
+    ],
+    "probs": [
+     0.0102,
+     0.9184,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102
+    ],
+    "question": "Do you want me to go to the corridor?",
+    "target": "corridor"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "corridor",
+    "transcript": "go to the table in the corridor"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.7472,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the west table (79%, confidence 0.90). Combined: the west table at 75%.",
+    "goal": [
+     -3.7,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0093,
+      0.0093,
+      0.0093,
+      0.0093,
+      0.0093,
+      0.7944,
+      0.1402,
+      0.0093,
+      0.0093
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0137,
+     0.0137,
+     0.0137,
+     0.0137,
+     0.0137,
+     0.7472,
+     0.1568,
+     0.0137,
+     0.0137
+    ],
+    "question": "",
+    "target": "table_left"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "mention": false,
+    "qualifier": "left",
+    "target": "table@living_room",
+    "transcript": "go to the left table in the living room"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.7472,
+    "conflicts": [],
+    "decision": "EXECUTE",
+    "explanation": "Speech favours the east table (79%, confidence 0.90). Combined: the east table at 75%.",
+    "goal": [
+     -2.3,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0093,
+      0.0093,
+      0.0093,
+      0.0093,
+      0.0093,
+      0.1402,
+      0.7944,
+      0.0093,
+      0.0093
+     ]
+    },
+    "options": [],
+    "probs": [
+     0.0137,
+     0.0137,
+     0.0137,
+     0.0137,
+     0.0137,
+     0.1568,
+     0.7472,
+     0.0137,
+     0.0137
+    ],
+    "question": "",
+    "target": "table_right"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "mention": false,
+    "qualifier": "right",
+    "target": "table@living_room",
+    "transcript": "go to the right table in the living room"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.4737,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the west table (48%, confidence 0.90). Combined: the west table at 47%.",
+    "goal": [
+     -3.7,
+     2.0
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.0048,
+      0.4831,
+      0.4831,
+      0.0048,
+      0.0048
+     ]
+    },
+    "options": [
+     "west table",
+     "east table"
+    ],
+    "probs": [
+     0.0075,
+     0.0075,
+     0.0075,
+     0.0075,
+     0.0075,
+     0.4737,
+     0.4737,
+     0.0075,
+     0.0075
+    ],
+    "question": "Which do you mean: the west table or the east table?",
+    "target": "table_left"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "mention": false,
+    "qualifier": "nearest",
+    "target": "table@living_room",
+    "transcript": "go to the nearest table in the living room"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the kitchen table (92%, confidence 1.00). Combined: the kitchen table at 92%. The place was mentioned in more than a plain command, so I check first.",
+    "goal": [
+     2.6,
+     2.2
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184,
+      0.0102
+     ]
+    },
+    "options": [
+     "kitchen table",
+     "no"
+    ],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102
+    ],
+    "question": "Do you want me to go to the kitchen table?",
+    "target": "kitchen_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the table then the kitchen"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the kitchen table (92%, confidence 1.00). Combined: the kitchen table at 92%. The place was mentioned in more than a plain command, so I check first.",
+    "goal": [
+     2.6,
+     2.2
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184,
+      0.0102
+     ]
+    },
+    "options": [
+     "kitchen table",
+     "no"
+    ],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102
+    ],
+    "question": "Do you want me to go to the kitchen table?",
+    "target": "kitchen_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the table and the kitchen"
+   }
+  },
+  {
+   "expected": {
+    "action": "go_to",
+    "candidates": [
+     "home",
+     "corridor",
+     "living_room",
+     "kitchen",
+     "meeting_room",
+     "table_left",
+     "table_right",
+     "kitchen_table",
+     "meeting_table"
+    ],
+    "confidence": 0.9184,
+    "conflicts": [],
+    "decision": "CLARIFY",
+    "explanation": "Speech favours the kitchen table (92%, confidence 1.00). Combined: the kitchen table at 92%. The place was mentioned in more than a plain command, so I check first.",
+    "goal": [
+     2.6,
+     2.2
+    ],
+    "modality_probs": {
+     "speech": [
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.0102,
+      0.9184,
+      0.0102
+     ]
+    },
+    "options": [
+     "kitchen table",
+     "no"
+    ],
+    "probs": [
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.0102,
+     0.9184,
+     0.0102
+    ],
+    "question": "Do you want me to go to the kitchen table?",
+    "target": "kitchen_table"
+   },
+   "gesture": {
+    "available": false,
+    "confidence": 0.0,
+    "gesture": "none",
+    "pointing_angle": null
+   },
+   "head": {
+    "available": false,
+    "confidence": 0.0,
+    "pitch": 0.0,
+    "yaw": 0.0
+   },
+   "human": [
+    -3.0,
+    0.8,
+    1.5707963267948966
+   ],
+   "robot": [
+    -3.0,
+    1.5,
+    0.0
+   ],
+   "speech": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the kitchen then the table"
+   }
+  },
   {
    "expected": {
     "action": "go_to",
@@ -80261,7 +81760,7 @@
     "confidence": 1.0,
     "mention": true,
     "qualifier": "",
-    "target": "kitchen",
+    "target": "kitchen_table",
     "transcript": "mum wants the table in the kitchen moved"
    },
    "lang": "en",
@@ -81764,6 +83263,230 @@
    },
    "lang": "en",
    "text": "go to the kitchen table in the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the table in the kitchen"
+   },
+   "lang": "en",
+   "text": "go to the table in the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "meeting_table",
+    "transcript": "go to the desk in the office"
+   },
+   "lang": "en",
+   "text": "go to the desk in the office"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go back to the table in the kitchen"
+   },
+   "lang": "en",
+   "text": "go back to the table in the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "meeting_table",
+    "transcript": "ve a la mesa de la sala de reuniones"
+   },
+   "lang": "es",
+   "text": "ve a la mesa de la sala de reuniones"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "meeting_table",
+    "transcript": "\u4f1a\u8b70\u5ba4\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+   },
+   "lang": "ja",
+   "text": "\u4f1a\u8b70\u5ba4\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "go to the table in the living room"
+   },
+   "lang": "en",
+   "text": "go to the table in the living room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "\u53bb\u5ba2\u5385\u7684\u684c\u5b50"
+   },
+   "lang": "zh",
+   "text": "\u53bb\u5ba2\u5385\u7684\u684c\u5b50"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "ve a la mesa del sal\u00f3n"
+   },
+   "lang": "es",
+   "text": "ve a la mesa del sal\u00f3n"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "table@living_room",
+    "transcript": "\u30ea\u30d3\u30f3\u30b0\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+   },
+   "lang": "ja",
+   "text": "\u30ea\u30d3\u30f3\u30b0\u306e\u30c6\u30fc\u30d6\u30eb\u306b\u884c\u3063\u3066"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "corridor",
+    "transcript": "go to the table in the corridor"
+   },
+   "lang": "en",
+   "text": "go to the table in the corridor"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "mention": false,
+    "qualifier": "left",
+    "target": "table@living_room",
+    "transcript": "go to the left table in the living room"
+   },
+   "lang": "en",
+   "text": "go to the left table in the living room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "mention": false,
+    "qualifier": "right",
+    "target": "table@living_room",
+    "transcript": "go to the right table in the living room"
+   },
+   "lang": "en",
+   "text": "go to the right table in the living room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 0.9,
+    "mention": false,
+    "qualifier": "nearest",
+    "target": "table@living_room",
+    "transcript": "go to the nearest table in the living room"
+   },
+   "lang": "en",
+   "text": "go to the nearest table in the living room"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the table then the kitchen"
+   },
+   "lang": "en",
+   "text": "go to the table then the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the table and the kitchen"
+   },
+   "lang": "en",
+   "text": "go to the table and the kitchen"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen_table",
+    "transcript": "go to the kitchen then the table"
+   },
+   "lang": "en",
+   "text": "go to the kitchen then the table"
   }
  ]
 }

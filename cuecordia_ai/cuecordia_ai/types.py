@@ -21,7 +21,7 @@ class SpeechObservation:
     available: bool = False
     transcript: str = ''
     action: str = 'unknown'
-    target: str = ''          # location key, or category name ('table', 'room'), or ''
+    target: str = ''          # location key, category ('table', 'room'), 'table@<room>', or ''
     qualifier: str = ''       # nearest | left | right | deictic | several | ''
     confidence: float = 0.0
     mention: bool = False     # a place came up in more than a plain command: ask before driving there

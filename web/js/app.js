@@ -254,7 +254,9 @@ function renderHalos(obs, est) {
   ui.speechRings.innerHTML = '';
   const sp = obs.speech;
   if (sp.available && sp.action === 'go_to' && sp.target) {
-    const keys = locs.has(sp.target) ? [sp.target] : [...locs.values()].filter((l) => l.category === sp.target).map((l) => l.key);
+    const [category, room] = sp.target.split('@');
+    const keys = locs.has(sp.target) ? [sp.target]
+      : [...locs.values()].filter((l) => l.category === category && (!room || l.room === room)).map((l) => l.key);
     for (const k of keys) {
       const l = locs.get(k);
       el('circle', { class: 'speech-ring', cx: X(l.point[0]), cy: Y(l.point[1]), r: 0.3, opacity: keys.length > 1 ? 0.55 : 1 }, ui.speechRings);

@@ -44,7 +44,8 @@ def speech_likelihood(sp: SpeechObservation, locs: Dict[str, Location], human: P
     floor = lc['floor']
     if sp.target in locs:
         return _norm(np.array([lc['named_target'] if k == sp.target else floor for k in keys]))
-    members = [k for k in keys if locs[k].category == sp.target]
+    category, _, room = sp.target.partition('@')         # "table@living_room": a table in that room
+    members = [k for k in keys if locs[k].category == category and room in ('', locs[k].room)]
     if not members:
         return None
     if sp.qualifier == 'nearest':

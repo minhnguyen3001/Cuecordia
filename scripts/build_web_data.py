@@ -152,6 +152,21 @@ def fixtures(locs, cfg) -> dict:
         out['speech'].append({'text': text, 'lang': lang, 'asr': 1.0,
                               'expected': speech.parse(text, locs, cfg, 1.0, lang).to_dict()})
 
+    # a table asked for by its room, with the fusion that settles which one
+    spec = importlib.util.spec_from_file_location('tables', ROOT / 'cuecordia_ai/tests/test_table_in_a_room.py')
+    tables = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tables)
+    sided = [('en', f'go to the {side} table in the living room') for side in ('left', 'right', 'nearest')]
+    sequences = [('en', t) for t in tables.SEQUENCES]
+    for lang, text, *_ in tables.ONE_TABLE + tables.TWO_TABLES + tables.NO_TABLE + sided + sequences:
+        sp = speech.parse(text, locs, cfg, 1.0, lang)
+        out['speech'].append({'text': text, 'lang': lang, 'asr': 1.0, 'expected': sp.to_dict()})
+        human, robot = tables.HUMAN, tables.ROBOT
+        ge, hp = GestureObservation(), HeadPoseObservation()
+        out['fusion'].append({'speech': sp.to_dict(), 'gesture': ge.to_dict(), 'head': hp.to_dict(),
+                              'human': [human.x, human.y, human.heading], 'robot': [robot.x, robot.y, robot.heading],
+                              'expected': fusion.fuse(sp, ge, hp, locs, human, robot, cfg).to_dict()})
+
     samples = [c['text'] for c in out['speech'] if c['text']] + ['Đi tới bếp', 'no, go to the kitchen', 'va à la cuisine',
                                                                 've a la cocina', 'avance', 'purple monkey']
     out['detect'] = [{'text': t, 'preferred': p, 'expected': speech.detect_language(t, locs, p)}

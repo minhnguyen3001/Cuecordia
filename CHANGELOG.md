@@ -5,6 +5,7 @@ No versions have been released yet; entries are by date. Details are in the git 
 
 ## 2026-12-08
 
+- "The table in the kitchen" goes to the table, not the room; with two tables in a room, the robot asks which.
 - Japanese, Korean and Russian commands (not checked by native speakers).
 - SLAM mode: the planner no longer gets stuck on a half-built map.
 - Nav2 could freeze with the robot still moving (a deadlock in Fast DDS); fixed with a Fast DDS setting.

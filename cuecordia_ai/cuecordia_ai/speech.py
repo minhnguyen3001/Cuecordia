@@ -143,6 +143,8 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
     def is_all(phrases: List[str]) -> bool:            # words that count only when they are the whole sentence
         return s in [normalize(p, lang) for p in phrases]
 
+    unclear = False                 # a table beside a room that may not mean "the table in that room": ask
+
     def done(action: str, quality: float, target: str = '', qualifier: str = '') -> SpeechObservation:
         obs.action, obs.target, obs.qualifier = action, target, qualifier
         obs.confidence = round(max(0.0, min(1.0, asr_confidence * quality)), 4)
@@ -160,7 +162,7 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
             # "the kitchen?" asks; "can you go there?" requests. Japanese and Korean ask with the very words of the
             # command ("부엌에 가?", "are you going to the kitchen?"), so there the question mark alone asks.
             asks = ('?' in text or '？' in text) and (not going or lang in ('ja', 'ko'))
-            obs.mention = len(places) > 1 or asks or _says_more(s, list(aliases), known, lang)     # one drive, one place
+            obs.mention = len(places) > 1 or asks or unclear or _says_more(s, list(aliases), known, lang)     # one drive, one place
         return obs
 
     # Safety first: any stop word wins, even inside a longer sentence ("no, stop!"). "stop" counts in every language.
@@ -184,6 +186,16 @@ def parse(text: str, locations: Dict[str, Location], cfg: dict, asr_confidence: 
     place = places[0] if places else ''
     if len(places) > 1:                 # one drive, one place: do not choose for the person
         return done('go_to', q['vague'], qualifier='several')
+    # "the table in the kitchen" is the table there, not the room; with two to choose from, fusion asks which
+    if place and locations[place].category != 'table' and has(words['categories']['table']):
+        room = locations[place].room
+        tables = [k for k, loc in locations.items() if loc.category == 'table' and loc.room == room]
+        if len(tables) > 1:
+            side = next((name for name in ('nearest', 'left', 'right') if has(words['qualifiers'][name])), '')
+            return done('go_to', q['qualified' if side else 'vague'], target=f'table@{room}', qualifier=side)
+        # no table there, or "the table then the kitchen" (elsewhere, linking words already count as extra talk)
+        unclear = not tables or (lang == 'en' and has(['then', 'and']))
+        place = tables[0] if tables else place
     # "go back to the kitchen" names where; "go back" and "go back to base" mean the dock
     if has(words['come_back']) or is_all(words['come_back_alone']):
         if place in ('', 'home'):

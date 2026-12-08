@@ -155,6 +155,7 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
   if (!s) return obs;
   const hears = (phrases) => has(s, phrases, lang);
   const isAll = (phrases) => phrases.some((p) => normalize(p, lang) === s);   // only as the whole sentence
+  let unclear = false;       // a table beside a room that may not mean "the table in that room": ask
   const done = (action, quality, target = '', qualifier = '') => {
     Object.assign(obs, { action, target, qualifier, confidence: round(Math.max(0, Math.min(1, asrConfidence * quality)), 4) });
     if (action === 'go_to' || action === 'come_back') {
@@ -170,7 +171,7 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
       // "the kitchen?" asks; "can you go there?" requests. Japanese and Korean ask with the very words of the
       // command ("부엌에 가?", "are you going to the kitchen?"), so there the question mark alone asks.
       const asks = /[?？]/.test(text) && (!going || lang === 'ja' || lang === 'ko');
-      obs.mention = places.length > 1 || asks || saysMore(s, [...aliases.keys()], known, lang);    // one drive, one place
+      obs.mention = places.length > 1 || asks || unclear || saysMore(s, [...aliases.keys()], known, lang);    // one drive, one place
     }
     return obs;
   };
@@ -187,8 +188,20 @@ export function parseSpeech(text, locs, cfg, asrConfidence = 1.0, lang = 'en') {
   // "the east table in the living room" is one destination: the room only says where the table is
   const holding = new Set(named.filter((k) => locs.get(k).category !== 'room').map((k) => locs.get(k).room));
   const places = named.filter((k) => !holding.has(k));
-  const place = places[0] || '';
+  let place = places[0] || '';
   if (places.length > 1) return done('go_to', q.vague, '', 'several');   // one drive, one place: do not choose for the person
+  // "the table in the kitchen" is the table there, not the room; with two to choose from, fusion asks which
+  if (place && locs.get(place).category !== 'table' && hears(words.categories.table)) {
+    const { room } = locs.get(place);
+    const tables = [...locs.values()].filter((l) => l.category === 'table' && l.room === room).map((l) => l.key);
+    if (tables.length > 1) {
+      const side = ['nearest', 'left', 'right'].find((name) => hears(words.qualifiers[name])) || '';
+      return done('go_to', side ? q.qualified : q.vague, `table@${room}`, side);
+    }
+    // no table there, or "the table then the kitchen" (elsewhere, linking words already count as extra talk)
+    unclear = !tables.length || (lang === 'en' && hears(['then', 'and']));
+    place = tables[0] || place;
+  }
   // "go back to the kitchen" names where; "go back" and "go back to base" mean the dock
   if ((hears(words.come_back) || isAll(words.come_back_alone)) && (place === '' || place === 'home')) {
     return done('come_back', q.specific, 'home');
@@ -338,7 +351,8 @@ export function speechLikelihood(sp, locs, human, cfg) {
   if (!sp.available || sp.action !== 'go_to' || !sp.target) return null;
   const lc = cfg.likelihood, keys = [...locs.keys()], floor = lc.floor;
   if (locs.has(sp.target)) return normArr(keys.map((k) => (k === sp.target ? lc.named_target : floor)));
-  const members = keys.filter((k) => locs.get(k).category === sp.target);
+  const [category, room] = sp.target.split('@');           // "table@living_room": a table in that room
+  const members = keys.filter((k) => locs.get(k).category === category && (!room || locs.get(k).room === room));
   if (!members.length) return null;
   if (sp.qualifier === 'nearest') {
     const d = {}; for (const k of members) d[k] = dist([human.x, human.y], locs.get(k).point);
