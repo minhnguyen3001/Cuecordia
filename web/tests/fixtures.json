@@ -56754,6 +56754,20 @@
   {
    "asr": 0.8,
    "expected": {
+    "action": "come_back",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "home",
+    "transcript": "v\u1ec1 nh\u00e0"
+   },
+   "lang": "vi",
+   "text": "v\u1ec1 nh\u00e0"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
     "action": "go_to",
     "available": true,
     "confidence": 0.8,
@@ -58248,6 +58262,20 @@
    },
    "lang": "zh",
    "text": "\u57fa\u5730"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "come_back",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "home",
+    "transcript": "\u56de\u5bb6"
+   },
+   "lang": "zh",
+   "text": "\u56de\u5bb6"
   },
   {
    "asr": 0.8,
@@ -59914,6 +59942,34 @@
    },
    "lang": "es",
    "text": "vest\u00edbulo"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "come_back",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "home",
+    "transcript": "vuelve a casa"
+   },
+   "lang": "es",
+   "text": "vuelve a casa"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "come_back",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "home",
+    "transcript": "regresa a casa"
+   },
+   "lang": "es",
+   "text": "regresa a casa"
   },
   {
    "asr": 0.8,
@@ -62994,6 +63050,20 @@
    },
    "lang": "hi",
    "text": "\u0932\u0949\u092c\u0940"
+  },
+  {
+   "asr": 0.8,
+   "expected": {
+    "action": "come_back",
+    "available": true,
+    "confidence": 0.8,
+    "mention": false,
+    "qualifier": "",
+    "target": "home",
+    "transcript": "\u0918\u0930 \u091c\u093e\u0913"
+   },
+   "lang": "hi",
+   "text": "\u0918\u0930 \u091c\u093e\u0913"
   },
   {
    "asr": 0.8,

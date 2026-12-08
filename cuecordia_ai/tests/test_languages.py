@@ -68,7 +68,8 @@ def test_every_place_has_a_name_that_resolves_to_it(lang, locs, cfg):
     for key, names in LANGUAGES[lang]['places'].items():
         for name in names:
             got = parse(name, locs, cfg, lang=lang)
-            assert (got.action, got.target) == ('go_to', key), (name, got.action, got.target)
+            homeward = name in LANGUAGES[lang]['come_back']          # "go home" also names home
+            assert (got.action, got.target) == ('come_back' if homeward else 'go_to', key), (name, got.action, got.target)
     assert set(LANGUAGES[lang]['places']) == set(locs)
 
 

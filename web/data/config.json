@@ -398,7 +398,8 @@
     "home": [
      "trạm sạc",
      "sảnh",
-     "đế sạc"
+     "đế sạc",
+     "về nhà"
     ],
     "corridor": [
      "hành lang"
@@ -587,7 +588,8 @@
     "home": [
      "充电站",
      "大厅",
-     "基地"
+     "基地",
+     "回家"
     ],
     "corridor": [
      "走廊",
@@ -791,7 +793,9 @@
      "base",
      "estación de carga",
      "recepción",
-     "vestíbulo"
+     "vestíbulo",
+     "vuelve a casa",
+     "regresa a casa"
     ],
     "corridor": [
      "pasillo",
@@ -1173,7 +1177,8 @@
      "बेस",
      "डॉक",
      "चार्जिंग स्टेशन",
-     "लॉबी"
+     "लॉबी",
+     "घर जाओ"
     ],
     "corridor": [
      "गलियारा",

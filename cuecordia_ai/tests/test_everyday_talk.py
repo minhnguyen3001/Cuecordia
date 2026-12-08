@@ -62,3 +62,18 @@ def test_hindi_with_or_without_the_nukta(text, target, locs, cfg):
     ('es', 've para la cocina', 'go_to'), ('zh', '往后退', 'move_backward'), ('zh', '向前走', 'move_forward')])
 def test_the_ordinary_commands_still_work(lang, text, action, locs, cfg):
     assert read(text, lang, locs, cfg).action == action, text
+
+
+@pytest.mark.parametrize('lang,text', [
+    ('zh', '回家去厨房'), ('zh', '回家，去厨房'), ('vi', 'về nhà, vào bếp'), ('es', 'vuelve a casa, ve a la cocina'),
+    ('es', 'regresa a casa, ve a la cocina'), ('hi', 'घर जाओ, रसोई में जाओ')])
+def test_home_and_another_place_in_one_sentence_asks_which(lang, text, locs, cfg):
+    got = read(text, lang, locs, cfg)
+    assert (got.qualifier, got.target) == ('several', ''), text
+
+
+@pytest.mark.parametrize('lang,text', [('zh', '回家'), ('zh', '回家吧'), ('vi', 'về nhà đi'), ('es', 'vuelve a casa'),
+                                       ('es', 'regresa a casa'), ('hi', 'घर जाओ')])
+def test_going_home_alone_still_goes_home_without_asking(lang, text, locs, cfg):
+    got = read(text, lang, locs, cfg)
+    assert (got.action, got.target, got.mention) == ('come_back', 'home', False), text

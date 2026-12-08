@@ -42,7 +42,7 @@
     },
     "categories": {"table": ["bàn", "cái bàn"], "room": ["phòng", "căn phòng"]},
     "places": {
-      "home": ["trạm sạc", "sảnh", "đế sạc"],
+      "home": ["trạm sạc", "sảnh", "đế sạc", "về nhà"],
       "corridor": ["hành lang"],
       "living_room": ["phòng khách"],
       "kitchen": ["bếp", "nhà bếp", "phòng bếp"],
@@ -74,7 +74,7 @@
     },
     "categories": {"table": ["桌子", "桌"], "room": ["房间", "屋子"]},
     "places": {
-      "home": ["充电站", "大厅", "基地"],
+      "home": ["充电站", "大厅", "基地", "回家"],
       "corridor": ["走廊", "过道"],
       "living_room": ["客厅", "起居室"],
       "kitchen": ["厨房"],
@@ -106,7 +106,7 @@
     },
     "categories": {"table": ["mesa", "mesas", "escritorio"], "room": ["habitación", "cuarto"]},
     "places": {
-      "home": ["base", "estación de carga", "recepción", "vestíbulo"],
+      "home": ["base", "estación de carga", "recepción", "vestíbulo", "vuelve a casa", "regresa a casa"],
       "corridor": ["pasillo", "corredor"],
       "living_room": ["sala de estar", "salón"],
       "kitchen": ["cocina"],
@@ -170,7 +170,7 @@
     },
     "categories": {"table": ["मेज़", "मेज", "टेबल"], "room": ["कमरा", "कमरे"]},
     "places": {
-      "home": ["बेस", "डॉक", "चार्जिंग स्टेशन", "लॉबी"],
+      "home": ["बेस", "डॉक", "चार्जिंग स्टेशन", "लॉबी", "घर जाओ"],
       "corridor": ["गलियारा", "गलियारे", "कॉरिडोर"],
       "living_room": ["लिविंग रूम", "बैठक कमरा", "ड्राइंग रूम"],
       "kitchen": ["रसोई", "रसोईघर", "किचन"],
