@@ -33,7 +33,7 @@
     "forward": ["tiến lên", "tiến tới", "đi thẳng", "tiến về phía trước", "đi tới trước"],
     "backward": ["lùi lại", "đi lùi", "lùi về sau", "lùi ra", "lùi đi"],
     "go_verbs": ["đi", "đến", "tới", "dẫn tôi", "đưa tôi"],
-    "polite": {"words": ["làm ơn", "xin", "hãy", "giúp tôi", "giúp mình", "bạn", "robot", "ơi", "nhé", "nha", "nào", "ngay", "bây giờ", "cái", "căn", "chỗ", "phía", "bên", "vào", "ra", "về", "qua", "sang", "ở", "của", "tôi", "mình", "đi", "lại", "với"]},
+    "polite": {"words": ["làm ơn", "xin", "hãy", "giúp tôi", "giúp mình", "bạn", "robot", "ơi", "nhé", "nha", "nào", "ngay", "bây giờ", "cái", "căn", "chỗ", "phía", "bên", "vào", "ra", "về", "qua", "sang", "ở", "của", "đi", "lại", "với"]},
     "qualifiers": {
       "nearest": ["gần nhất"],
       "left": ["bên trái", "phía bên trái"],
@@ -65,7 +65,7 @@
     "forward": ["前进", "往前走", "向前走", "向前移动", "往前开"],
     "backward": ["后退", "倒退", "往后退", "向后退", "向后走", "往后走"],
     "go_verbs": ["去", "到", "带我"],
-    "polite": {"words": ["请", "帮我", "麻烦", "你", "机器人", "现在", "马上", "快", "一下", "吧", "啊", "呀", "到", "往", "向", "走", "的", "那里", "里", "边", "张", "个", "给我", "我"]},
+    "polite": {"words": ["请", "帮我", "麻烦", "你", "机器人", "现在", "马上", "快", "一下", "吧", "啊", "呀", "到", "往", "向", "走", "的", "那里", "里", "边", "张", "个", "给我"]},
     "qualifiers": {
       "nearest": ["最近"],
       "left": ["左边", "左面", "左侧"],

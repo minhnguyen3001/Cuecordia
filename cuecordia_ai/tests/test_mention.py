@@ -12,13 +12,15 @@ PLAIN = [
     ('en', 'go to the kitchen'), ('en', 'Please head to the meeting room.'), ('en', 'the east table'),
     ('en', 'robot, could you move over to the west table now'), ('en', 'go home'), ('en', 'go to the kitchn'), ('en', 'go to the cofee table'),
     ('en', 'go to the table on the left'), ('en', 'yes, the kitchen'), ('vi', 'Bạn ơi, đi tới bếp giúp mình với'),
-    ('vi', 'Đi đến nhà bếp'), ('vi', 'Đi đến cái bàn gần nhất'), ('zh', '去厨房'), ('zh', '请去最近的桌子'),
+    ('vi', 'Đi đến nhà bếp'), ('vi', 'Dẫn tôi đến nhà bếp'), ('vi', 'Giúp tôi đi tới bếp'), ('zh', '带我去厨房'), ('zh', '帮我去厨房'), ('vi', 'Đi đến cái bàn gần nhất'), ('zh', '去厨房'), ('zh', '请去最近的桌子'),
     ('es', 'Ve a la cocina'), ('es', 'Ve a la mesa más cercana'), ('fr', 'Va à la cuisine'),
     ('fr', 'Va à la table la plus proche'), ('hi', 'रसोई में जाओ'), ('hi', 'सबसे पास वाली मेज़ पर जाओ'),
 ]
 MENTIONS = [
     ('en', 'we ate in the kitchen yesterday'), ('en', 'kitchen smells great'), ('en', 'I might go home early'),
     ('en', 'Sam, can you go to the kitchen'), ('en', 'my laptop is on the east table'),
+    # "I am going to the kitchen" is news about the speaker, not a request
+    ('vi', 'Tôi đi vào bếp'), ('vi', 'Mình đi ra hành lang'), ('zh', '我去厨房'), ('zh', '我到会议室'),
     ('vi', 'Hôm qua tôi ăn ở nhà bếp'), ('zh', '我昨天在厨房吃饭'), ('es', 'Ayer comimos en la cocina'),
     ('fr', 'Hier nous avons mangé dans la cuisine'), ('hi', 'कल हमने रसोई में खाना खाया'),
 ]

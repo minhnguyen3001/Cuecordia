@@ -6783,6 +6783,46 @@
   {
    "expected": "vi",
    "preferred": "en",
+   "text": "D\u1eabn t\u00f4i \u0111\u1ebfn nh\u00e0 b\u1ebfp"
+  },
+  {
+   "expected": "vi",
+   "preferred": "fr",
+   "text": "D\u1eabn t\u00f4i \u0111\u1ebfn nh\u00e0 b\u1ebfp"
+  },
+  {
+   "expected": "vi",
+   "preferred": "en",
+   "text": "Gi\u00fap t\u00f4i \u0111i t\u1edbi b\u1ebfp"
+  },
+  {
+   "expected": "vi",
+   "preferred": "fr",
+   "text": "Gi\u00fap t\u00f4i \u0111i t\u1edbi b\u1ebfp"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u5e26\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u5e26\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u5e2e\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u5e2e\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "expected": "vi",
+   "preferred": "en",
    "text": "\u0110i \u0111\u1ebfn c\u00e1i b\u00e0n g\u1ea7n nh\u1ea5t"
   },
   {
@@ -6869,6 +6909,46 @@
    "expected": "hi",
    "preferred": "fr",
    "text": "\u0938\u092c\u0938\u0947 \u092a\u093e\u0938 \u0935\u093e\u0932\u0940 \u092e\u0947\u091c\u093c \u092a\u0930 \u091c\u093e\u0913"
+  },
+  {
+   "expected": "vi",
+   "preferred": "en",
+   "text": "T\u00f4i \u0111i v\u00e0o b\u1ebfp"
+  },
+  {
+   "expected": "vi",
+   "preferred": "fr",
+   "text": "T\u00f4i \u0111i v\u00e0o b\u1ebfp"
+  },
+  {
+   "expected": "vi",
+   "preferred": "en",
+   "text": "M\u00ecnh \u0111i ra h\u00e0nh lang"
+  },
+  {
+   "expected": "vi",
+   "preferred": "fr",
+   "text": "M\u00ecnh \u0111i ra h\u00e0nh lang"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "expected": "zh",
+   "preferred": "en",
+   "text": "\u6211\u5230\u4f1a\u8bae\u5ba4"
+  },
+  {
+   "expected": "zh",
+   "preferred": "fr",
+   "text": "\u6211\u5230\u4f1a\u8bae\u5ba4"
   },
   {
    "expected": "vi",
@@ -64730,6 +64810,62 @@
    "expected": {
     "action": "go_to",
     "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "D\u1eabn t\u00f4i \u0111\u1ebfn nh\u00e0 b\u1ebfp"
+   },
+   "lang": "vi",
+   "text": "D\u1eabn t\u00f4i \u0111\u1ebfn nh\u00e0 b\u1ebfp"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "Gi\u00fap t\u00f4i \u0111i t\u1edbi b\u1ebfp"
+   },
+   "lang": "vi",
+   "text": "Gi\u00fap t\u00f4i \u0111i t\u1edbi b\u1ebfp"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u5e26\u6211\u53bb\u53a8\u623f"
+   },
+   "lang": "zh",
+   "text": "\u5e26\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": false,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u5e2e\u6211\u53bb\u53a8\u623f"
+   },
+   "lang": "zh",
+   "text": "\u5e2e\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
     "confidence": 0.9,
     "mention": false,
     "qualifier": "nearest",
@@ -64920,6 +65056,62 @@
    },
    "lang": "en",
    "text": "my laptop is on the east table"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "T\u00f4i \u0111i v\u00e0o b\u1ebfp"
+   },
+   "lang": "vi",
+   "text": "T\u00f4i \u0111i v\u00e0o b\u1ebfp"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "corridor",
+    "transcript": "M\u00ecnh \u0111i ra h\u00e0nh lang"
+   },
+   "lang": "vi",
+   "text": "M\u00ecnh \u0111i ra h\u00e0nh lang"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "kitchen",
+    "transcript": "\u6211\u53bb\u53a8\u623f"
+   },
+   "lang": "zh",
+   "text": "\u6211\u53bb\u53a8\u623f"
+  },
+  {
+   "asr": 1.0,
+   "expected": {
+    "action": "go_to",
+    "available": true,
+    "confidence": 1.0,
+    "mention": true,
+    "qualifier": "",
+    "target": "meeting_room",
+    "transcript": "\u6211\u5230\u4f1a\u8bae\u5ba4"
+   },
+   "lang": "zh",
+   "text": "\u6211\u5230\u4f1a\u8bae\u5ba4"
   },
   {
    "asr": 1.0,
