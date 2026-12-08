@@ -5,6 +5,8 @@ No versions have been released yet; entries are by date. Details are in the git 
 
 ## 2026-12-08
 
+- Simulated pedestrians hold their line and turn back on touching the robot instead of pushing it; navigation tours
+  rerun (the new numbers are not comparable with the old as a measure of the robot).
 - A watchdog stops the robot if its speed commands go silent for half a second.
 - "The table in the kitchen" goes to the table, not the room; with two tables in a room, the robot asks which.
 - Japanese, Korean and Russian commands (not checked by native speakers).

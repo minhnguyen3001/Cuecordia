@@ -1,0 +1,56 @@
+{
+ "yielding": {
+  "tours": 5,
+  "goals": 45,
+  "reached": 45,
+  "reached_rate": [
+   1.0,
+   0.0
+  ],
+  "mean_time_s": 27.10791111111111,
+  "near_collisions": 0,
+  "total_recoveries": 20,
+  "success_rate": [
+   1.0,
+   0.0
+  ],
+  "collision_rate": [
+   0.0,
+   0.0
+  ],
+  "recoveries": [
+   4.0,
+   4.966655992815056
+  ],
+  "median_path_ratio": 1.5616468537147064,
+  "max_final_error_m": 0.2378378971047173,
+  "false_successes": 0
+ },
+ "non_yielding": {
+  "tours": 5,
+  "goals": 45,
+  "reached": 43,
+  "reached_rate": [
+   0.9555555555555555,
+   0.075565264517584
+  ],
+  "mean_time_s": 28.118790697674424,
+  "near_collisions": 8,
+  "total_recoveries": 56,
+  "success_rate": [
+   0.9555555555555555,
+   0.075565264517584
+  ],
+  "collision_rate": [
+   0.17777777777777776,
+   0.07556526451758395
+  ],
+  "recoveries": [
+   11.2,
+   8.018111966102394
+  ],
+  "median_path_ratio": 1.5613744939763123,
+  "max_final_error_m": 0.24927357605638042,
+  "false_successes": 0
+ }
+}

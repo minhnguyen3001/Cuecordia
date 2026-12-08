@@ -42,27 +42,27 @@
    "goals": 45,
    "id": "yielding",
    "label": "Known map, pedestrians give way (5 tours)",
-   "mean_path_ratio": 1.6630510752718048,
+   "mean_path_ratio": 1.599872033735428,
    "reached": 45,
-   "recoveries": 11
+   "recoveries": 20
   },
   {
-   "collisions": 13,
+   "collisions": 8,
    "goals": 45,
    "id": "non_yielding",
    "label": "Known map, pedestrians don't give way (5 tours)",
-   "mean_path_ratio": 1.6341045619305323,
-   "reached": 23,
-   "recoveries": 255
+   "mean_path_ratio": 1.611470717528996,
+   "reached": 43,
+   "recoveries": 56
   },
   {
-   "collisions": 0,
-   "goals": 9,
+   "collisions": 1,
+   "goals": 45,
    "id": "slam_tour",
-   "label": "Mapping as it goes (SLAM), pedestrians give way (1 tour)",
-   "mean_path_ratio": 1.7689230050400364,
-   "reached": 9,
-   "recoveries": 15
+   "label": "Mapping as it goes (SLAM), pedestrians give way (5 tours)",
+   "mean_path_ratio": 1.6445991633714814,
+   "reached": 45,
+   "recoveries": 52
   }
  ],
  "slam_map": {

@@ -77,6 +77,8 @@ Nav2 had aborted a goal in one end-to-end run because its planner did not acknow
 
 ### What "pinned" is (non-yielding pedestrians)
 
+The pedestrians were changed after this analysis (D34); the tours with the new ones are in the next subsection.
+
 3 known-map tours with `yield_to_robot:=false`, in the goal orders of seeds 0, 4 and 3, with the Fast DDS profile,
 recording at 5 Hz the true robot pose, AMCL, both pedestrians' poses, `/cmd_vel`, odometry, the nearest LiDAR return
 and the global costmap cost under the robot. Places reached: 9/9, 9/9, 7/9 (25/27). Records were kept outside
@@ -111,6 +113,31 @@ The costmap did not trap it: the global cost under the true pose was 0–58 (of 
 No fix was made: the push comes from the simulated pedestrian, and the robot-side change that would stop it (letting
 the robot move while a person is inside its footprint) relaxes the collision check. Three tours cannot rate how often
 this happens; one push in 27 goals here, more in the earlier tours.
+
+### Tours after the pedestrian change
+
+The pedestrians now hold their line and heading, and one that does not give way turns back on touching the robot
+instead of pushing on (D34). Pedestrian 1's line moved from y 0.30 to 0.55, off the corridor goal. Known map:
+`scripts/nav_trials.py --tours 5 --dir trials_ped`, same goal orders as above. SLAM: 5 tours in the default order,
+`trials_ped/slam_tour1.json` to `5.json`.
+
+| | Reached | Per-tour mean (95% t interval) | Near-collisions | Recoveries | Mean time (s) | Median path ratio |
+|---|---|---|---|---|---|---|
+| Known map, people give way | 45/45 | 100% | 0/45 | 20 | 27.1 | 1.56 |
+| Known map, people don't give way | 43/45 | 96% (88–100%) | 8/45 | 56 | 28.1 | 1.56 |
+| SLAM, people give way | 45/45 | 100% | 1/45 | 52 | 32.1 | 1.43 |
+
+- **These are not comparable with the tables above as a measure of the robot.** The test world changed. Since those
+  runs the robot's side also gained the Fast DDS profile and the command watchdog (and, against the oldest SLAM tours,
+  the planner fix). Nav2's own settings are otherwise the same.
+- **Non-yielding people still come very close** (8 goals, minimum range 0.180–0.209 m) but no longer move the robot:
+  the largest localisation error in these tours was 0.29 m, and Nav2 never reported success falsely.
+- **The 2 misses are alike** (seeds 1 and 4, kitchen table): the robot stayed in the corridor just southwest of the
+  kitchen door, where NavFn repeatedly failed to create a plan and the controller made no progress, with localisation
+  good (0.04 and 0.11 m). Pedestrian 1's new line passes 0.25 m from that wall, across the doorway. Whether that is
+  the cause was not established.
+- The command watchdog did not fire in any of the 15 tours, and no tour hung (the earlier hang is too rare for this to
+  show it is gone).
 
 ### Single tours (Phase 2, fixed order)
 
@@ -216,7 +243,8 @@ driving: with the watchdog, odometry read 0 m/s 1 s later and stayed there; with
 
 - SLAM has few tours: the two single runs above, then 5 before and 5 after the fix, all in one goal order. Known-map conditions have 5 tours each: goal order is shuffled, but the spawn point and the
   pedestrians' paths are not varied.
-- Pedestrians are boxes on fixed lines; yielding makes the benchmark easier than real crowds.
+- Pedestrians are boxes on fixed lines that either stop for the robot or turn back on touching it; both are easier
+  than real crowds.
 - Collision is a LiDAR-distance proxy.
 - Software rendering on an M2 (Docker, no GPU); the simulation runs at about real-time speed (96–100%).
 

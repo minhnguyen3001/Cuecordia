@@ -65,9 +65,9 @@ def results_json() -> dict:
     nav = ROOT / 'experiments' / 'results' / 'navigation'
     runs = []
     for name, pattern, label in (
-            ('yielding', 'trials/yielding_seed*.json', 'Known map, pedestrians give way (5 tours)'),
-            ('non_yielding', 'trials/non_yielding_seed*.json', "Known map, pedestrians don't give way (5 tours)"),
-            ('slam_tour', 'slam_tour.json', 'Mapping as it goes (SLAM), pedestrians give way (1 tour)')):
+            ('yielding', 'trials_ped/yielding_seed*.json', 'Known map, pedestrians give way (5 tours)'),
+            ('non_yielding', 'trials_ped/non_yielding_seed*.json', "Known map, pedestrians don't give way (5 tours)"),
+            ('slam_tour', 'trials_ped/slam_tour*.json', 'Mapping as it goes (SLAM), pedestrians give way (5 tours)')):
         trials = [t for p in sorted(nav.glob(pattern)) for t in json.loads(p.read_text())['trials']]
         # reached means Nav2 said so AND the true position agrees: after a shove its own estimate can be metres off
         reached = [t for t in trials if t['success'] and t['final_error_m'] <= 0.5]

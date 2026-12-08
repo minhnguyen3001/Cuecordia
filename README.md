@@ -85,8 +85,11 @@ Nav2 tours of all 9 places, judged on the simulator's true robot position ([deta
 | Condition | Places reached | Goals with a near-collision |
 |---|---|---|
 | Known map, pedestrians step aside (5 tours, shuffled order) | 45/45 | 0 |
-| Known map, pedestrians don't step aside (5 tours, shuffled order) | 23/45 | 13 |
-| Live SLAM mapping, pedestrians step aside (5 tours; one stopped responding on the way home) | 44/45 | 1 (in the 4 recorded tours) |
+| Known map, pedestrians don't step aside (5 tours, shuffled order) | 43/45 | 8 |
+| Live SLAM mapping, pedestrians step aside (5 tours) | 45/45 | 1 |
+
+The simulated pedestrians are simple: one that does not step aside walks up to the robot and turns back on touching it.
+An earlier version pushed the robot along, and reached only 23/45; that difference is the test world, not a better robot.
 
 Understanding where you want it to go, on 20,000 synthetic test scenes (no real people; [details](docs/experiments.md#f1-fusion-study-phase-4)):
 
