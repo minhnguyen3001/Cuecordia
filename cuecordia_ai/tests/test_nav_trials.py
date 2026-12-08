@@ -12,7 +12,8 @@ spec.loader.exec_module(trials)
 
 def _tour(success, collision, goals):
     return {'summary': {'success_rate': success, 'collision_rate': collision, 'recoveries': 2},
-            'trials': [{'success': ok, 'path_m': path, 'straight_m': straight, 'final_error_m': err}
+            'trials': [{'success': ok, 'path_m': path, 'straight_m': straight, 'final_error_m': err,
+                        'time_s': 10.0, 'min_clearance': 0.3, 'recoveries': 1}
                        for ok, path, straight, err in goals]}
 
 
@@ -21,6 +22,12 @@ def test_intervals_are_over_tours_not_goals():
     assert s['success_rate'][0] == pytest.approx(0.75)
     assert s['success_rate'][1] == pytest.approx(12.706 * 0.25, rel=1e-3)     # t(0.975, 1) * sd / sqrt(2)
     assert (s['goals'], s['reached'], s['median_path_ratio'], s['max_final_error_m']) == (2, 1, 1.5, 0.1)
+
+
+def test_reached_means_the_robot_was_really_there():
+    s = trials.summarise([_tour(1.0, 0.0, [(True, 3.0, 2.0, 0.1), (True, 8.0, 2.0, 3.3)])])     # Nav2 was wrong once
+    assert (s['reached'], s['reached_rate'][0], s['max_final_error_m']) == (1, 0.5, 0.1)
+    assert (s['mean_time_s'], s['near_collisions'], s['total_recoveries']) == (10.0, 0, 2)
 
 
 def test_every_tour_visits_each_place_once_and_ends_at_home():

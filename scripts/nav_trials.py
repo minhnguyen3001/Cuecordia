@@ -20,6 +20,7 @@ from scipy import stats
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'experiments' / 'results' / 'navigation' / 'trials'
 LOCATIONS = ROOT / 'ros2_ws' / 'src' / 'cuecordia_simulation' / 'config' / 'locations.yaml'
+ARRIVED_M, TOUCHING_M = 0.5, 0.21        # true distance that counts as there; LiDAR range that counts as a collision
 CONDITIONS = {'yielding': 'yield_to_robot:=true', 'non_yielding': 'yield_to_robot:=false'}
 
 
@@ -59,9 +60,16 @@ def summarise(tours: list) -> dict:
         'collision_rate': [t['summary']['collision_rate'] for t in tours],
         'recoveries': [t['summary']['recoveries'] for t in tours],
     }
-    won = [g for t in tours for g in t['trials'] if g['success']]
+    # Nav2's own "succeeded" is not enough: it has reported success metres away from the goal
+    arrived = [[g['success'] and g['final_error_m'] <= ARRIVED_M for g in t['trials']] for t in tours]
+    every = [g for t in tours for g in t['trials']]
+    won = [g for g, ok in zip(every, (ok for tour in arrived for ok in tour)) if ok]
     ratios = [g['path_m'] / g['straight_m'] for g in won if g['straight_m'] > 0.5]
-    return ({'tours': len(tours), 'goals': sum(len(t['trials']) for t in tours), 'reached': len(won)}
+    return ({'tours': len(tours), 'goals': len(every), 'reached': len(won),
+             'reached_rate': mean_ci([sum(a) / len(a) for a in arrived]),
+             'mean_time_s': statistics.fmean(g['time_s'] for g in won) if won else None,
+             'near_collisions': sum(g['min_clearance'] < TOUCHING_M for g in every),
+             'total_recoveries': sum(g['recoveries'] for g in every)}
             | {k: mean_ci(v) for k, v in per_tour.items()}
             | {'median_path_ratio': statistics.median(ratios) if ratios else None,
                'max_final_error_m': max((g['final_error_m'] for g in won), default=None)})
