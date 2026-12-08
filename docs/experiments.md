@@ -51,6 +51,30 @@ Time and path are for reached goals only.
 - Other work (tests, headless browser checks, model measurements) ran on the same laptop during some tours. The
   simulator uses its own clock, but a loaded machine may still have affected the results.
 
+### Rerun with a 1 s server timeout
+
+Nav2 had aborted a goal in one end-to-end run because its planner did not acknowledge a request within the default
+20 ms. `default_server_timeout` is now 1000 ms, and the 10 tours were run again with the same goal orders
+(`scripts/nav_trials.py --tours 5 --dir trials_1s`). The table above is the first run, at 20 ms.
+
+| | People give way: 20 ms → 1 s | People do not give way: 20 ms → 1 s |
+|---|---|---|
+| Reached | 45/45 → 45/45 | 23/45 → 25/45 |
+| Per-tour mean (95% t interval) | 100% → 100% | 51% (7–95%) → 56% (10–100%) |
+| Near-collisions | 0 → 0 | 13 → 11 |
+| Recoveries | 11 → 19 | 255 → 301 |
+| Mean time, reached goals (s) | 28.2 → 29.6 | 26.8 → 28.0 |
+| Nav2 said "succeeded" wrongly | 0 → 0 | 2 → 3 |
+
+![Places reached in each tour, first run and rerun](../experiments/results/navigation/trials.png)
+
+- **No difference that five tours can show.** The change is not shown to help or harm these tours.
+- **The same goal order gives very different results** when people do not give way (seed 1: 1 place, then 8). The spread
+  comes from the run itself, not from the order, so single tours of this condition say very little.
+- The rerun's logs hold no acknowledgement timeout. The first run's logs were overwritten, so how often it happened
+  there is unknown.
+- Tests, another study and a code review ran on the same laptop during parts of the rerun.
+
 ### Single tours (Phase 2, fixed order)
 
 | Condition | Run | Success | Collisions | Mean time (s) | Mean path (m) | Path ratio | Recoveries | Min clearance (m) |

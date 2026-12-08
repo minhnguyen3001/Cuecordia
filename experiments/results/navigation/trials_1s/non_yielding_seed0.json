@@ -1,0 +1,122 @@
+{
+  "trials": [
+    {
+      "goal": "kitchen_table",
+      "success": true,
+      "result": "TaskResult.SUCCEEDED",
+      "time_s": 35.648,
+      "path_m": 10.162109317630284,
+      "straight_m": 8.514693182963201,
+      "final_error_m": 0.10007406232382988,
+      "localization_error_m": 0.03354552045030667,
+      "recoveries": 0,
+      "min_clearance": 0.30828335881233215
+    },
+    {
+      "goal": "meeting_table",
+      "success": true,
+      "result": "TaskResult.SUCCEEDED",
+      "time_s": 64.04,
+      "path_m": 6.701753046455287,
+      "straight_m": 4.936649696035442,
+      "final_error_m": 0.08961960844191552,
+      "localization_error_m": 0.03123324531117236,
+      "recoveries": 5,
+      "min_clearance": 0.2908227741718292
+    },
+    {
+      "goal": "meeting_room",
+      "success": true,
+      "result": "TaskResult.SUCCEEDED",
+      "time_s": 9.696,
+      "path_m": 1.4297930168284743,
+      "straight_m": 0.955348596259688,
+      "final_error_m": 0.08211786688349962,
+      "localization_error_m": 0.029589254923250437,
+      "recoveries": 0,
+      "min_clearance": 0.2905626893043518
+    },
+    {
+      "goal": "corridor",
+      "success": true,
+      "result": "TaskResult.SUCCEEDED",
+      "time_s": 20.396,
+      "path_m": 5.991205285345906,
+      "straight_m": 2.611600738807651,
+      "final_error_m": 0.05503205099746757,
+      "localization_error_m": 0.01199016370294963,
+      "recoveries": 0,
+      "min_clearance": 0.4504840075969696
+    },
+    {
+      "goal": "kitchen",
+      "success": false,
+      "result": "TaskResult.FAILED",
+      "time_s": 47.688,
+      "path_m": 9.83726256807325,
+      "straight_m": 2.9445832290286473,
+      "final_error_m": 6.311218876784269,
+      "localization_error_m": 6.125675140542436,
+      "recoveries": 16,
+      "min_clearance": 0.15401868522167206
+    },
+    {
+      "goal": "table_right",
+      "success": false,
+      "result": "TaskResult.FAILED",
+      "time_s": 17.724,
+      "path_m": 0.32302640330765775,
+      "straight_m": 8.957498944766645,
+      "final_error_m": 8.789541745776823,
+      "localization_error_m": 6.007649790077636,
+      "recoveries": 15,
+      "min_clearance": 0.39897671341896057
+    },
+    {
+      "goal": "living_room",
+      "success": false,
+      "result": "TaskResult.FAILED",
+      "time_s": 18.316000000000003,
+      "path_m": 0.30910046709504424,
+      "straight_m": 9.689298718562233,
+      "final_error_m": 9.964980541240921,
+      "localization_error_m": 6.320506108375659,
+      "recoveries": 15,
+      "min_clearance": 0.23372605443000793
+    },
+    {
+      "goal": "table_left",
+      "success": false,
+      "result": "TaskResult.FAILED",
+      "time_s": 21.548000000000002,
+      "path_m": 0.32293870123695745,
+      "straight_m": 10.316338075313697,
+      "final_error_m": 10.097474561400979,
+      "localization_error_m": 6.122979594549697,
+      "recoveries": 19,
+      "min_clearance": 0.22952507436275482
+    },
+    {
+      "goal": "home",
+      "success": false,
+      "result": "TaskResult.FAILED",
+      "time_s": 18.356,
+      "path_m": 0.3231349670190731,
+      "straight_m": 10.0885709134793,
+      "final_error_m": 9.815473644889586,
+      "localization_error_m": 5.804873704567875,
+      "recoveries": 15,
+      "min_clearance": 0.34094366431236267
+    }
+  ],
+  "summary": {
+    "goals": 9,
+    "success_rate": 0.4444444444444444,
+    "collision_rate": 0.1111111111111111,
+    "mean_time_s": 32.445,
+    "mean_path_m": 6.071215166564988,
+    "mean_path_ratio": 1.5854308028506154,
+    "recoveries": 85,
+    "min_clearance_m": 0.15401868522167206
+  }
+}
